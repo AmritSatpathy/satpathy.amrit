@@ -1,0 +1,66 @@
+When you serve a large language model, the expensive part of a request is not
+only generating tokens — it is processing the prompt. This note works through
+why prefix caching matters and how it changes the economics of inference.
+
+## The two phases of inference
+
+A transformer decode request has two cost centers:
+
+- **Prefill** — the model reads the whole prompt and builds a key/value (KV)
+  cache for every layer and token. This is compute-bound and scales with the
+  prompt length.
+- **Decode** — the model generates output tokens one at a time, reading from
+  the KV cache. This is memory-bandwidth-bound and scales with output length.
+
+For a long prompt and a short completion, prefill can dominate. If two requests
+share a prefix — a system prompt, a few-shot preamble, a shared document — then
+in principle the prefill work for that shared span can be reused.
+
+## The idea
+
+A worker that has already processed a prefix holds its KV entries. If the next
+request with the same prefix lands on that worker, the shared span does not need
+to be recomputed; the model can start from where the cache ends.
+
+The saving, very roughly, is proportional to the shared prefix length:
+
+$$
+\text{saved} \approx \frac{L_{\text{shared}}}{L_{\text{prompt}}} \times C_{\text{prefill}}
+$$
+
+where $L_{\text{shared}}$ is the cached prefix length, $L_{\text{prompt}}$ is the
+full prompt length, and $C_{\text{prefill}}$ is the prefill cost.
+
+## Why routing matters
+
+A cache only helps if requests that share a prefix reach the worker holding it.
+That is a routing problem:
+
+| Strategy | Cache behavior |
+| --- | --- |
+| Round robin / random | Ignores cache; shared prefixes scatter across workers |
+| Least-loaded | Balances load but still ignores cache locality |
+| Prefix-cache-aware | Sends matching prefixes to the worker that holds them |
+| Hybrid | Weighs cache affinity against current load |
+
+A cache-aware router scores each worker on both locality and load, for example:
+
+```ts
+// Higher score = better target. `affinity` in [0,1] weighs cache vs. load.
+function score(worker: Worker, req: Request, affinity: number): number {
+  const cacheHit = worker.cachedPrefixLen(req) / req.promptLen; // 0..1
+  const loadPenalty = worker.queueLength / worker.capacity; // 0..1+
+  return affinity * cacheHit - (1 - affinity) * loadPenalty;
+}
+```
+
+Pure cache-affinity routing can overload a single hot worker; pure load
+balancing throws away cache locality. The interesting regime is the trade-off
+between them — which is exactly what the
+[KV-aware routing lab](/lab/kv-aware-routing) lets you explore interactively.
+
+## Caveats
+
+This is a simplified model. Real systems contend with cache eviction, variable
+output lengths, continuous batching, and memory limits. The point here is the
+intuition: **where you route is a cache decision, not just a load decision.**

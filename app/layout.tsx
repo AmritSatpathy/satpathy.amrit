@@ -1,33 +1,102 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "katex/dist/katex.min.css";
+import { profile } from "@/content";
+import { ThemeScript } from "@/components/theme/theme-script";
+import { Providers } from "@/components/providers";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap"
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap"
+});
+
+const SITE_URL = "https://satpathy-amrit.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Amrit Satpathy",
-  description:
-    "Personal website for Amrit Satpathy, data science and backend systems engineer."
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${profile.name} — ${profile.tagline}`,
+    template: `%s — ${profile.name}`
+  },
+  description: profile.intro,
+  keywords: [
+    "Amrit Satpathy",
+    "machine learning engineer",
+    "distributed systems",
+    "AI research",
+    "ML systems",
+    "software engineer"
+  ],
+  authors: [{ name: profile.name }],
+  creator: profile.name,
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    title: `${profile.name} — ${profile.tagline}`,
+    description: profile.intro,
+    siteName: profile.name
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} — ${profile.tagline}`,
+    description: profile.intro
+  },
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true }
 };
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${mono.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,800&display=swap"
-          rel="stylesheet"
-        />
+        <ThemeScript />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      {/* suppressHydrationWarning: browser extensions (e.g. VS Code's
+          `vsc-initialized`, Grammarly) stamp attributes on <body> before React
+          hydrates, which would otherwise be flagged as a mismatch. */}
+      <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: profile.name,
+              jobTitle: profile.headline,
+              description: profile.intro,
+              url: SITE_URL,
+              email: profile.email,
+              sameAs: profile.social
+                .filter((s) => s.href.startsWith("http"))
+                .map((s) => s.href)
+            })
+          }}
+        />
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <Providers>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+        </Providers>
+      </body>
     </html>
   );
 }

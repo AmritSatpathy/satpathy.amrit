@@ -1,0 +1,49 @@
+Reading notes on the paper that introduced the Transformer. These are my own
+notes for understanding, not a reproduction or a claim of new results.
+
+## Problem
+
+Sequence models based on recurrence (RNNs, LSTMs) process tokens in order, which
+limits parallelism and makes long-range dependencies hard to learn. The paper
+asks whether attention alone — without recurrence or convolution — is enough.
+
+## Key idea: scaled dot-product attention
+
+Given queries $Q$, keys $K$, and values $V$:
+
+$$
+\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V
+$$
+
+The $\sqrt{d_k}$ scaling keeps the dot products from growing with dimension,
+which would otherwise push the softmax into regions with vanishing gradients.
+
+**Multi-head attention** runs several attention operations in parallel on
+projected subspaces and concatenates them, letting the model attend to
+different relationships at once.
+
+## Why it mattered
+
+- **Parallelism.** Attention over a sequence is a matrix multiply, not a
+  sequential scan, so training parallelizes across positions.
+- **Path length.** Any two positions interact in $O(1)$ attention steps rather
+  than $O(n)$ recurrent steps, which helps long-range dependencies.
+
+## My interpretation
+
+The practical consequence I care about is serving cost. Self-attention builds a
+key/value cache per layer; at inference that cache is what prefix caching reuses.
+The architecture that made training parallel also created the exact structure
+(the KV cache) that inference systems optimize around today — see my note on
+[prefix caching](/writing/prefix-caching).
+
+## Strengths and limitations
+
+- **Strength:** a simple, parallelizable primitive that scaled far beyond the
+  original translation task.
+- **Limitation:** attention is $O(n^2)$ in sequence length, which later work
+  (sparse, linear, and flash attention) addresses.
+
+## Reference
+
+Vaswani et al., "Attention Is All You Need" (2017).
