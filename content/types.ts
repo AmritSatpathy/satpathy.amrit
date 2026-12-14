@@ -63,10 +63,16 @@ export interface NavItem {
   primary: boolean;
 }
 
-export interface FocusArea {
-  id: string;
-  label: string;
-  blurb: string;
+/**
+ * One accomplishment within a role: a short title, an expanded (prose)
+ * description, and the case study that tells the full story.
+ */
+export interface ExperienceItem {
+  title: string;
+  description: string;
+  /** Slug of the case study this item links to (must be published). */
+  caseStudy: string;
+  technologies?: string[];
 }
 
 export interface ExperienceRole {
@@ -75,10 +81,9 @@ export interface ExperienceRole {
   /** Omit or null for current roles. */
   end?: string | null;
   summary?: string;
-  highlights: string[];
+  /** Accomplishments, each linking to a full case study. */
+  items: ExperienceItem[];
   technologies: string[];
-  /** Slug of a related case study, if one exists. */
-  caseStudy?: string;
 }
 
 export interface Experience {
@@ -114,6 +119,8 @@ export interface Project {
   relevance?: Partial<Record<RoleId, number>>;
   links?: {
     github?: string;
+    /** Internal interactive showcase route, e.g. /projects/kv-router. */
+    showcase?: string;
     demo?: string;
     article?: string;
     paper?: string;
@@ -127,7 +134,6 @@ export interface RoleConfig {
   shortLabel: string;
   /** Role-specific professional summary shown on the hero. */
   summary: string;
-  focusAreaIds: string[];
   /** Resume URL for this role; falls back to the general resume if absent. */
   resumeUrl?: string;
 }

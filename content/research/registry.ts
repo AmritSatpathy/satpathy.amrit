@@ -23,7 +23,7 @@ export const researchEntries: ResearchEntry[] = [
       paperTitle: "Attention Is All You Need",
       paperAuthors: "Vaswani et al. (2017)",
       paperUrl: "https://arxiv.org/abs/1706.03762",
-      relatedProjects: ["kv-aware-routing"],
+      relatedProjects: ["kv-router"],
       readingMinutes: 5,
       tags: ["transformers", "attention", "paper notes"]
     },

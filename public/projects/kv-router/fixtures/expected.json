@@ -1,0 +1,3882 @@
+[
+ {
+  "policy": "round-robin",
+  "finishedAtUs": 6555,
+  "routing": [
+   {
+    "requestId": "request-0",
+    "arrivalUs": 0,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-1",
+    "arrivalUs": 90,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-2",
+    "arrivalUs": 180,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-3",
+    "arrivalUs": 270,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-4",
+    "arrivalUs": 360,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-5",
+    "arrivalUs": 450,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-6",
+    "arrivalUs": 540,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-7",
+    "arrivalUs": 630,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-8",
+    "arrivalUs": 720,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-9",
+    "arrivalUs": 810,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-10",
+    "arrivalUs": 900,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-11",
+    "arrivalUs": 990,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-12",
+    "arrivalUs": 1080,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-13",
+    "arrivalUs": 1170,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-14",
+    "arrivalUs": 1260,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-15",
+    "arrivalUs": 1350,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-16",
+    "arrivalUs": 1440,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-17",
+    "arrivalUs": 1530,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-18",
+    "arrivalUs": 1620,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-19",
+    "arrivalUs": 1710,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-20",
+    "arrivalUs": 1800,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-21",
+    "arrivalUs": 1890,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-22",
+    "arrivalUs": 1980,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-23",
+    "arrivalUs": 2070,
+    "workerId": "worker-0001"
+   }
+  ],
+  "timings": [
+   {
+    "requestId": "request-0",
+    "workerId": "worker-0000",
+    "prefillStartUs": 0,
+    "firstTokenUs": 799,
+    "completionUs": 799
+   },
+   {
+    "requestId": "request-6",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 2718,
+    "completionUs": 2718
+   },
+   {
+    "requestId": "request-2",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 2718,
+    "completionUs": 3028
+   },
+   {
+    "requestId": "request-8",
+    "workerId": "worker-0000",
+    "prefillStartUs": 2718,
+    "firstTokenUs": 2917,
+    "completionUs": 3227
+   },
+   {
+    "requestId": "request-12",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3028,
+    "firstTokenUs": 3227,
+    "completionUs": 3227
+   },
+   {
+    "requestId": "request-4",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 2718,
+    "completionUs": 3426
+   },
+   {
+    "requestId": "request-10",
+    "workerId": "worker-0000",
+    "prefillStartUs": 2718,
+    "firstTokenUs": 2917,
+    "completionUs": 3625
+   },
+   {
+    "requestId": "request-18",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3426,
+    "firstTokenUs": 3625,
+    "completionUs": 3625
+   },
+   {
+    "requestId": "request-14",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3227,
+    "firstTokenUs": 3426,
+    "completionUs": 3736
+   },
+   {
+    "requestId": "request-16",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3227,
+    "firstTokenUs": 3426,
+    "completionUs": 3910
+   },
+   {
+    "requestId": "request-20",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3625,
+    "firstTokenUs": 3736,
+    "completionUs": 3910
+   },
+   {
+    "requestId": "request-22",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3625,
+    "firstTokenUs": 3736,
+    "completionUs": 3988
+   },
+   {
+    "requestId": "request-1",
+    "workerId": "worker-0001",
+    "prefillStartUs": 90,
+    "firstTokenUs": 1617,
+    "completionUs": 4020
+   },
+   {
+    "requestId": "request-7",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4020,
+    "completionUs": 4311
+   },
+   {
+    "requestId": "request-3",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4020,
+    "completionUs": 4761
+   },
+   {
+    "requestId": "request-9",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4020,
+    "firstTokenUs": 4311,
+    "completionUs": 5052
+   },
+   {
+    "requestId": "request-5",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4020,
+    "completionUs": 5211
+   },
+   {
+    "requestId": "request-13",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4761,
+    "firstTokenUs": 5052,
+    "completionUs": 5211
+   },
+   {
+    "requestId": "request-11",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4311,
+    "firstTokenUs": 4602,
+    "completionUs": 5793
+   },
+   {
+    "requestId": "request-19",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5211,
+    "firstTokenUs": 5634,
+    "completionUs": 5793
+   },
+   {
+    "requestId": "request-15",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5052,
+    "firstTokenUs": 5211,
+    "completionUs": 6084
+   },
+   {
+    "requestId": "request-17",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5211,
+    "firstTokenUs": 5634,
+    "completionUs": 6453
+   },
+   {
+    "requestId": "request-21",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5793,
+    "firstTokenUs": 6084,
+    "completionUs": 6453
+   },
+   {
+    "requestId": "request-23",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5793,
+    "firstTokenUs": 6084,
+    "completionUs": 6555
+   }
+  ],
+  "metrics": {
+   "cohort": {
+    "offered_requests": 24,
+    "completed_requests": 24,
+    "failed_requests": 0,
+    "rejected_requests": 0,
+    "offered_requests_per_s": 4000.0,
+    "slo_met_requests": 13,
+    "slo_attainment": 0.5416666666666666,
+    "slo_goodput_requests_per_s": 2166.6666666666665,
+    "in_window_slo_goodput_requests_per_s": 1500.0,
+    "ttft_us": {
+     "count": 24,
+     "mean": 2808.8333333333335,
+     "p50": 2448.0,
+     "p95": 4090.5,
+     "p99": 4173.3
+    },
+    "end_to_end_us": {
+     "count": 24,
+     "mean": 3336.5,
+     "p50": 3373.5,
+     "p95": 4796.7,
+     "p99": 4895.4
+    },
+    "tpot_us": {
+     "count": 20,
+     "mean": 287.21999999999997,
+     "p50": 161.4,
+     "p95": 396.6000000000015,
+     "p99": 2001.7199999999973
+    },
+    "queue_wait_us": {
+     "count": 24,
+     "mean": 2010.1666666666667,
+     "p50": 1821.5,
+     "p95": 3719.85,
+     "p99": 3861.6
+    },
+    "classes": {
+     "interactive": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 2,
+      "slo_attainment": 0.16666666666666666
+     },
+     "batch": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 11,
+      "slo_attainment": 0.9166666666666666
+     }
+    }
+   },
+   "activity": {
+    "start_us": 0,
+    "end_us": 6000,
+    "completed_requests": 20,
+    "output_tokens": 69,
+    "outstanding_requests_at_end": 4,
+    "request_throughput_per_s": 3333.3333333333335,
+    "output_token_throughput_per_s": 11500.0,
+    "evicted_blocks": 1,
+    "evictions_per_s": 166.66666666666666,
+    "mean_worker_utilization": 0.8248333333333333,
+    "worker_utilization_stddev": 0.16016666666666668,
+    "workers": [
+     {
+      "worker_id": "worker-0000",
+      "busy_us": 3988,
+      "utilization": 0.6646666666666666,
+      "output_tokens": 36,
+      "evicted_blocks": 0
+     },
+     {
+      "worker_id": "worker-0001",
+      "busy_us": 5910,
+      "utilization": 0.985,
+      "output_tokens": 33,
+      "evicted_blocks": 1
+     }
+    ]
+   },
+   "cache": {
+    "prompt_tokens_at_prefill": 1808,
+    "prefill_tokens_avoided": 1352,
+    "modeled_prefill_savings_us": 23856,
+    "token_hit_ratio": 0.7477876106194691,
+    "mean_observed_minus_realized_tokens": -43.333333333333336,
+    "mean_metadata_age_us": 617.5454545454545
+   }
+  }
+ },
+ {
+  "policy": "least-outstanding",
+  "finishedAtUs": 10329,
+  "routing": [
+   {
+    "requestId": "request-0",
+    "arrivalUs": 0,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-1",
+    "arrivalUs": 90,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-2",
+    "arrivalUs": 180,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-3",
+    "arrivalUs": 270,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-4",
+    "arrivalUs": 360,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-5",
+    "arrivalUs": 450,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-6",
+    "arrivalUs": 540,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-7",
+    "arrivalUs": 630,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-8",
+    "arrivalUs": 720,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-9",
+    "arrivalUs": 810,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-10",
+    "arrivalUs": 900,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-11",
+    "arrivalUs": 990,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-12",
+    "arrivalUs": 1080,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-13",
+    "arrivalUs": 1170,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-14",
+    "arrivalUs": 1260,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-15",
+    "arrivalUs": 1350,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-16",
+    "arrivalUs": 1440,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-17",
+    "arrivalUs": 1530,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-18",
+    "arrivalUs": 1620,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-19",
+    "arrivalUs": 1710,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-20",
+    "arrivalUs": 1800,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-21",
+    "arrivalUs": 1890,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-22",
+    "arrivalUs": 1980,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-23",
+    "arrivalUs": 2070,
+    "workerId": "worker-0000"
+   }
+  ],
+  "timings": [
+   {
+    "requestId": "request-0",
+    "workerId": "worker-0000",
+    "prefillStartUs": 0,
+    "firstTokenUs": 799,
+    "completionUs": 799
+   },
+   {
+    "requestId": "request-6",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 2718,
+    "completionUs": 2718
+   },
+   {
+    "requestId": "request-2",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 2718,
+    "completionUs": 2980
+   },
+   {
+    "requestId": "request-1",
+    "workerId": "worker-0001",
+    "prefillStartUs": 90,
+    "firstTokenUs": 1617,
+    "completionUs": 4020
+   },
+   {
+    "requestId": "request-8",
+    "workerId": "worker-0000",
+    "prefillStartUs": 2718,
+    "firstTokenUs": 2893,
+    "completionUs": 4163
+   },
+   {
+    "requestId": "request-4",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 2718,
+    "completionUs": 4898
+   },
+   {
+    "requestId": "request-7",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4020,
+    "completionUs": 4983
+   },
+   {
+    "requestId": "request-9",
+    "workerId": "worker-0000",
+    "prefillStartUs": 2980,
+    "firstTokenUs": 4163,
+    "completionUs": 5992
+   },
+   {
+    "requestId": "request-13",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4898,
+    "firstTokenUs": 5881,
+    "completionUs": 5992
+   },
+   {
+    "requestId": "request-12",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4983,
+    "firstTokenUs": 6282,
+    "completionUs": 6282
+   },
+   {
+    "requestId": "request-15",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4898,
+    "firstTokenUs": 5881,
+    "completionUs": 6390
+   },
+   {
+    "requestId": "request-19",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5992,
+    "firstTokenUs": 6279,
+    "completionUs": 6390
+   },
+   {
+    "requestId": "request-3",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4020,
+    "completionUs": 6405
+   },
+   {
+    "requestId": "request-11",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4163,
+    "firstTokenUs": 4898,
+    "completionUs": 6589
+   },
+   {
+    "requestId": "request-17",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5992,
+    "firstTokenUs": 6279,
+    "completionUs": 6850
+   },
+   {
+    "requestId": "request-21",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6390,
+    "firstTokenUs": 6589,
+    "completionUs": 6850
+   },
+   {
+    "requestId": "request-23",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6390,
+    "firstTokenUs": 6589,
+    "completionUs": 6928
+   },
+   {
+    "requestId": "request-5",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4020,
+    "completionUs": 8331
+   },
+   {
+    "requestId": "request-10",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4020,
+    "firstTokenUs": 4983,
+    "completionUs": 8331
+   },
+   {
+    "requestId": "request-14",
+    "workerId": "worker-0001",
+    "prefillStartUs": 6405,
+    "firstTokenUs": 8172,
+    "completionUs": 9798
+   },
+   {
+    "requestId": "request-18",
+    "workerId": "worker-0001",
+    "prefillStartUs": 8331,
+    "firstTokenUs": 9798,
+    "completionUs": 9798
+   },
+   {
+    "requestId": "request-16",
+    "workerId": "worker-0001",
+    "prefillStartUs": 6405,
+    "firstTokenUs": 8172,
+    "completionUs": 10176
+   },
+   {
+    "requestId": "request-20",
+    "workerId": "worker-0001",
+    "prefillStartUs": 8331,
+    "firstTokenUs": 9798,
+    "completionUs": 10176
+   },
+   {
+    "requestId": "request-22",
+    "workerId": "worker-0001",
+    "prefillStartUs": 9798,
+    "firstTokenUs": 10053,
+    "completionUs": 10329
+   }
+  ],
+  "metrics": {
+   "cohort": {
+    "offered_requests": 24,
+    "completed_requests": 24,
+    "failed_requests": 0,
+    "rejected_requests": 0,
+    "offered_requests_per_s": 4000.0,
+    "slo_met_requests": 1,
+    "slo_attainment": 0.041666666666666664,
+    "slo_goodput_requests_per_s": 166.66666666666666,
+    "in_window_slo_goodput_requests_per_s": 166.66666666666666,
+    "ttft_us": {
+     "count": 24,
+     "mean": 4354.166666666667,
+     "p50": 4301.0,
+     "p95": 8061.75,
+     "p99": 8153.85
+    },
+    "end_to_end_us": {
+     "count": 24,
+     "mean": 5472.0,
+     "p50": 5111.0,
+     "p95": 8513.699999999999,
+     "p99": 8690.46
+    },
+    "tpot_us": {
+     "count": 20,
+     "mean": 517.5866666666667,
+     "p50": 419.6,
+     "p95": 1035.000000000001,
+     "p99": 2129.3999999999983
+    },
+    "queue_wait_us": {
+     "count": 24,
+     "mean": 3133.0,
+     "p50": 3360.5,
+     "p95": 6684.0,
+     "p99": 7563.389999999999
+    },
+    "classes": {
+     "interactive": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     },
+     "batch": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 0,
+      "slo_attainment": 0.0
+     }
+    }
+   },
+   "activity": {
+    "start_us": 0,
+    "end_us": 6000,
+    "completed_requests": 9,
+    "output_tokens": 33,
+    "outstanding_requests_at_end": 15,
+    "request_throughput_per_s": 1500.0,
+    "output_token_throughput_per_s": 5500.0,
+    "evicted_blocks": 30,
+    "evictions_per_s": 5000.0,
+    "mean_worker_utilization": 0.9924999999999999,
+    "worker_utilization_stddev": 0.007500000000000007,
+    "workers": [
+     {
+      "worker_id": "worker-0000",
+      "busy_us": 6000,
+      "utilization": 1.0,
+      "output_tokens": 24,
+      "evicted_blocks": 23
+     },
+     {
+      "worker_id": "worker-0001",
+      "busy_us": 5910,
+      "utilization": 0.985,
+      "output_tokens": 9,
+      "evicted_blocks": 7
+     }
+    ]
+   },
+   "cache": {
+    "prompt_tokens_at_prefill": 1808,
+    "prefill_tokens_avoided": 960,
+    "modeled_prefill_savings_us": 15876,
+    "token_hit_ratio": 0.5309734513274337,
+    "mean_observed_minus_realized_tokens": -33.333333333333336,
+    "mean_metadata_age_us": 654.7272727272727
+   }
+  }
+ },
+ {
+  "policy": "least-workload",
+  "finishedAtUs": 8016,
+  "routing": [
+   {
+    "requestId": "request-0",
+    "arrivalUs": 0,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-1",
+    "arrivalUs": 90,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-2",
+    "arrivalUs": 180,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-3",
+    "arrivalUs": 270,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-4",
+    "arrivalUs": 360,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-5",
+    "arrivalUs": 450,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-6",
+    "arrivalUs": 540,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-7",
+    "arrivalUs": 630,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-8",
+    "arrivalUs": 720,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-9",
+    "arrivalUs": 810,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-10",
+    "arrivalUs": 900,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-11",
+    "arrivalUs": 990,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-12",
+    "arrivalUs": 1080,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-13",
+    "arrivalUs": 1170,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-14",
+    "arrivalUs": 1260,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-15",
+    "arrivalUs": 1350,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-16",
+    "arrivalUs": 1440,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-17",
+    "arrivalUs": 1530,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-18",
+    "arrivalUs": 1620,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-19",
+    "arrivalUs": 1710,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-20",
+    "arrivalUs": 1800,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-21",
+    "arrivalUs": 1890,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-22",
+    "arrivalUs": 1980,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-23",
+    "arrivalUs": 2070,
+    "workerId": "worker-0000"
+   }
+  ],
+  "timings": [
+   {
+    "requestId": "request-0",
+    "workerId": "worker-0000",
+    "prefillStartUs": 0,
+    "firstTokenUs": 799,
+    "completionUs": 799
+   },
+   {
+    "requestId": "request-2",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3278,
+    "completionUs": 3452
+   },
+   {
+    "requestId": "request-1",
+    "workerId": "worker-0001",
+    "prefillStartUs": 90,
+    "firstTokenUs": 1617,
+    "completionUs": 4188
+   },
+   {
+    "requestId": "request-6",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4188,
+    "completionUs": 4188
+   },
+   {
+    "requestId": "request-3",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3278,
+    "completionUs": 4411
+   },
+   {
+    "requestId": "request-7",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3452,
+    "firstTokenUs": 4411,
+    "completionUs": 4498
+   },
+   {
+    "requestId": "request-5",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3278,
+    "completionUs": 5233
+   },
+   {
+    "requestId": "request-9",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3452,
+    "firstTokenUs": 4411,
+    "completionUs": 5320
+   },
+   {
+    "requestId": "request-12",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4188,
+    "firstTokenUs": 5751,
+    "completionUs": 5751
+   },
+   {
+    "requestId": "request-13",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5320,
+    "firstTokenUs": 5743,
+    "completionUs": 5854
+   },
+   {
+    "requestId": "request-10",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4498,
+    "firstTokenUs": 5233,
+    "completionUs": 6053
+   },
+   {
+    "requestId": "request-8",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4188,
+    "firstTokenUs": 5751,
+    "completionUs": 6201
+   },
+   {
+    "requestId": "request-11",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4498,
+    "firstTokenUs": 5233,
+    "completionUs": 6252
+   },
+   {
+    "requestId": "request-15",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5320,
+    "firstTokenUs": 5743,
+    "completionUs": 6252
+   },
+   {
+    "requestId": "request-4",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4188,
+    "completionUs": 6492
+   },
+   {
+    "requestId": "request-14",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5751,
+    "firstTokenUs": 6042,
+    "completionUs": 6492
+   },
+   {
+    "requestId": "request-18",
+    "workerId": "worker-0001",
+    "prefillStartUs": 6201,
+    "firstTokenUs": 6492,
+    "completionUs": 6492
+   },
+   {
+    "requestId": "request-19",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6053,
+    "firstTokenUs": 6252,
+    "completionUs": 6763
+   },
+   {
+    "requestId": "request-17",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5854,
+    "firstTokenUs": 6053,
+    "completionUs": 7024
+   },
+   {
+    "requestId": "request-22",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6252,
+    "firstTokenUs": 6763,
+    "completionUs": 7087
+   },
+   {
+    "requestId": "request-23",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6252,
+    "firstTokenUs": 6763,
+    "completionUs": 7126
+   },
+   {
+    "requestId": "request-16",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5751,
+    "firstTokenUs": 6042,
+    "completionUs": 7878
+   },
+   {
+    "requestId": "request-20",
+    "workerId": "worker-0001",
+    "prefillStartUs": 6492,
+    "firstTokenUs": 7755,
+    "completionUs": 7965
+   },
+   {
+    "requestId": "request-21",
+    "workerId": "worker-0001",
+    "prefillStartUs": 6492,
+    "firstTokenUs": 7755,
+    "completionUs": 8016
+   }
+  ],
+  "metrics": {
+   "cohort": {
+    "offered_requests": 24,
+    "completed_requests": 24,
+    "failed_requests": 0,
+    "rejected_requests": 0,
+    "offered_requests_per_s": 4000.0,
+    "slo_met_requests": 5,
+    "slo_attainment": 0.20833333333333334,
+    "slo_goodput_requests_per_s": 833.3333333333334,
+    "in_window_slo_goodput_requests_per_s": 500.0,
+    "ttft_us": {
+     "count": 24,
+     "mean": 4082.4583333333335,
+     "p50": 4458.0,
+     "p95": 5739.899999999998,
+     "p99": 5934.3
+    },
+    "end_to_end_us": {
+     "count": 24,
+     "mean": 4789.458333333333,
+     "p50": 4977.5,
+     "p95": 6160.05,
+     "p99": 6375.21
+    },
+    "tpot_us": {
+     "count": 20,
+     "mean": 352.0966666666667,
+     "p50": 204.4,
+     "p95": 675.7500000000014,
+     "p99": 2191.9499999999975
+    },
+    "queue_wait_us": {
+     "count": 24,
+     "mean": 2953.9583333333335,
+     "p50": 3553.0,
+     "p95": 4598.85,
+     "p99": 4671.3
+    },
+    "classes": {
+     "interactive": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     },
+     "batch": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 4,
+      "slo_attainment": 0.3333333333333333
+     }
+    }
+   },
+   "activity": {
+    "start_us": 0,
+    "end_us": 6000,
+    "completed_requests": 10,
+    "output_tokens": 39,
+    "outstanding_requests_at_end": 14,
+    "request_throughput_per_s": 1666.6666666666667,
+    "output_token_throughput_per_s": 6500.0,
+    "evicted_blocks": 24,
+    "evictions_per_s": 4000.0,
+    "mean_worker_utilization": 0.9924999999999999,
+    "worker_utilization_stddev": 0.007500000000000007,
+    "workers": [
+     {
+      "worker_id": "worker-0000",
+      "busy_us": 6000,
+      "utilization": 1.0,
+      "output_tokens": 32,
+      "evicted_blocks": 18
+     },
+     {
+      "worker_id": "worker-0001",
+      "busy_us": 5910,
+      "utilization": 0.985,
+      "output_tokens": 7,
+      "evicted_blocks": 6
+     }
+    ]
+   },
+   "cache": {
+    "prompt_tokens_at_prefill": 1808,
+    "prefill_tokens_avoided": 1056,
+    "modeled_prefill_savings_us": 17488,
+    "token_hit_ratio": 0.584070796460177,
+    "mean_observed_minus_realized_tokens": -36.333333333333336,
+    "mean_metadata_age_us": 622.5
+   }
+  }
+ },
+ {
+  "policy": "max-prefix",
+  "finishedAtUs": 19041,
+  "routing": [
+   {
+    "requestId": "request-0",
+    "arrivalUs": 0,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-1",
+    "arrivalUs": 90,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-2",
+    "arrivalUs": 180,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-3",
+    "arrivalUs": 270,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-4",
+    "arrivalUs": 360,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-5",
+    "arrivalUs": 450,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-6",
+    "arrivalUs": 540,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-7",
+    "arrivalUs": 630,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-8",
+    "arrivalUs": 720,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-9",
+    "arrivalUs": 810,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-10",
+    "arrivalUs": 900,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-11",
+    "arrivalUs": 990,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-12",
+    "arrivalUs": 1080,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-13",
+    "arrivalUs": 1170,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-14",
+    "arrivalUs": 1260,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-15",
+    "arrivalUs": 1350,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-16",
+    "arrivalUs": 1440,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-17",
+    "arrivalUs": 1530,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-18",
+    "arrivalUs": 1620,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-19",
+    "arrivalUs": 1710,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-20",
+    "arrivalUs": 1800,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-21",
+    "arrivalUs": 1890,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-22",
+    "arrivalUs": 1980,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-23",
+    "arrivalUs": 2070,
+    "workerId": "worker-0000"
+   }
+  ],
+  "timings": [
+   {
+    "requestId": "request-0",
+    "workerId": "worker-0000",
+    "prefillStartUs": 0,
+    "firstTokenUs": 799,
+    "completionUs": 799
+   },
+   {
+    "requestId": "request-1",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 3477
+   },
+   {
+    "requestId": "request-2",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 4548
+   },
+   {
+    "requestId": "request-3",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 5171
+   },
+   {
+    "requestId": "request-6",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5171,
+    "firstTokenUs": 5906,
+    "completionUs": 5906
+   },
+   {
+    "requestId": "request-4",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3477,
+    "firstTokenUs": 4548,
+    "completionUs": 6840
+   },
+   {
+    "requestId": "request-7",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5906,
+    "firstTokenUs": 6753,
+    "completionUs": 6840
+   },
+   {
+    "requestId": "request-5",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4548,
+    "firstTokenUs": 5171,
+    "completionUs": 8870
+   },
+   {
+    "requestId": "request-8",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6840,
+    "firstTokenUs": 8783,
+    "completionUs": 9493
+   },
+   {
+    "requestId": "request-9",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6840,
+    "firstTokenUs": 8783,
+    "completionUs": 9780
+   },
+   {
+    "requestId": "request-12",
+    "workerId": "worker-0000",
+    "prefillStartUs": 9780,
+    "firstTokenUs": 10627,
+    "completionUs": 10627
+   },
+   {
+    "requestId": "request-10",
+    "workerId": "worker-0000",
+    "prefillStartUs": 8870,
+    "firstTokenUs": 9493,
+    "completionUs": 11673
+   },
+   {
+    "requestId": "request-13",
+    "workerId": "worker-0000",
+    "prefillStartUs": 10627,
+    "firstTokenUs": 11586,
+    "completionUs": 11673
+   },
+   {
+    "requestId": "request-11",
+    "workerId": "worker-0000",
+    "prefillStartUs": 9493,
+    "firstTokenUs": 9780,
+    "completionUs": 13367
+   },
+   {
+    "requestId": "request-14",
+    "workerId": "worker-0000",
+    "prefillStartUs": 11673,
+    "firstTokenUs": 13280,
+    "completionUs": 14102
+   },
+   {
+    "requestId": "request-15",
+    "workerId": "worker-0000",
+    "prefillStartUs": 11673,
+    "firstTokenUs": 13280,
+    "completionUs": 14277
+   },
+   {
+    "requestId": "request-18",
+    "workerId": "worker-0000",
+    "prefillStartUs": 14277,
+    "firstTokenUs": 15236,
+    "completionUs": 15236
+   },
+   {
+    "requestId": "request-16",
+    "workerId": "worker-0000",
+    "prefillStartUs": 13367,
+    "firstTokenUs": 14102,
+    "completionUs": 16394
+   },
+   {
+    "requestId": "request-19",
+    "workerId": "worker-0000",
+    "prefillStartUs": 15236,
+    "firstTokenUs": 16307,
+    "completionUs": 16394
+   },
+   {
+    "requestId": "request-17",
+    "workerId": "worker-0000",
+    "prefillStartUs": 14102,
+    "firstTokenUs": 14277,
+    "completionUs": 18560
+   },
+   {
+    "requestId": "request-20",
+    "workerId": "worker-0000",
+    "prefillStartUs": 16394,
+    "firstTokenUs": 18449,
+    "completionUs": 18647
+   },
+   {
+    "requestId": "request-21",
+    "workerId": "worker-0000",
+    "prefillStartUs": 16394,
+    "firstTokenUs": 18449,
+    "completionUs": 18822
+   },
+   {
+    "requestId": "request-22",
+    "workerId": "worker-0000",
+    "prefillStartUs": 16394,
+    "firstTokenUs": 18449,
+    "completionUs": 18885
+   },
+   {
+    "requestId": "request-23",
+    "workerId": "worker-0000",
+    "prefillStartUs": 18647,
+    "firstTokenUs": 18822,
+    "completionUs": 19041
+   }
+  ],
+  "metrics": {
+   "cohort": {
+    "offered_requests": 24,
+    "completed_requests": 24,
+    "failed_requests": 0,
+    "rejected_requests": 0,
+    "offered_requests_per_s": 4000.0,
+    "slo_met_requests": 2,
+    "slo_attainment": 0.08333333333333333,
+    "slo_goodput_requests_per_s": 333.3333333333333,
+    "in_window_slo_goodput_requests_per_s": 333.3333333333333,
+    "ttft_us": {
+     "count": 24,
+     "mean": 9508.75,
+     "p50": 9168.5,
+     "p95": 16635.5,
+     "p99": 16728.31
+    },
+    "end_to_end_us": {
+     "count": 24,
+     "mean": 10607.583333333334,
+     "p50": 10638.0,
+     "p95": 16965.15,
+     "p99": 17016.43
+    },
+    "tpot_us": {
+     "count": 20,
+     "mean": 366.61333333333334,
+     "p50": 343.66666666666663,
+     "p95": 745.64,
+     "p99": 834.4079999999999
+    },
+    "queue_wait_us": {
+     "count": 24,
+     "mean": 8219.416666666666,
+     "p50": 8601.5,
+     "p95": 14580.5,
+     "p99": 16120.91
+    },
+    "classes": {
+     "interactive": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     },
+     "batch": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     }
+    }
+   },
+   "activity": {
+    "start_us": 0,
+    "end_us": 6000,
+    "completed_requests": 5,
+    "output_tokens": 16,
+    "outstanding_requests_at_end": 19,
+    "request_throughput_per_s": 833.3333333333334,
+    "output_token_throughput_per_s": 2666.6666666666665,
+    "evicted_blocks": 27,
+    "evictions_per_s": 4500.0,
+    "mean_worker_utilization": 0.5,
+    "worker_utilization_stddev": 0.5,
+    "workers": [
+     {
+      "worker_id": "worker-0000",
+      "busy_us": 6000,
+      "utilization": 1.0,
+      "output_tokens": 16,
+      "evicted_blocks": 27
+     },
+     {
+      "worker_id": "worker-0001",
+      "busy_us": 0,
+      "utilization": 0.0,
+      "output_tokens": 0,
+      "evicted_blocks": 0
+     }
+    ]
+   },
+   "cache": {
+    "prompt_tokens_at_prefill": 1808,
+    "prefill_tokens_avoided": 584,
+    "modeled_prefill_savings_us": 8176,
+    "token_hit_ratio": 0.3230088495575221,
+    "mean_observed_minus_realized_tokens": -11.666666666666666,
+    "mean_metadata_age_us": 558.9130434782609
+   }
+  }
+ },
+ {
+  "policy": "fixed-weight",
+  "finishedAtUs": 10062,
+  "routing": [
+   {
+    "requestId": "request-0",
+    "arrivalUs": 0,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-1",
+    "arrivalUs": 90,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-2",
+    "arrivalUs": 180,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-3",
+    "arrivalUs": 270,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-4",
+    "arrivalUs": 360,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-5",
+    "arrivalUs": 450,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-6",
+    "arrivalUs": 540,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-7",
+    "arrivalUs": 630,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-8",
+    "arrivalUs": 720,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-9",
+    "arrivalUs": 810,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-10",
+    "arrivalUs": 900,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-11",
+    "arrivalUs": 990,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-12",
+    "arrivalUs": 1080,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-13",
+    "arrivalUs": 1170,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-14",
+    "arrivalUs": 1260,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-15",
+    "arrivalUs": 1350,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-16",
+    "arrivalUs": 1440,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-17",
+    "arrivalUs": 1530,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-18",
+    "arrivalUs": 1620,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-19",
+    "arrivalUs": 1710,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-20",
+    "arrivalUs": 1800,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-21",
+    "arrivalUs": 1890,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-22",
+    "arrivalUs": 1980,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-23",
+    "arrivalUs": 2070,
+    "workerId": "worker-0001"
+   }
+  ],
+  "timings": [
+   {
+    "requestId": "request-0",
+    "workerId": "worker-0000",
+    "prefillStartUs": 0,
+    "firstTokenUs": 799,
+    "completionUs": 799
+   },
+   {
+    "requestId": "request-2",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3278,
+    "completionUs": 3452
+   },
+   {
+    "requestId": "request-1",
+    "workerId": "worker-0001",
+    "prefillStartUs": 90,
+    "firstTokenUs": 1617,
+    "completionUs": 4188
+   },
+   {
+    "requestId": "request-6",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4188,
+    "completionUs": 4188
+   },
+   {
+    "requestId": "request-3",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3278,
+    "completionUs": 4411
+   },
+   {
+    "requestId": "request-7",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3452,
+    "firstTokenUs": 4411,
+    "completionUs": 4498
+   },
+   {
+    "requestId": "request-5",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3278,
+    "completionUs": 5233
+   },
+   {
+    "requestId": "request-9",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3452,
+    "firstTokenUs": 4411,
+    "completionUs": 5320
+   },
+   {
+    "requestId": "request-12",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4188,
+    "firstTokenUs": 5751,
+    "completionUs": 5751
+   },
+   {
+    "requestId": "request-13",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5320,
+    "firstTokenUs": 5743,
+    "completionUs": 5854
+   },
+   {
+    "requestId": "request-10",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4498,
+    "firstTokenUs": 5233,
+    "completionUs": 6053
+   },
+   {
+    "requestId": "request-8",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4188,
+    "firstTokenUs": 5751,
+    "completionUs": 6201
+   },
+   {
+    "requestId": "request-4",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4188,
+    "completionUs": 6492
+   },
+   {
+    "requestId": "request-14",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5751,
+    "firstTokenUs": 6042,
+    "completionUs": 6492
+   },
+   {
+    "requestId": "request-18",
+    "workerId": "worker-0001",
+    "prefillStartUs": 6201,
+    "firstTokenUs": 6492,
+    "completionUs": 6492
+   },
+   {
+    "requestId": "request-11",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4498,
+    "firstTokenUs": 5233,
+    "completionUs": 6700
+   },
+   {
+    "requestId": "request-15",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5320,
+    "firstTokenUs": 5743,
+    "completionUs": 6700
+   },
+   {
+    "requestId": "request-20",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6053,
+    "firstTokenUs": 6700,
+    "completionUs": 7210
+   },
+   {
+    "requestId": "request-17",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5854,
+    "firstTokenUs": 6053,
+    "completionUs": 7384
+   },
+   {
+    "requestId": "request-21",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6700,
+    "firstTokenUs": 7099,
+    "completionUs": 7384
+   },
+   {
+    "requestId": "request-22",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6700,
+    "firstTokenUs": 7099,
+    "completionUs": 7423
+   },
+   {
+    "requestId": "request-16",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5751,
+    "firstTokenUs": 6042,
+    "completionUs": 9858
+   },
+   {
+    "requestId": "request-19",
+    "workerId": "worker-0001",
+    "prefillStartUs": 6492,
+    "firstTokenUs": 9735,
+    "completionUs": 9858
+   },
+   {
+    "requestId": "request-23",
+    "workerId": "worker-0001",
+    "prefillStartUs": 6492,
+    "firstTokenUs": 9735,
+    "completionUs": 10062
+   }
+  ],
+  "metrics": {
+   "cohort": {
+    "offered_requests": 24,
+    "completed_requests": 24,
+    "failed_requests": 0,
+    "rejected_requests": 0,
+    "offered_requests_per_s": 4000.0,
+    "slo_met_requests": 5,
+    "slo_attainment": 0.20833333333333334,
+    "slo_goodput_requests_per_s": 833.3333333333334,
+    "in_window_slo_goodput_requests_per_s": 500.0,
+    "ttft_us": {
+     "count": 24,
+     "mean": 4294.125,
+     "p50": 4458.0,
+     "p95": 7296.599999999995,
+     "p99": 7942.2
+    },
+    "end_to_end_us": {
+     "count": 24,
+     "mean": 5131.791666666667,
+     "p50": 5192.5,
+     "p95": 8124.599999999999,
+     "p99": 8355.9
+    },
+    "tpot_us": {
+     "count": 20,
+     "mean": 380.53333333333336,
+     "p50": 240.0,
+     "p95": 1034.850000000001,
+     "p99": 2263.7699999999977
+    },
+    "queue_wait_us": {
+     "count": 24,
+     "mean": 2991.2916666666665,
+     "p50": 3553.0,
+     "p95": 4772.7,
+     "p99": 4803.56
+    },
+    "classes": {
+     "interactive": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     },
+     "batch": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 4,
+      "slo_attainment": 0.3333333333333333
+     }
+    }
+   },
+   "activity": {
+    "start_us": 0,
+    "end_us": 6000,
+    "completed_requests": 10,
+    "output_tokens": 39,
+    "outstanding_requests_at_end": 14,
+    "request_throughput_per_s": 1666.6666666666667,
+    "output_token_throughput_per_s": 6500.0,
+    "evicted_blocks": 24,
+    "evictions_per_s": 4000.0,
+    "mean_worker_utilization": 0.9924999999999999,
+    "worker_utilization_stddev": 0.007500000000000007,
+    "workers": [
+     {
+      "worker_id": "worker-0000",
+      "busy_us": 6000,
+      "utilization": 1.0,
+      "output_tokens": 32,
+      "evicted_blocks": 18
+     },
+     {
+      "worker_id": "worker-0001",
+      "busy_us": 5910,
+      "utilization": 0.985,
+      "output_tokens": 7,
+      "evicted_blocks": 6
+     }
+    ]
+   },
+   "cache": {
+    "prompt_tokens_at_prefill": 1808,
+    "prefill_tokens_avoided": 936,
+    "modeled_prefill_savings_us": 15564,
+    "token_hit_ratio": 0.5176991150442478,
+    "mean_observed_minus_realized_tokens": -29.0,
+    "mean_metadata_age_us": 622.5
+   }
+  }
+ },
+ {
+  "policy": "load-threshold-affinity",
+  "finishedAtUs": 7554,
+  "routing": [
+   {
+    "requestId": "request-0",
+    "arrivalUs": 0,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-1",
+    "arrivalUs": 90,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-2",
+    "arrivalUs": 180,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-3",
+    "arrivalUs": 270,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-4",
+    "arrivalUs": 360,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-5",
+    "arrivalUs": 450,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-6",
+    "arrivalUs": 540,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-7",
+    "arrivalUs": 630,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-8",
+    "arrivalUs": 720,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-9",
+    "arrivalUs": 810,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-10",
+    "arrivalUs": 900,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-11",
+    "arrivalUs": 990,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-12",
+    "arrivalUs": 1080,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-13",
+    "arrivalUs": 1170,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-14",
+    "arrivalUs": 1260,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-15",
+    "arrivalUs": 1350,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-16",
+    "arrivalUs": 1440,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-17",
+    "arrivalUs": 1530,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-18",
+    "arrivalUs": 1620,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-19",
+    "arrivalUs": 1710,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-20",
+    "arrivalUs": 1800,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-21",
+    "arrivalUs": 1890,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-22",
+    "arrivalUs": 1980,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-23",
+    "arrivalUs": 2070,
+    "workerId": "worker-0001"
+   }
+  ],
+  "timings": [
+   {
+    "requestId": "request-0",
+    "workerId": "worker-0000",
+    "prefillStartUs": 0,
+    "firstTokenUs": 799,
+    "completionUs": 799
+   },
+   {
+    "requestId": "request-6",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 2718,
+    "completionUs": 2718
+   },
+   {
+    "requestId": "request-2",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 2718,
+    "completionUs": 2980
+   },
+   {
+    "requestId": "request-1",
+    "workerId": "worker-0001",
+    "prefillStartUs": 90,
+    "firstTokenUs": 1617,
+    "completionUs": 4020
+   },
+   {
+    "requestId": "request-8",
+    "workerId": "worker-0000",
+    "prefillStartUs": 2718,
+    "firstTokenUs": 2893,
+    "completionUs": 4163
+   },
+   {
+    "requestId": "request-7",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4020,
+    "completionUs": 4311
+   },
+   {
+    "requestId": "request-3",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4020,
+    "completionUs": 4761
+   },
+   {
+    "requestId": "request-13",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4311,
+    "firstTokenUs": 4602,
+    "completionUs": 4761
+   },
+   {
+    "requestId": "request-4",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 2718,
+    "completionUs": 5034
+   },
+   {
+    "requestId": "request-12",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4163,
+    "firstTokenUs": 5034,
+    "completionUs": 5034
+   },
+   {
+    "requestId": "request-5",
+    "workerId": "worker-0001",
+    "prefillStartUs": 1617,
+    "firstTokenUs": 4020,
+    "completionUs": 5211
+   },
+   {
+    "requestId": "request-11",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4020,
+    "firstTokenUs": 4311,
+    "completionUs": 5502
+   },
+   {
+    "requestId": "request-15",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4761,
+    "firstTokenUs": 5052,
+    "completionUs": 5625
+   },
+   {
+    "requestId": "request-19",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5211,
+    "firstTokenUs": 5502,
+    "completionUs": 5625
+   },
+   {
+    "requestId": "request-9",
+    "workerId": "worker-0000",
+    "prefillStartUs": 2980,
+    "firstTokenUs": 4163,
+    "completionUs": 6328
+   },
+   {
+    "requestId": "request-17",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4761,
+    "firstTokenUs": 5052,
+    "completionUs": 6879
+   },
+   {
+    "requestId": "request-20",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5625,
+    "firstTokenUs": 6720,
+    "completionUs": 7002
+   },
+   {
+    "requestId": "request-21",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5625,
+    "firstTokenUs": 6720,
+    "completionUs": 7089
+   },
+   {
+    "requestId": "request-23",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5625,
+    "firstTokenUs": 6720,
+    "completionUs": 7191
+   },
+   {
+    "requestId": "request-14",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5034,
+    "firstTokenUs": 6217,
+    "completionUs": 7199
+   },
+   {
+    "requestId": "request-18",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6328,
+    "firstTokenUs": 7199,
+    "completionUs": 7199
+   },
+   {
+    "requestId": "request-10",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4163,
+    "firstTokenUs": 5034,
+    "completionUs": 7374
+   },
+   {
+    "requestId": "request-16",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5034,
+    "firstTokenUs": 6217,
+    "completionUs": 7437
+   },
+   {
+    "requestId": "request-22",
+    "workerId": "worker-0000",
+    "prefillStartUs": 7199,
+    "firstTokenUs": 7374,
+    "completionUs": 7554
+   }
+  ],
+  "metrics": {
+   "cohort": {
+    "offered_requests": 24,
+    "completed_requests": 24,
+    "failed_requests": 0,
+    "rejected_requests": 0,
+    "offered_requests_per_s": 4000.0,
+    "slo_met_requests": 8,
+    "slo_attainment": 0.3333333333333333,
+    "slo_goodput_requests_per_s": 1333.3333333333333,
+    "in_window_slo_goodput_requests_per_s": 1333.3333333333333,
+    "ttft_us": {
+     "count": 24,
+     "mean": 3608.3333333333335,
+     "p50": 3636.0,
+     "p95": 5328.449999999999,
+     "p99": 5536.45
+    },
+    "end_to_end_us": {
+     "count": 24,
+     "mean": 4456.5,
+     "p50": 4593.0,
+     "p95": 5988.3,
+     "p99": 6364.29
+    },
+    "tpot_us": {
+     "count": 20,
+     "mean": 405.33333333333337,
+     "p50": 242.6,
+     "p95": 805.7333333333345,
+     "p99": 2083.546666666665
+    },
+    "queue_wait_us": {
+     "count": 24,
+     "mean": 2502.3333333333335,
+     "p50": 3112.0,
+     "p95": 4575.549999999998,
+     "p99": 5101.469999999999
+    },
+    "classes": {
+     "interactive": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     },
+     "batch": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 7,
+      "slo_attainment": 0.5833333333333334
+     }
+    }
+   },
+   "activity": {
+    "start_us": 0,
+    "end_us": 6000,
+    "completed_requests": 14,
+    "output_tokens": 49,
+    "outstanding_requests_at_end": 10,
+    "request_throughput_per_s": 2333.3333333333335,
+    "output_token_throughput_per_s": 8166.666666666666,
+    "evicted_blocks": 29,
+    "evictions_per_s": 4833.333333333333,
+    "mean_worker_utilization": 0.9924999999999999,
+    "worker_utilization_stddev": 0.007500000000000007,
+    "workers": [
+     {
+      "worker_id": "worker-0000",
+      "busy_us": 6000,
+      "utilization": 1.0,
+      "output_tokens": 17,
+      "evicted_blocks": 24
+     },
+     {
+      "worker_id": "worker-0001",
+      "busy_us": 5910,
+      "utilization": 0.985,
+      "output_tokens": 32,
+      "evicted_blocks": 5
+     }
+    ]
+   },
+   "cache": {
+    "prompt_tokens_at_prefill": 1808,
+    "prefill_tokens_avoided": 1064,
+    "modeled_prefill_savings_us": 19392,
+    "token_hit_ratio": 0.588495575221239,
+    "mean_observed_minus_realized_tokens": -30.666666666666668,
+    "mean_metadata_age_us": 548.1363636363636
+   }
+  }
+ },
+ {
+  "policy": "adaptive",
+  "finishedAtUs": 10190,
+  "routing": [
+   {
+    "requestId": "request-0",
+    "arrivalUs": 0,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-1",
+    "arrivalUs": 90,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-2",
+    "arrivalUs": 180,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-3",
+    "arrivalUs": 270,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-4",
+    "arrivalUs": 360,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-5",
+    "arrivalUs": 450,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-6",
+    "arrivalUs": 540,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-7",
+    "arrivalUs": 630,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-8",
+    "arrivalUs": 720,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-9",
+    "arrivalUs": 810,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-10",
+    "arrivalUs": 900,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-11",
+    "arrivalUs": 990,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-12",
+    "arrivalUs": 1080,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-13",
+    "arrivalUs": 1170,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-14",
+    "arrivalUs": 1260,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-15",
+    "arrivalUs": 1350,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-16",
+    "arrivalUs": 1440,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-17",
+    "arrivalUs": 1530,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-18",
+    "arrivalUs": 1620,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-19",
+    "arrivalUs": 1710,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-20",
+    "arrivalUs": 1800,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-21",
+    "arrivalUs": 1890,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-22",
+    "arrivalUs": 1980,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-23",
+    "arrivalUs": 2070,
+    "workerId": "worker-0000"
+   }
+  ],
+  "timings": [
+   {
+    "requestId": "request-0",
+    "workerId": "worker-0000",
+    "prefillStartUs": 0,
+    "firstTokenUs": 799,
+    "completionUs": 799
+   },
+   {
+    "requestId": "request-1",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 3589
+   },
+   {
+    "requestId": "request-2",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 3788
+   },
+   {
+    "requestId": "request-6",
+    "workerId": "worker-0001",
+    "prefillStartUs": 2223,
+    "firstTokenUs": 4290,
+    "completionUs": 4290
+   },
+   {
+    "requestId": "request-3",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 4435
+   },
+   {
+    "requestId": "request-8",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3390,
+    "firstTokenUs": 3589,
+    "completionUs": 4435
+   },
+   {
+    "requestId": "request-9",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3589,
+    "firstTokenUs": 3788,
+    "completionUs": 5257
+   },
+   {
+    "requestId": "request-7",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4290,
+    "firstTokenUs": 5553,
+    "completionUs": 5844
+   },
+   {
+    "requestId": "request-4",
+    "workerId": "worker-0001",
+    "prefillStartUs": 360,
+    "firstTokenUs": 2223,
+    "completionUs": 5967
+   },
+   {
+    "requestId": "request-13",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5553,
+    "firstTokenUs": 5844,
+    "completionUs": 5967
+   },
+   {
+    "requestId": "request-12",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5257,
+    "firstTokenUs": 6216,
+    "completionUs": 6216
+   },
+   {
+    "requestId": "request-10",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3788,
+    "firstTokenUs": 4435,
+    "completionUs": 6415
+   },
+   {
+    "requestId": "request-18",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6216,
+    "firstTokenUs": 6415,
+    "completionUs": 6415
+   },
+   {
+    "requestId": "request-11",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4435,
+    "firstTokenUs": 5170,
+    "completionUs": 8157
+   },
+   {
+    "requestId": "request-19",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6415,
+    "firstTokenUs": 8046,
+    "completionUs": 8157
+   },
+   {
+    "requestId": "request-5",
+    "workerId": "worker-0001",
+    "prefillStartUs": 2223,
+    "firstTokenUs": 4290,
+    "completionUs": 9537
+   },
+   {
+    "requestId": "request-14",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9660
+   },
+   {
+    "requestId": "request-20",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6415,
+    "firstTokenUs": 8046,
+    "completionUs": 9676
+   },
+   {
+    "requestId": "request-15",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9747
+   },
+   {
+    "requestId": "request-16",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9798
+   },
+   {
+    "requestId": "request-17",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5257,
+    "firstTokenUs": 6216,
+    "completionUs": 9875
+   },
+   {
+    "requestId": "request-21",
+    "workerId": "worker-0000",
+    "prefillStartUs": 8157,
+    "firstTokenUs": 9676,
+    "completionUs": 10049
+   },
+   {
+    "requestId": "request-22",
+    "workerId": "worker-0000",
+    "prefillStartUs": 8157,
+    "firstTokenUs": 9676,
+    "completionUs": 10112
+   },
+   {
+    "requestId": "request-23",
+    "workerId": "worker-0000",
+    "prefillStartUs": 9676,
+    "firstTokenUs": 9875,
+    "completionUs": 10190
+   }
+  ],
+  "metrics": {
+   "cohort": {
+    "offered_requests": 24,
+    "completed_requests": 24,
+    "failed_requests": 0,
+    "rejected_requests": 0,
+    "offered_requests_per_s": 4000.0,
+    "slo_met_requests": 2,
+    "slo_attainment": 0.08333333333333333,
+    "slo_goodput_requests_per_s": 333.3333333333333,
+    "in_window_slo_goodput_requests_per_s": 333.3333333333333,
+    "ttft_us": {
+     "count": 24,
+     "mean": 4900.458333333333,
+     "p50": 4680.0,
+     "p95": 8014.5,
+     "p99": 8097.3
+    },
+    "end_to_end_us": {
+     "count": 24,
+     "mean": 5980.625,
+     "p50": 5561.0,
+     "p95": 8399.55,
+     "p99": 8928.99
+    },
+    "tpot_us": {
+     "count": 20,
+     "mean": 373.69666666666666,
+     "p50": 245.0,
+     "p95": 941.6700000000001,
+     "p99": 1027.8539999999998
+    },
+    "queue_wait_us": {
+     "count": 24,
+     "mean": 3369.125,
+     "p50": 3693.5,
+     "p95": 6253.5,
+     "p99": 7298.03
+    },
+    "classes": {
+     "interactive": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     },
+     "batch": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     }
+    }
+   },
+   "activity": {
+    "start_us": 0,
+    "end_us": 6000,
+    "completed_requests": 10,
+    "output_tokens": 36,
+    "outstanding_requests_at_end": 14,
+    "request_throughput_per_s": 1666.6666666666667,
+    "output_token_throughput_per_s": 6000.0,
+    "evicted_blocks": 45,
+    "evictions_per_s": 7500.0,
+    "mean_worker_utilization": 0.97,
+    "worker_utilization_stddev": 0.030000000000000027,
+    "workers": [
+     {
+      "worker_id": "worker-0000",
+      "busy_us": 6000,
+      "utilization": 1.0,
+      "output_tokens": 22,
+      "evicted_blocks": 22
+     },
+     {
+      "worker_id": "worker-0001",
+      "busy_us": 5640,
+      "utilization": 0.94,
+      "output_tokens": 14,
+      "evicted_blocks": 23
+     }
+    ]
+   },
+   "cache": {
+    "prompt_tokens_at_prefill": 1808,
+    "prefill_tokens_avoided": 760,
+    "modeled_prefill_savings_us": 11984,
+    "token_hit_ratio": 0.42035398230088494,
+    "mean_observed_minus_realized_tokens": -21.666666666666668,
+    "mean_metadata_age_us": 598.6818181818181
+   }
+  }
+ },
+ {
+  "policy": "adaptive-no-freshness",
+  "finishedAtUs": 10190,
+  "routing": [
+   {
+    "requestId": "request-0",
+    "arrivalUs": 0,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-1",
+    "arrivalUs": 90,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-2",
+    "arrivalUs": 180,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-3",
+    "arrivalUs": 270,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-4",
+    "arrivalUs": 360,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-5",
+    "arrivalUs": 450,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-6",
+    "arrivalUs": 540,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-7",
+    "arrivalUs": 630,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-8",
+    "arrivalUs": 720,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-9",
+    "arrivalUs": 810,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-10",
+    "arrivalUs": 900,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-11",
+    "arrivalUs": 990,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-12",
+    "arrivalUs": 1080,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-13",
+    "arrivalUs": 1170,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-14",
+    "arrivalUs": 1260,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-15",
+    "arrivalUs": 1350,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-16",
+    "arrivalUs": 1440,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-17",
+    "arrivalUs": 1530,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-18",
+    "arrivalUs": 1620,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-19",
+    "arrivalUs": 1710,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-20",
+    "arrivalUs": 1800,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-21",
+    "arrivalUs": 1890,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-22",
+    "arrivalUs": 1980,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-23",
+    "arrivalUs": 2070,
+    "workerId": "worker-0000"
+   }
+  ],
+  "timings": [
+   {
+    "requestId": "request-0",
+    "workerId": "worker-0000",
+    "prefillStartUs": 0,
+    "firstTokenUs": 799,
+    "completionUs": 799
+   },
+   {
+    "requestId": "request-1",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 3589
+   },
+   {
+    "requestId": "request-2",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 3788
+   },
+   {
+    "requestId": "request-6",
+    "workerId": "worker-0001",
+    "prefillStartUs": 2223,
+    "firstTokenUs": 4290,
+    "completionUs": 4290
+   },
+   {
+    "requestId": "request-3",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 4435
+   },
+   {
+    "requestId": "request-8",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3390,
+    "firstTokenUs": 3589,
+    "completionUs": 4435
+   },
+   {
+    "requestId": "request-9",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3589,
+    "firstTokenUs": 3788,
+    "completionUs": 5257
+   },
+   {
+    "requestId": "request-7",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4290,
+    "firstTokenUs": 5553,
+    "completionUs": 5844
+   },
+   {
+    "requestId": "request-4",
+    "workerId": "worker-0001",
+    "prefillStartUs": 360,
+    "firstTokenUs": 2223,
+    "completionUs": 5967
+   },
+   {
+    "requestId": "request-13",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5553,
+    "firstTokenUs": 5844,
+    "completionUs": 5967
+   },
+   {
+    "requestId": "request-12",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5257,
+    "firstTokenUs": 6216,
+    "completionUs": 6216
+   },
+   {
+    "requestId": "request-10",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3788,
+    "firstTokenUs": 4435,
+    "completionUs": 6415
+   },
+   {
+    "requestId": "request-18",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6216,
+    "firstTokenUs": 6415,
+    "completionUs": 6415
+   },
+   {
+    "requestId": "request-11",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4435,
+    "firstTokenUs": 5170,
+    "completionUs": 8157
+   },
+   {
+    "requestId": "request-19",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6415,
+    "firstTokenUs": 8046,
+    "completionUs": 8157
+   },
+   {
+    "requestId": "request-5",
+    "workerId": "worker-0001",
+    "prefillStartUs": 2223,
+    "firstTokenUs": 4290,
+    "completionUs": 9537
+   },
+   {
+    "requestId": "request-14",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9660
+   },
+   {
+    "requestId": "request-20",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6415,
+    "firstTokenUs": 8046,
+    "completionUs": 9676
+   },
+   {
+    "requestId": "request-15",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9747
+   },
+   {
+    "requestId": "request-16",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9798
+   },
+   {
+    "requestId": "request-17",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5257,
+    "firstTokenUs": 6216,
+    "completionUs": 9875
+   },
+   {
+    "requestId": "request-21",
+    "workerId": "worker-0000",
+    "prefillStartUs": 8157,
+    "firstTokenUs": 9676,
+    "completionUs": 10049
+   },
+   {
+    "requestId": "request-22",
+    "workerId": "worker-0000",
+    "prefillStartUs": 8157,
+    "firstTokenUs": 9676,
+    "completionUs": 10112
+   },
+   {
+    "requestId": "request-23",
+    "workerId": "worker-0000",
+    "prefillStartUs": 9676,
+    "firstTokenUs": 9875,
+    "completionUs": 10190
+   }
+  ],
+  "metrics": {
+   "cohort": {
+    "offered_requests": 24,
+    "completed_requests": 24,
+    "failed_requests": 0,
+    "rejected_requests": 0,
+    "offered_requests_per_s": 4000.0,
+    "slo_met_requests": 2,
+    "slo_attainment": 0.08333333333333333,
+    "slo_goodput_requests_per_s": 333.3333333333333,
+    "in_window_slo_goodput_requests_per_s": 333.3333333333333,
+    "ttft_us": {
+     "count": 24,
+     "mean": 4900.458333333333,
+     "p50": 4680.0,
+     "p95": 8014.5,
+     "p99": 8097.3
+    },
+    "end_to_end_us": {
+     "count": 24,
+     "mean": 5980.625,
+     "p50": 5561.0,
+     "p95": 8399.55,
+     "p99": 8928.99
+    },
+    "tpot_us": {
+     "count": 20,
+     "mean": 373.69666666666666,
+     "p50": 245.0,
+     "p95": 941.6700000000001,
+     "p99": 1027.8539999999998
+    },
+    "queue_wait_us": {
+     "count": 24,
+     "mean": 3369.125,
+     "p50": 3693.5,
+     "p95": 6253.5,
+     "p99": 7298.03
+    },
+    "classes": {
+     "interactive": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     },
+     "batch": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     }
+    }
+   },
+   "activity": {
+    "start_us": 0,
+    "end_us": 6000,
+    "completed_requests": 10,
+    "output_tokens": 36,
+    "outstanding_requests_at_end": 14,
+    "request_throughput_per_s": 1666.6666666666667,
+    "output_token_throughput_per_s": 6000.0,
+    "evicted_blocks": 45,
+    "evictions_per_s": 7500.0,
+    "mean_worker_utilization": 0.97,
+    "worker_utilization_stddev": 0.030000000000000027,
+    "workers": [
+     {
+      "worker_id": "worker-0000",
+      "busy_us": 6000,
+      "utilization": 1.0,
+      "output_tokens": 22,
+      "evicted_blocks": 22
+     },
+     {
+      "worker_id": "worker-0001",
+      "busy_us": 5640,
+      "utilization": 0.94,
+      "output_tokens": 14,
+      "evicted_blocks": 23
+     }
+    ]
+   },
+   "cache": {
+    "prompt_tokens_at_prefill": 1808,
+    "prefill_tokens_avoided": 760,
+    "modeled_prefill_savings_us": 11984,
+    "token_hit_ratio": 0.42035398230088494,
+    "mean_observed_minus_realized_tokens": -21.666666666666668,
+    "mean_metadata_age_us": 598.6818181818181
+   }
+  }
+ },
+ {
+  "policy": "adaptive-no-pressure",
+  "finishedAtUs": 10190,
+  "routing": [
+   {
+    "requestId": "request-0",
+    "arrivalUs": 0,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-1",
+    "arrivalUs": 90,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-2",
+    "arrivalUs": 180,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-3",
+    "arrivalUs": 270,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-4",
+    "arrivalUs": 360,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-5",
+    "arrivalUs": 450,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-6",
+    "arrivalUs": 540,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-7",
+    "arrivalUs": 630,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-8",
+    "arrivalUs": 720,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-9",
+    "arrivalUs": 810,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-10",
+    "arrivalUs": 900,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-11",
+    "arrivalUs": 990,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-12",
+    "arrivalUs": 1080,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-13",
+    "arrivalUs": 1170,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-14",
+    "arrivalUs": 1260,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-15",
+    "arrivalUs": 1350,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-16",
+    "arrivalUs": 1440,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-17",
+    "arrivalUs": 1530,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-18",
+    "arrivalUs": 1620,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-19",
+    "arrivalUs": 1710,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-20",
+    "arrivalUs": 1800,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-21",
+    "arrivalUs": 1890,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-22",
+    "arrivalUs": 1980,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-23",
+    "arrivalUs": 2070,
+    "workerId": "worker-0000"
+   }
+  ],
+  "timings": [
+   {
+    "requestId": "request-0",
+    "workerId": "worker-0000",
+    "prefillStartUs": 0,
+    "firstTokenUs": 799,
+    "completionUs": 799
+   },
+   {
+    "requestId": "request-1",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 3589
+   },
+   {
+    "requestId": "request-2",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 3788
+   },
+   {
+    "requestId": "request-6",
+    "workerId": "worker-0001",
+    "prefillStartUs": 2223,
+    "firstTokenUs": 4290,
+    "completionUs": 4290
+   },
+   {
+    "requestId": "request-3",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 4435
+   },
+   {
+    "requestId": "request-8",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3390,
+    "firstTokenUs": 3589,
+    "completionUs": 4435
+   },
+   {
+    "requestId": "request-9",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3589,
+    "firstTokenUs": 3788,
+    "completionUs": 5257
+   },
+   {
+    "requestId": "request-7",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4290,
+    "firstTokenUs": 5553,
+    "completionUs": 5844
+   },
+   {
+    "requestId": "request-4",
+    "workerId": "worker-0001",
+    "prefillStartUs": 360,
+    "firstTokenUs": 2223,
+    "completionUs": 5967
+   },
+   {
+    "requestId": "request-13",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5553,
+    "firstTokenUs": 5844,
+    "completionUs": 5967
+   },
+   {
+    "requestId": "request-12",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5257,
+    "firstTokenUs": 6216,
+    "completionUs": 6216
+   },
+   {
+    "requestId": "request-10",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3788,
+    "firstTokenUs": 4435,
+    "completionUs": 6415
+   },
+   {
+    "requestId": "request-18",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6216,
+    "firstTokenUs": 6415,
+    "completionUs": 6415
+   },
+   {
+    "requestId": "request-11",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4435,
+    "firstTokenUs": 5170,
+    "completionUs": 8157
+   },
+   {
+    "requestId": "request-19",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6415,
+    "firstTokenUs": 8046,
+    "completionUs": 8157
+   },
+   {
+    "requestId": "request-5",
+    "workerId": "worker-0001",
+    "prefillStartUs": 2223,
+    "firstTokenUs": 4290,
+    "completionUs": 9537
+   },
+   {
+    "requestId": "request-14",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9660
+   },
+   {
+    "requestId": "request-20",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6415,
+    "firstTokenUs": 8046,
+    "completionUs": 9676
+   },
+   {
+    "requestId": "request-15",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9747
+   },
+   {
+    "requestId": "request-16",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9798
+   },
+   {
+    "requestId": "request-17",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5257,
+    "firstTokenUs": 6216,
+    "completionUs": 9875
+   },
+   {
+    "requestId": "request-21",
+    "workerId": "worker-0000",
+    "prefillStartUs": 8157,
+    "firstTokenUs": 9676,
+    "completionUs": 10049
+   },
+   {
+    "requestId": "request-22",
+    "workerId": "worker-0000",
+    "prefillStartUs": 8157,
+    "firstTokenUs": 9676,
+    "completionUs": 10112
+   },
+   {
+    "requestId": "request-23",
+    "workerId": "worker-0000",
+    "prefillStartUs": 9676,
+    "firstTokenUs": 9875,
+    "completionUs": 10190
+   }
+  ],
+  "metrics": {
+   "cohort": {
+    "offered_requests": 24,
+    "completed_requests": 24,
+    "failed_requests": 0,
+    "rejected_requests": 0,
+    "offered_requests_per_s": 4000.0,
+    "slo_met_requests": 2,
+    "slo_attainment": 0.08333333333333333,
+    "slo_goodput_requests_per_s": 333.3333333333333,
+    "in_window_slo_goodput_requests_per_s": 333.3333333333333,
+    "ttft_us": {
+     "count": 24,
+     "mean": 4900.458333333333,
+     "p50": 4680.0,
+     "p95": 8014.5,
+     "p99": 8097.3
+    },
+    "end_to_end_us": {
+     "count": 24,
+     "mean": 5980.625,
+     "p50": 5561.0,
+     "p95": 8399.55,
+     "p99": 8928.99
+    },
+    "tpot_us": {
+     "count": 20,
+     "mean": 373.69666666666666,
+     "p50": 245.0,
+     "p95": 941.6700000000001,
+     "p99": 1027.8539999999998
+    },
+    "queue_wait_us": {
+     "count": 24,
+     "mean": 3369.125,
+     "p50": 3693.5,
+     "p95": 6253.5,
+     "p99": 7298.03
+    },
+    "classes": {
+     "interactive": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     },
+     "batch": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     }
+    }
+   },
+   "activity": {
+    "start_us": 0,
+    "end_us": 6000,
+    "completed_requests": 10,
+    "output_tokens": 36,
+    "outstanding_requests_at_end": 14,
+    "request_throughput_per_s": 1666.6666666666667,
+    "output_token_throughput_per_s": 6000.0,
+    "evicted_blocks": 45,
+    "evictions_per_s": 7500.0,
+    "mean_worker_utilization": 0.97,
+    "worker_utilization_stddev": 0.030000000000000027,
+    "workers": [
+     {
+      "worker_id": "worker-0000",
+      "busy_us": 6000,
+      "utilization": 1.0,
+      "output_tokens": 22,
+      "evicted_blocks": 22
+     },
+     {
+      "worker_id": "worker-0001",
+      "busy_us": 5640,
+      "utilization": 0.94,
+      "output_tokens": 14,
+      "evicted_blocks": 23
+     }
+    ]
+   },
+   "cache": {
+    "prompt_tokens_at_prefill": 1808,
+    "prefill_tokens_avoided": 760,
+    "modeled_prefill_savings_us": 11984,
+    "token_hit_ratio": 0.42035398230088494,
+    "mean_observed_minus_realized_tokens": -21.666666666666668,
+    "mean_metadata_age_us": 598.6818181818181
+   }
+  }
+ },
+ {
+  "policy": "adaptive-no-slo",
+  "finishedAtUs": 10190,
+  "routing": [
+   {
+    "requestId": "request-0",
+    "arrivalUs": 0,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-1",
+    "arrivalUs": 90,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-2",
+    "arrivalUs": 180,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-3",
+    "arrivalUs": 270,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-4",
+    "arrivalUs": 360,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-5",
+    "arrivalUs": 450,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-6",
+    "arrivalUs": 540,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-7",
+    "arrivalUs": 630,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-8",
+    "arrivalUs": 720,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-9",
+    "arrivalUs": 810,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-10",
+    "arrivalUs": 900,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-11",
+    "arrivalUs": 990,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-12",
+    "arrivalUs": 1080,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-13",
+    "arrivalUs": 1170,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-14",
+    "arrivalUs": 1260,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-15",
+    "arrivalUs": 1350,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-16",
+    "arrivalUs": 1440,
+    "workerId": "worker-0001"
+   },
+   {
+    "requestId": "request-17",
+    "arrivalUs": 1530,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-18",
+    "arrivalUs": 1620,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-19",
+    "arrivalUs": 1710,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-20",
+    "arrivalUs": 1800,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-21",
+    "arrivalUs": 1890,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-22",
+    "arrivalUs": 1980,
+    "workerId": "worker-0000"
+   },
+   {
+    "requestId": "request-23",
+    "arrivalUs": 2070,
+    "workerId": "worker-0000"
+   }
+  ],
+  "timings": [
+   {
+    "requestId": "request-0",
+    "workerId": "worker-0000",
+    "prefillStartUs": 0,
+    "firstTokenUs": 799,
+    "completionUs": 799
+   },
+   {
+    "requestId": "request-1",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 3589
+   },
+   {
+    "requestId": "request-2",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 3788
+   },
+   {
+    "requestId": "request-6",
+    "workerId": "worker-0001",
+    "prefillStartUs": 2223,
+    "firstTokenUs": 4290,
+    "completionUs": 4290
+   },
+   {
+    "requestId": "request-3",
+    "workerId": "worker-0000",
+    "prefillStartUs": 799,
+    "firstTokenUs": 3390,
+    "completionUs": 4435
+   },
+   {
+    "requestId": "request-8",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3390,
+    "firstTokenUs": 3589,
+    "completionUs": 4435
+   },
+   {
+    "requestId": "request-9",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3589,
+    "firstTokenUs": 3788,
+    "completionUs": 5257
+   },
+   {
+    "requestId": "request-7",
+    "workerId": "worker-0001",
+    "prefillStartUs": 4290,
+    "firstTokenUs": 5553,
+    "completionUs": 5844
+   },
+   {
+    "requestId": "request-4",
+    "workerId": "worker-0001",
+    "prefillStartUs": 360,
+    "firstTokenUs": 2223,
+    "completionUs": 5967
+   },
+   {
+    "requestId": "request-13",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5553,
+    "firstTokenUs": 5844,
+    "completionUs": 5967
+   },
+   {
+    "requestId": "request-12",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5257,
+    "firstTokenUs": 6216,
+    "completionUs": 6216
+   },
+   {
+    "requestId": "request-10",
+    "workerId": "worker-0000",
+    "prefillStartUs": 3788,
+    "firstTokenUs": 4435,
+    "completionUs": 6415
+   },
+   {
+    "requestId": "request-18",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6216,
+    "firstTokenUs": 6415,
+    "completionUs": 6415
+   },
+   {
+    "requestId": "request-11",
+    "workerId": "worker-0000",
+    "prefillStartUs": 4435,
+    "firstTokenUs": 5170,
+    "completionUs": 8157
+   },
+   {
+    "requestId": "request-19",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6415,
+    "firstTokenUs": 8046,
+    "completionUs": 8157
+   },
+   {
+    "requestId": "request-5",
+    "workerId": "worker-0001",
+    "prefillStartUs": 2223,
+    "firstTokenUs": 4290,
+    "completionUs": 9537
+   },
+   {
+    "requestId": "request-14",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9660
+   },
+   {
+    "requestId": "request-20",
+    "workerId": "worker-0000",
+    "prefillStartUs": 6415,
+    "firstTokenUs": 8046,
+    "completionUs": 9676
+   },
+   {
+    "requestId": "request-15",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9747
+   },
+   {
+    "requestId": "request-16",
+    "workerId": "worker-0001",
+    "prefillStartUs": 5967,
+    "firstTokenUs": 9378,
+    "completionUs": 9798
+   },
+   {
+    "requestId": "request-17",
+    "workerId": "worker-0000",
+    "prefillStartUs": 5257,
+    "firstTokenUs": 6216,
+    "completionUs": 9875
+   },
+   {
+    "requestId": "request-21",
+    "workerId": "worker-0000",
+    "prefillStartUs": 8157,
+    "firstTokenUs": 9676,
+    "completionUs": 10049
+   },
+   {
+    "requestId": "request-22",
+    "workerId": "worker-0000",
+    "prefillStartUs": 8157,
+    "firstTokenUs": 9676,
+    "completionUs": 10112
+   },
+   {
+    "requestId": "request-23",
+    "workerId": "worker-0000",
+    "prefillStartUs": 9676,
+    "firstTokenUs": 9875,
+    "completionUs": 10190
+   }
+  ],
+  "metrics": {
+   "cohort": {
+    "offered_requests": 24,
+    "completed_requests": 24,
+    "failed_requests": 0,
+    "rejected_requests": 0,
+    "offered_requests_per_s": 4000.0,
+    "slo_met_requests": 2,
+    "slo_attainment": 0.08333333333333333,
+    "slo_goodput_requests_per_s": 333.3333333333333,
+    "in_window_slo_goodput_requests_per_s": 333.3333333333333,
+    "ttft_us": {
+     "count": 24,
+     "mean": 4900.458333333333,
+     "p50": 4680.0,
+     "p95": 8014.5,
+     "p99": 8097.3
+    },
+    "end_to_end_us": {
+     "count": 24,
+     "mean": 5980.625,
+     "p50": 5561.0,
+     "p95": 8399.55,
+     "p99": 8928.99
+    },
+    "tpot_us": {
+     "count": 20,
+     "mean": 373.69666666666666,
+     "p50": 245.0,
+     "p95": 941.6700000000001,
+     "p99": 1027.8539999999998
+    },
+    "queue_wait_us": {
+     "count": 24,
+     "mean": 3369.125,
+     "p50": 3693.5,
+     "p95": 6253.5,
+     "p99": 7298.03
+    },
+    "classes": {
+     "interactive": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     },
+     "batch": {
+      "offered_requests": 12,
+      "completed_requests": 12,
+      "slo_met_requests": 1,
+      "slo_attainment": 0.08333333333333333
+     }
+    }
+   },
+   "activity": {
+    "start_us": 0,
+    "end_us": 6000,
+    "completed_requests": 10,
+    "output_tokens": 36,
+    "outstanding_requests_at_end": 14,
+    "request_throughput_per_s": 1666.6666666666667,
+    "output_token_throughput_per_s": 6000.0,
+    "evicted_blocks": 45,
+    "evictions_per_s": 7500.0,
+    "mean_worker_utilization": 0.97,
+    "worker_utilization_stddev": 0.030000000000000027,
+    "workers": [
+     {
+      "worker_id": "worker-0000",
+      "busy_us": 6000,
+      "utilization": 1.0,
+      "output_tokens": 22,
+      "evicted_blocks": 22
+     },
+     {
+      "worker_id": "worker-0001",
+      "busy_us": 5640,
+      "utilization": 0.94,
+      "output_tokens": 14,
+      "evicted_blocks": 23
+     }
+    ]
+   },
+   "cache": {
+    "prompt_tokens_at_prefill": 1808,
+    "prefill_tokens_avoided": 760,
+    "modeled_prefill_savings_us": 11984,
+    "token_hit_ratio": 0.42035398230088494,
+    "mean_observed_minus_realized_tokens": -21.666666666666668,
+    "mean_metadata_age_us": 598.6818181818181
+   }
+  }
+ }
+]

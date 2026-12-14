@@ -54,19 +54,6 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-            aria-label="Search (Ctrl or Cmd + K)"
-            title="Search (⌘K)"
-            className="hidden h-9 items-center gap-2 rounded-[var(--radius-md)] border border-border px-2.5 text-muted transition-colors hover:border-accent hover:text-accent sm:inline-flex"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-              <circle cx="11" cy="11" r="7" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <kbd className="font-mono text-[11px]">⌘K</kbd>
-          </button>
           <ThemeToggle />
           <button
             type="button"

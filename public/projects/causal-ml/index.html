@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <base href="/projects/causal-ml/" data-portfolio-base />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uncertainty-Aware Causal ML · Interactive Research Showcase</title>
+  <meta name="description" content="Interactive showcase for an uncertainty-aware causal machine learning project on budget-constrained treatment optimization." />
+  <link rel="icon" href="assets/tau-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!--portfolio-bar--><div id="portfolio-bar" role="navigation" aria-label="Portfolio" style="all:unset;display:flex;box-sizing:border-box;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px clamp(12px,4vw,28px);background:#0b0c0e;color:#f2f3f5;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.12);position:relative;z-index:2147483647;"><a href="/projects" style="all:unset;cursor:pointer;color:#6fe0a6;font-weight:600;display:inline-flex;align-items:center;gap:6px;">← Back to Projects</a><a href="https://github.com/AmritSatpathy/Causal-ML-Treatment-Optimization" target="_blank" rel="noopener noreferrer" style="all:unset;cursor:pointer;color:#a6a7ad;font-weight:600;">Source Code ↗</a></div><!--/portfolio-bar-->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">τ</span>
+      <div>
+        <strong>Uncertainty-Aware Causal ML</strong>
+        <span class="brand-sub">Budget-constrained treatment optimization</span>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#playground">Playground</a>
+      <a href="#graph">Causal graph</a>
+      <a href="#effects">Effects</a>
+      <a href="#policy">Policy</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Research engineering portfolio</p>
+        <h1>Does penalizing uncertainty improve budget-constrained treatment allocation?</h1>
+        <p class="lede">
+          A targeting policy must choose whom to treat when capacity is limited and individual
+          treatment-effect estimates are noisy. This showcase lets you explore the estimators,
+          the causal assumptions, and the genuine experimental evidence behind that question —
+          including a result that did <em>not</em> go the way the hypothesis hoped.
+        </p>
+        <div class="hero-headline" id="heroHeadline" aria-live="polite">
+          <!-- filled from evidence.json -->
+        </div>
+        <div class="hero-tags">
+          <span>T / S / X / R / DR learners</span>
+          <span>Honest causal forest</span>
+          <span>Doubly-robust policy value</span>
+          <span>Integer-constrained allocation</span>
+          <span>Bootstrap uncertainty</span>
+        </div>
+      </div>
+      <aside class="hero-validate card" aria-labelledby="valTitle">
+        <h3 id="valTitle">Browser ↔ Python validation</h3>
+        <p class="muted small">
+          The in-browser simulator and allocator are validated against deterministic fixtures
+          exported from the research code. Run the checks live:
+        </p>
+        <button id="runValidation" class="btn">Run validation checks</button>
+        <div id="validationResults" class="validation-results" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <!-- 1. PLAYGROUND -->
+    <section id="playground" class="band">
+      <div class="section-head">
+        <h2>1 · Interactive causal inference playground</h2>
+        <span class="pill pill-synthetic">Synthetic educational simulation</span>
+      </div>
+      <p class="section-intro">
+        This is a <strong>deterministic synthetic simulation</strong> that reproduces the project's
+        structural data-generating process in your browser. It is a teaching tool, not a fitted model
+        on real data. Adjust the knobs and watch observational association pull away from the true
+        causal effect, then watch adjustment pull it back.
+      </p>
+
+      <div class="playground-grid">
+        <div class="controls card" role="group" aria-label="Simulation controls">
+          <div class="control">
+            <label for="pgN">Sample size <output id="pgNVal"></output></label>
+            <input type="range" id="pgN" min="400" max="6000" step="200" value="2000" />
+          </div>
+          <div class="control">
+            <label for="pgConf">Confounding strength (observed) <output id="pgConfVal"></output></label>
+            <input type="range" id="pgConf" min="0" max="5" step="0.25" value="2" />
+            <span class="hint">Scales r(X) in the assignment logit. 0 ≈ randomized.</span>
+          </div>
+          <div class="control">
+            <label for="pgEffect">True treatment effect τ <output id="pgEffectVal"></output></label>
+            <input type="range" id="pgEffect" min="-1" max="1.5" step="0.1" value="0.6" />
+          </div>
+          <div class="control">
+            <label for="pgNoise">Outcome noise σ <output id="pgNoiseVal"></output></label>
+            <input type="range" id="pgNoise" min="0.2" max="3" step="0.1" value="1" />
+          </div>
+          <div class="control">
+            <label for="pgPrev">Target treatment prevalence <output id="pgPrevVal"></output></label>
+            <input type="range" id="pgPrev" min="0.1" max="0.9" step="0.05" value="0.5" />
+            <span class="hint">Exact probability when randomized; assignment-logit intercept when observational.</span>
+          </div>
+          <div class="control">
+            <label for="pgSeed">Random seed <output id="pgSeedVal"></output></label>
+            <input type="range" id="pgSeed" min="1" max="200" step="1" value="7" />
+          </div>
+          <fieldset class="control radios">
+            <legend>Assignment mechanism</legend>
+            <label><input type="radio" name="pgAssign" value="observational" checked /> Observational</label>
+            <label><input type="radio" name="pgAssign" value="randomized" /> Randomized</label>
+          </fieldset>
+          <fieldset class="control radios">
+            <legend>Hidden confounding (γ)</legend>
+            <label><input type="radio" name="pgHidden" value="0" checked /> Off</label>
+            <label><input type="radio" name="pgHidden" value="1.5" /> On (γ=1.5)</label>
+          </fieldset>
+        </div>
+
+        <div class="playground-main">
+          <div class="estimate-cards" id="pgEstimates" aria-live="polite"></div>
+          <div class="chart-card card">
+            <div class="chart-title" id="pgScatterTitle">Outcome vs. x0 by treatment arm</div>
+            <div id="pgScatter" class="chart"></div>
+            <p class="chart-caption" id="pgScatterCaption"></p>
+          </div>
+        </div>
+      </div>
+      <p class="provenance">
+        <strong>Provenance:</strong> every number in this panel is computed live in your browser from the
+        simulated cohort. The true ATE is the mean of the oracle CATE the simulator stores separately
+        from the observed data. Source: <code>data/synthetic.py</code>, <code>docs/learning/synthetic-dgp.md</code>.
+      </p>
+    </section>
+
+    <!-- 2. CAUSAL GRAPH -->
+    <section id="graph">
+      <div class="section-head">
+        <h2>2 · Interactive causal graph</h2>
+      </div>
+      <p class="section-intro">
+        The directed acyclic graph below is the project's actual structural model. Click or focus a node
+        to read its role. Toggle the assignment mechanism and hidden confounding to see which backdoor
+        paths open and close.
+      </p>
+      <div class="graph-grid">
+        <div class="card">
+          <div class="graph-controls">
+            <fieldset class="radios inline">
+              <legend class="sr-only">DAG assignment mode</legend>
+              <label><input type="radio" name="dagMode" value="observational" checked /> Observational</label>
+              <label><input type="radio" name="dagMode" value="randomized" /> Randomized</label>
+            </fieldset>
+            <label class="toggle"><input type="checkbox" id="dagHidden" /> Hidden confounder U active (γ&gt;0)</label>
+          </div>
+          <div id="dag" class="chart"></div>
+          <div id="dagLegend" class="dag-legend"></div>
+        </div>
+        <aside class="card dag-info" id="dagInfo" aria-live="polite">
+          <h4>Click a node</h4>
+          <p>Select any variable in the graph to read how it enters the data-generating process and what it implies for identification.</p>
+        </aside>
+      </div>
+      <div class="assumptions-grid" id="assumptions"></div>
+    </section>
+
+    <!-- 3. TREATMENT EFFECT EXPLORER -->
+    <section id="effects" class="band">
+      <div class="section-head">
+        <h2>3 · Treatment effect explorer</h2>
+        <span class="pill pill-empirical">Genuine exported predictions</span>
+        <span class="pill pill-synthetic">Synthetic ground truth available</span>
+      </div>
+      <p class="section-intro">
+        This explorer uses the <strong>actual row-aligned predictions</strong> saved by the M10
+        weak-overlap diagnostic replicate (seed 812001), not a browser stand-in. Because the experiment
+        is synthetic, oracle CATE is available for evaluation. Select the treated cohort to inspect ATT,
+        or compare overlap strata where propensity support is weak.
+      </p>
+      <div class="playground-grid">
+        <div class="controls card" role="group" aria-label="Treatment-effect subgroup controls">
+          <fieldset class="control radios">
+            <legend>Subgroup / estimand</legend>
+            <label><input type="radio" name="efGroup" value="all" checked /> All rows — ATE</label>
+            <label><input type="radio" name="efGroup" value="treated" /> Assigned treated — ATT</label>
+            <label><input type="radio" name="efGroup" value="control" /> Assigned control — ATC</label>
+            <label><input type="radio" name="efGroup" value="weak" /> Weak overlap (e&lt;.1 or e&gt;.9)</label>
+            <label><input type="radio" name="efGroup" value="adequate" /> Adequate overlap (.1≤e≤.9)</label>
+            <label><input type="radio" name="efGroup" value="low" /> Low propensity (e&lt;.1)</label>
+            <label><input type="radio" name="efGroup" value="high" /> High propensity (e&gt;.9)</label>
+          </fieldset>
+          <div class="diagnostic-meta" id="efMeta"></div>
+        </div>
+        <div class="playground-main">
+          <div class="estimate-cards" id="efEstimates" aria-live="polite"></div>
+          <div class="chart-card card">
+            <div class="chart-title">Estimated CATE vs. synthetic ground truth</div>
+            <div id="efScatter" class="chart"></div>
+            <p class="chart-caption">
+              Each point is one genuine saved test prediction. The diagonal is perfect agreement.
+              Highlighted points belong to the selected subgroup. Extreme estimates under weak overlap
+              explain the large PEHE in this diagnostic replicate.
+            </p>
+          </div>
+          <div class="chart-card card">
+            <div class="chart-title">True and estimated treatment-effect distributions</div>
+            <div id="efHist" class="chart"></div>
+          </div>
+        </div>
+      </div>
+      <div class="eval-grid effect-eval-grid">
+        <div class="chart-card card">
+          <div class="chart-title">DR calibration by predicted-effect quintile</div>
+          <div id="efCalibration" class="chart"></div>
+          <p class="chart-caption">
+            Points are held-out doubly-robust group effects; vertical whiskers are the exported
+            score-based 95% intervals. These are <strong>group calibration intervals</strong>, not
+            individual CATE confidence intervals.
+          </p>
+        </div>
+        <div class="chart-card card">
+          <div class="chart-title">Held-out uplift and centered Qini curves</div>
+          <div id="efUplift" class="chart"></div>
+          <p class="chart-caption">
+            Genuine saved curves ranked by the fitted CATE score. Gain and Qini are outcomes per
+            eligible row; equal-score blocks use expected random ordering.
+          </p>
+        </div>
+      </div>
+      <p class="provenance" id="efProvenance"></p>
+    </section>
+
+    <!-- 4. POLICY OPTIMIZATION -->
+    <section id="policy">
+      <div class="section-head">
+        <h2>4 · Treatment policy optimization</h2>
+        <span class="pill pill-validated">Browser calculation, validated vs. Python</span>
+      </div>
+      <p class="section-intro">
+        Given per-row effect estimates, costs and a budget, which customers do you treat? The allocator
+        below implements the repository's allocation objective and constraints (exact top-k for uniform
+        costs, exact grouped 0/1 knapsack enumeration for the displayed three-tier costs). It runs on a simulated cohort so the <em>true</em> policy value is known.
+        Compare the standard baseline policies against effect-based targeting.
+      </p>
+      <div class="playground-grid">
+        <div class="controls card" role="group" aria-label="Policy controls">
+          <div class="control">
+            <label for="polBudget">Treatment budget (coverage cap) <output id="polBudgetVal"></output></label>
+            <input type="range" id="polBudget" min="0.05" max="1" step="0.05" value="0.2" />
+            <span class="hint">Max fraction of the cohort that may be treated.</span>
+          </div>
+          <fieldset class="control radios">
+            <legend>Cost structure</legend>
+            <label><input type="radio" name="polCost" value="uniform" checked /> Uniform (1 per row)</label>
+            <label><input type="radio" name="polCost" value="heterogeneous" /> By group (0.5 / 1 / 1.5)</label>
+          </fieldset>
+          <fieldset class="control radios">
+            <legend>Objective</legend>
+            <label><input type="radio" name="polObj" value="outcome" checked /> Incremental outcomes</label>
+            <label><input type="radio" name="polObj" value="net_value" /> Incremental net value</label>
+          </fieldset>
+          <div class="control">
+            <label for="polSeed">Cohort seed <output id="polSeedVal"></output></label>
+            <input type="range" id="polSeed" min="1" max="100" step="1" value="21" />
+          </div>
+          <p class="hint">Cohort: 600 rows, binary outcome, nonlinear effects. Conversion value = 16 (net-value objective).</p>
+          <p id="polSolver" class="note ok" aria-live="polite"></p>
+        </div>
+        <div class="playground-main">
+          <div class="chart-card card">
+            <div class="chart-title">Policy value vs. treatment budget</div>
+            <div id="polCurve" class="chart"></div>
+            <p class="chart-caption">True incremental value (from oracle CATE) achieved by each policy as the budget grows. The oracle is the best feasible policy at each budget.</p>
+          </div>
+          <div class="policy-table-wrap">
+            <table class="data-table" id="polTable">
+              <caption>Policies at the selected budget — true value from the simulation oracle</caption>
+              <thead>
+                <tr><th scope="col">Policy</th><th scope="col">Treated</th><th scope="col">Spend</th><th scope="col">True value</th><th scope="col">Regret vs. oracle</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="provenance">
+        <strong>Provenance:</strong> selections, spend and objective values come from the ported allocator and
+        match the Python solver on shared fixtures (run the validation panel). True value and regret use the
+        simulator's oracle CATE. Costs and the conversion value are hypothetical, as in the repository.
+      </p>
+    </section>
+
+    <!-- 5. EVALUATION DASHBOARD -->
+    <section id="evaluation" class="band">
+      <div class="section-head">
+        <h2>5 · Scientific evaluation dashboard</h2>
+        <span class="pill pill-empirical">Genuine experimental results</span>
+      </div>
+      <p class="section-intro">
+        Everything in this section is read directly from the repository's exported evidence
+        (<code>report/evidence/summary.json</code>, <code>ablation.csv</code>). These are the frozen
+        100-replicate primary study, the 18-case exploratory suite, the CATE interval-coverage study,
+        and the bounded public-data checks. No value here is recomputed by the browser.
+      </p>
+
+      <div class="eval-grid">
+        <div class="card">
+          <h3>Primary result — the headline, and it is negative</h3>
+          <p class="muted small">
+            Paired difference, validation-tuned spread policy minus point uplift, over 100 independent
+            replicates. Below zero means the uncertainty penalty <em>lost</em> incremental outcomes.
+          </p>
+          <div id="primaryInterval" class="chart"></div>
+          <p id="primaryVerdict" class="verdict"></p>
+        </div>
+        <div class="card">
+          <h3>Policy values in the primary study</h3>
+          <p class="muted small">Mean true incremental outcomes per 1,000 eligible rows, with the 10th-percentile lower tail across replicates.</p>
+          <div id="primaryPolicies" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ablations — where does the penalty help or hurt?</h3>
+        <p class="muted small">
+          Tuned-minus-point difference with unadjusted 95% intervals across 18 exploratory scenarios
+          (8 replicates each). Select a factor to sort. Hidden confounding is the only case where the
+          penalty is essentially neutral.
+        </p>
+        <div class="ablation-controls">
+          <label for="abSort">Sort by</label>
+          <select id="abSort">
+            <option value="value">Effect size (most negative first)</option>
+            <option value="name">Scenario name</option>
+          </select>
+        </div>
+        <div id="ablationChart" class="chart"></div>
+      </div>
+
+      <div class="eval-grid">
+        <div class="card">
+          <h3>CATE interval coverage vs. width</h3>
+          <p class="muted small">
+            Synthetic coverage study (nominal 95%). Narrower refit ranges can coexist with severe
+            undercoverage under nonlinear misspecification — a key caution for trusting uncertainty.
+          </p>
+          <div id="coverageChart" class="chart"></div>
+        </div>
+        <div class="card">
+          <h3>Rare high-benefit segment</h3>
+          <p class="muted small">
+            Group c with x1 &gt; 0.7, true risk difference 0.30. Counts of this high-benefit segment
+            selected by each policy (summed over 8 replicates, of 229 eligible test rows).
+          </p>
+          <div id="segmentChart" class="chart"></div>
+          <p class="chart-caption">The uncertainty penalty deprioritizes a genuinely beneficial but under-sampled group.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Public-data offline checks</h3>
+        <p class="muted small">
+          Doubly-robust offline point estimates on bounded samples from the Hillstrom email trial
+          (checksum-verified release) and a revision-checked Criteo viewer preview. These are
+          observational offline contrasts with <strong>no counterfactual ground truth</strong>.
+        </p>
+        <div class="table-scroll">
+          <table class="data-table" id="publicTable">
+            <thead>
+              <tr>
+                <th scope="col">Dataset</th><th scope="col">Outcome</th><th scope="col">Scope</th>
+                <th scope="col">Test rows</th><th scope="col">Point vs. none (DR)</th>
+                <th scope="col">Tuned vs. none (DR)</th><th scope="col">Tuned − point (DR)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. METHODOLOGY -->
+    <section id="methodology">
+      <div class="section-head"><h2>6 · Research methodology &amp; limitations</h2></div>
+      <div class="method-grid">
+        <article class="card">
+          <h3>Estimands &amp; identification</h3>
+          <p>The target is the conditional average treatment effect</p>
+          <p class="math">τ(x) = E[Y(1) − Y(0) | X = x] = μ₁(x) − μ₀(x).</p>
+          <p>Identification rests on four assumptions, each with its own diagnostic:</p>
+          <ul class="tight">
+            <li><strong>Consistency:</strong> Y = Y(T); treatment versions and outcome windows match the question.</li>
+            <li><strong>Conditional exchangeability:</strong> (Y(0), Y(1)) ⟂ T | X. Randomization supports it; observed balance cannot prove it.</li>
+            <li><strong>Positivity / overlap:</strong> 0 &lt; e(x) &lt; 1 on the target support. Checked via propensity tails and weighted ESS.</li>
+            <li><strong>No interference:</strong> each unit's outcome depends only on its own assignment.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Estimators implemented</h3>
+          <ul class="tight">
+            <li><strong>Meta-learners:</strong> S, T, X with linear / random-forest / LightGBM bases.</li>
+            <li><strong>Orthogonal:</strong> cross-fitted R- and DR-learners (matched EconML to ~1e-15).</li>
+            <li><strong>Honest forest:</strong> EconML GRF on out-of-fold residuals with pointwise intervals.</li>
+            <li><strong>DR score:</strong> Γ = μ̂₁ − μ̂₀ + T(Y−μ̂₁)/ê − (1−T)(Y−μ̂₀)/(1−ê), used for offline policy value.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Uncertainty &amp; its limits</h3>
+          <p>The candidate score is <span class="math-inline">τ̂ − λ·s</span>, where <span class="math-inline">s</span> is the standard deviation across bootstrap training refits. This is a heuristic proxy for epistemic uncertainty, not a calibrated interval.</p>
+          <p class="note warn">Refit spread describes sensitivity to the estimation procedure. Misspecification can produce consistently biased effects with <em>small</em> spread — exactly the nonlinear-case undercoverage you can see in the dashboard.</p>
+        </article>
+        <article class="card">
+          <h3>Allocation</h3>
+          <p>Choose aᵢ ∈ {0,1} to maximize incremental value subject to a spend budget Σcᵢaᵢ ≤ B and a coverage cap Σaᵢ ≤ ⌊nf⌋. Uniform costs reduce to top-k; heterogeneous costs use a general integer program in the repository (HiGHS) and exact cost-tier enumeration for the bundled browser cohort.</p>
+        </article>
+        <article class="card limitations">
+          <h3>Limitations &amp; honesty</h3>
+          <ul class="tight">
+            <li>The primary result is a <strong>loss</strong>, reported as such; the interval straddles the practical benchmark.</li>
+            <li>The primary estimate is conditional on the prespecified simulator, LightGBM settings and budget.</li>
+            <li>Public results are offline point estimates on bounded samples; no live-campaign claim is made.</li>
+            <li>Criteo conversion had zero test events — reported but essentially uninformative.</li>
+            <li>Only the one prespecified contrast is confirmatory; all ablations are exploratory and unadjusted.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Reproduce</h3>
+          <pre class="code">uv sync --locked
+uv run --locked pytest
+# frozen primary study (~5 min, 6 CPU workers)
+uv run --locked causal-study --study primary --workers 6
+uv run --locked causal-study --study exploratory --workers 2
+# rebuild the evidence this showcase reads
+uv run --locked python -m \
+  causal_ml_treatment_optimization.experiments.report_evidence \
+  --output-dir report/evidence</pre>
+          <p class="muted small">CPU-only; no accelerator required. See <code>QUICKSTART.md</code> and <code>report/REPRODUCE.md</code>.</p>
+        </article>
+      </div>
+      <div class="refs card">
+        <h3>Key references</h3>
+        <ul class="tight small">
+          <li>Künzel et al. (2019), Metalearners for HTE. PNAS.</li>
+          <li>Nie &amp; Wager (2021), Quasi-oracle estimation (R-learner). Biometrika.</li>
+          <li>Kennedy (2023), Towards optimal doubly robust CATE estimation. arXiv:2004.14497.</li>
+          <li>Wager &amp; Athey (2018); Athey, Tibshirani &amp; Wager (2019), Generalized Random Forests.</li>
+          <li>Athey &amp; Wager (2021), Policy learning with observational data. Econometrica.</li>
+          <li>Jin et al., Policy learning "without" overlap. arXiv:2212.09900.</li>
+          <li>Diemert et al. (2018), Criteo uplift benchmark (corrected v2.1).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Interactive showcase for a research-engineering portfolio project. Synthetic panels are clearly
+      labeled educational simulations; the evaluation dashboard reports genuine exported experimental
+      results. Built with vanilla HTML, CSS and ES-module JavaScript — no backend, no CDN, no build step.
+    </p>
+    <p class="muted small">Author: Amrit Satpathy · December 2026</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

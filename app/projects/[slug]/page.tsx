@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects } from "@/content";
+import { projects, isShowcaseSlug } from "@/content";
 import { projectDetailBySlug } from "@/content";
 import { ProjectDetailView } from "@/components/projects/project-detail-view";
 
@@ -9,8 +9,12 @@ type Params = { slug: string };
 
 export const dynamicParams = false;
 
+// Showcase slugs are served as static sites via next.config rewrites, so they
+// are excluded here to avoid generating a conflicting detail page.
 export function generateStaticParams(): Params[] {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects
+    .filter((p) => !isShowcaseSlug(p.slug))
+    .map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({

@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "kind": "project-status",
+  "generated_at": "2026-12-14T03:13:37+00:00",
+  "provenance": "actual",
+  "generator": "showcase/tools/build_data.py",
+  "project": "Evaluation-Driven Agentic RAG System",
+  "research_question": "Does bounded adaptive retrieval improve grounded technical QA within a latency and token budget?",
+  "note": "Status mirrors PROGRESS.md / PLANS.md. M0–M9 complete (M9 is a pilot); M10–M13 planned. The showcase labels any capability that is partial or planned and uses empty states / clearly-tagged synthetic fixtures for those.",
+  "milestones": [
+    {
+      "id": "M0",
+      "label": "Research & design",
+      "status": "complete"
+    },
+    {
+      "id": "M1",
+      "label": "Ingestion & chunking",
+      "status": "complete"
+    },
+    {
+      "id": "M2",
+      "label": "Dense search (Qdrant + BGE-small)",
+      "status": "complete"
+    },
+    {
+      "id": "M3",
+      "label": "Lexical & hybrid search (BM25 + RRF)",
+      "status": "complete"
+    },
+    {
+      "id": "M4",
+      "label": "Baseline RAG & cross-encoder reranking",
+      "status": "complete"
+    },
+    {
+      "id": "M5",
+      "label": "Bounded LangGraph routing",
+      "status": "complete"
+    },
+    {
+      "id": "M6",
+      "label": "Adaptive / multi-hop retrieval",
+      "status": "complete"
+    },
+    {
+      "id": "M7",
+      "label": "Controlled MCP tools",
+      "status": "complete"
+    },
+    {
+      "id": "M8",
+      "label": "Evidence verification & guardrails",
+      "status": "complete"
+    },
+    {
+      "id": "M9",
+      "label": "Dataset & offline evaluation (pilot)",
+      "status": "complete"
+    },
+    {
+      "id": "M10",
+      "label": "Observability & cost accounting",
+      "status": "planned"
+    },
+    {
+      "id": "M11",
+      "label": "FastAPI serving & local services",
+      "status": "planned"
+    },
+    {
+      "id": "M12",
+      "label": "Benchmarks & ablations",
+      "status": "planned"
+    },
+    {
+      "id": "M13",
+      "label": "Technical audit & portfolio",
+      "status": "planned"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "LangGraph agent orchestration",
+      "status": "implemented",
+      "milestone": "M5",
+      "detail": "Typed bounded graph with 3 routing strategies."
+    },
+    {
+      "name": "Query routing / classification",
+      "status": "implemented",
+      "milestone": "M5",
+      "detail": "Fixed, deterministic and schema-validated model routes."
+    },
+    {
+      "name": "Document ingestion & chunking",
+      "status": "implemented",
+      "milestone": "M1",
+      "detail": "4 strategies, SQLite catalog, 206 chunks."
+    },
+    {
+      "name": "BM25 lexical retrieval",
+      "status": "implemented",
+      "milestone": "M3",
+      "detail": "Qdrant native BM25, validated by hand calc."
+    },
+    {
+      "name": "Dense retrieval",
+      "status": "implemented",
+      "milestone": "M2",
+      "detail": "BGE-small ONNX, 1.00 recall-vs-exact (smoke)."
+    },
+    {
+      "name": "Hybrid retrieval (RRF)",
+      "status": "implemented",
+      "milestone": "M3",
+      "detail": "Weighted/unweighted reciprocal rank fusion."
+    },
+    {
+      "name": "Cross-encoder reranking",
+      "status": "implemented",
+      "milestone": "M4",
+      "detail": "Opt-in CPU MiniLM, measured latency/quality trade-off."
+    },
+    {
+      "name": "Qdrant integration",
+      "status": "implemented",
+      "milestone": "M2/M3",
+      "detail": "Versioned index, filters, restart persistence."
+    },
+    {
+      "name": "MCP tool integration",
+      "status": "implemented",
+      "milestone": "M7",
+      "detail": "Official SDK, 2 allowlisted read-only tools."
+    },
+    {
+      "name": "Citation generation",
+      "status": "implemented",
+      "milestone": "M4/M8",
+      "detail": "Resolved citation IDs with literal support checks."
+    },
+    {
+      "name": "Guardrails & abstention",
+      "status": "implemented",
+      "milestone": "M8",
+      "detail": "Input screening, verification, calibrated thresholds."
+    },
+    {
+      "name": "RAGAS evaluation",
+      "status": "partial",
+      "milestone": "M9",
+      "detail": "Pilot on 40 dev examples; partial judge coverage; held-out unscored."
+    },
+    {
+      "name": "Langfuse observability",
+      "status": "planned",
+      "milestone": "M10",
+      "detail": "Design documented; not yet implemented."
+    },
+    {
+      "name": "FastAPI serving",
+      "status": "planned",
+      "milestone": "M11",
+      "detail": "Design documented; not yet implemented."
+    }
+  ],
+  "test_summary": {
+    "provenance": "actual",
+    "source": "PROGRESS.md (M9 run)",
+    "cpu_tests_passed": 207,
+    "asset_skips": 3,
+    "note": "207 passed on CPU with 3 legacy reranker/generator asset skips and one expected embedded-Qdrant warning."
+  }
+}

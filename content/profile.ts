@@ -1,4 +1,4 @@
-import type { Profile, NavItem, FocusArea, SocialLink } from "./types";
+import type { Profile, NavItem, SocialLink } from "./types";
 
 /**
  * Canonical personal information. This is the single source of truth for
@@ -7,7 +7,7 @@ import type { Profile, NavItem, FocusArea, SocialLink } from "./types";
  */
 
 export const RESUME_URL =
-  "https://amritsat-resume.s3.ap-southeast-2.amazonaws.com/AmritSatpathy1Pager.pdf";
+  "https://amritsat-resume.s3.ap-southeast-2.amazonaws.com/AmritSatpathyAI.pdf";
 
 export const social: SocialLink[] = [
   {
@@ -29,18 +29,29 @@ export const social: SocialLink[] = [
 
 export const profile: Profile = {
   name: "Amrit Satpathy",
-  headline: "Software engineer working toward ML & AI systems",
+  headline: "Former Amazon SDE II",
   tagline: "Building intelligent systems that scale.",
   intro:
-    "Former Amazon SDE II with ~4.5 years building scalable backend and data systems, now pursuing a Master's in Data Science & Machine Learning at NUS. I work at the intersection of distributed systems, machine learning, and AI research.",
+    "Former Amazon SDE II with four years of software engineering experience across generative AI applications, NLP-powered systems, and scalable cloud infrastructure. NUS M.Sc. Data Science & Machine Learning candidate specializing in LLM applications, agentic workflows, and inference optimization.",
   location: "Singapore",
   email: "satpathy.amrit@gmail.com",
-  phone: "+91 7683982955",
+  phone: "+65 88076463",
   availability:
-    "Exploring ML / research engineering internships and university research collaborations.",
+    "Exploring ML / AI / research engineering internships and university research collaborations.",
   social,
   resumeUrl: RESUME_URL
 };
+
+/**
+ * First-person bio narrative. Single source of truth, shown in the homepage
+ * "Current activity" section and on the About page. Plain, verified facts.
+ */
+export const bio: string[] = [
+  "I spent four years as a software engineer at Amazon, finishing as an SDE II. The work spanned scalable cloud infrastructure, NLP-powered operational systems, and payment risk — the kind of reliability, performance, and cost engineering that only shows up when a system runs at scale.",
+  "My last year pulled me firmly toward applied AI. I built a generative-AI tool for application security reviews on Amazon Bedrock, Kendra, and MCP, and worked on telemetry pipelines feeding payment-risk models. Grounding a foundation model in real retrieval, and giving it controlled tool access, is what made its output trustworthy — and it made me want to work closer to the models themselves.",
+  "So I left to pursue an M.Sc. in Data Science and Machine Learning at NUS. I'm using it to strengthen the foundations — statistics, optimization, deep learning — while keeping one foot in the production-systems world I came from.",
+  "My focus now is LLM applications, agentic workflows, and inference optimization: retrieval-augmented and agentic systems, KV-cache-aware request routing, efficient Transformer training, and the infrastructure that makes models practical to serve. The projects on this site are where I'm working those ideas out in the open."
+];
 
 /**
  * Navigation. `primary` items appear in the navbar; the rest live in the
@@ -50,47 +61,6 @@ export const navigation: NavItem[] = [
   { label: "Home", href: "/", primary: true },
   { label: "Experience", href: "/experience", primary: true },
   { label: "Projects", href: "/projects", primary: true },
-  { label: "Research", href: "/research", primary: true },
-  { label: "Lab", href: "/lab", primary: true },
-  { label: "About", href: "/about", primary: true },
-  { label: "Skills", href: "/skills", primary: false },
-  { label: "Writing", href: "/writing", primary: false },
-  { label: "Now", href: "/now", primary: false },
-  { label: "Contact", href: "/contact", primary: false },
-  { label: "Resume", href: "/resume", primary: false }
+  { label: "Research", href: "/research", primary: true }
 ];
 
-/**
- * Current technical focus areas. Referenced by role configs so each role can
- * surface a relevant subset without duplicating copy.
- */
-export const focusAreas: FocusArea[] = [
-  {
-    id: "ml-systems",
-    label: "ML systems",
-    blurb:
-      "Infrastructure that makes models reliable and cheap to serve at scale."
-  },
-  {
-    id: "distributed-systems",
-    label: "Distributed systems",
-    blurb:
-      "High-availability services, data pipelines, and cost-aware architecture."
-  },
-  {
-    id: "efficient-inference",
-    label: "Efficient AI inference",
-    blurb:
-      "Caching, routing, batching, and quantization for lower-latency LLM serving."
-  },
-  {
-    id: "research-engineering",
-    label: "Research engineering",
-    blurb: "Reproducing papers and turning research ideas into working systems."
-  },
-  {
-    id: "applied-ml",
-    label: "Applied machine learning",
-    blurb: "Shipping ML that solves a concrete production problem."
-  }
-];

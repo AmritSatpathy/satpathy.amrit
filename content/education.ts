@@ -10,31 +10,20 @@ export const education: EducationEntry[] = [
   {
     school: "National University of Singapore",
     location: "Singapore",
-    degree: "Master's in Data Science & Machine Learning",
-    period: "In progress",
-    detail:
-      "Focused on statistics, machine learning, and data-driven research.",
-    coursework: [], // add courses as confirmed (see CONTENT_GAPS.md)
+    degree: "M.Sc. in Data Science & Machine Learning",
+    period: "Aug 2026 - Present",
+    coursework: [
+      "Principles of Machine Learning",
+      "Introduction to Big Data for Industry",
+      "Scalable Distributed Computing for Data Science"
+    ],
     current: true
   },
   {
     school: "Vellore Institute of Technology",
     location: "Chennai, India",
     degree: "B.Tech, Computer Science Engineering",
-    period: "2018 - 2022",
-    detail: "CGPA 8.78.",
-    coursework: [
-      "Artificial Intelligence",
-      "Database Management Systems",
-      "Computer Vision",
-      "Linear Algebra"
-    ]
-  },
-  {
-    school: "DAV Chandrasekharpur",
-    location: "Bhubaneswar, India",
-    degree: "Grade 12, Science (Computer Science)",
-    period: "2016 - 2018",
-    detail: "Score 93.4%."
+    period: "Jul 2018 - Jul 2022",
+    detail: "CGPA 8.78 / 10."
   }
 ];

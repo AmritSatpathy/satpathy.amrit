@@ -12,43 +12,38 @@ export const DEFAULT_ROLE: RoleId = "general";
 export const roles: Record<RoleId, RoleConfig> = {
   general: {
     id: "general",
-    label: "General overview",
-    shortLabel: "Overview",
+    label: "AI Engineer",
+    shortLabel: "AI Engineer",
     summary:
-      "An experienced software engineer building expertise at the intersection of scalable systems, machine learning, and AI research.",
-    focusAreaIds: [
-      "ml-systems",
-      "distributed-systems",
-      "efficient-inference",
-      "research-engineering",
-      "applied-ml"
-    ],
+      "Former Amazon SDE II with four years of software engineering experience across generative AI applications, NLP-powered systems, and scalable cloud infrastructure — now an NUS M.Sc. candidate specializing in LLM applications, agentic workflows, and inference optimization.",
     resumeUrl: RESUME_URL
   },
   mle: {
     id: "mle",
-    label: "Machine Learning Engineering",
-    shortLabel: "ML Engineering",
+    label: "ML Engineer",
+    shortLabel: "ML Engineer",
     summary:
-      "A production engineer applying ~4.5 years of distributed-systems experience to building and serving machine learning systems efficiently at scale.",
-    focusAreaIds: ["ml-systems", "efficient-inference", "distributed-systems"]
-    // resumeUrl omitted -> falls back to the general resume
+      "Former Amazon SDE II with four years of experience in production ML feature pipelines, fraud-detection infrastructure, and scalable distributed systems, with master's projects in recommendation systems and LLM inference optimization.",
+    resumeUrl:
+      "https://amritsat-resume.s3.ap-southeast-2.amazonaws.com/AmritSatpathyMLE.pdf"
   },
   research: {
     id: "research",
-    label: "Research Engineering",
-    shortLabel: "Research Eng",
+    label: "Research Engineer",
+    shortLabel: "Research Engineer",
     summary:
-      "An engineer who turns research into working systems — reproducing papers, running experiments, and building the infrastructure that research depends on.",
-    focusAreaIds: ["research-engineering", "efficient-inference", "ml-systems"]
+      "Former Amazon SDE II with four years in distributed systems, performance optimization, and scalable infrastructure, now working on compute-efficient Transformer training, LLM inference optimization, and controlled performance benchmarking.",
+    resumeUrl:
+      "https://amritsat-resume.s3.ap-southeast-2.amazonaws.com/AmritSatpathyRE.pdf"
   },
   scientist: {
     id: "scientist",
-    label: "Applied Science",
-    shortLabel: "Applied Science",
+    label: "Applied Scientist",
+    shortLabel: "Applied Scientist",
     summary:
-      "An applied engineer pairing production experience with a machine-learning master's to take applied-ML problems from data to deployed system.",
-    focusAreaIds: ["applied-ml", "ml-systems", "research-engineering"]
+      "NUS M.Sc. candidate and former Amazon SDE II with four years supporting fraud-risk assessment, ML model monitoring, and controlled experimentation. Research interests: causal inference, statistical learning, uncertainty quantification, and recommendation systems.",
+    resumeUrl:
+      "https://amritsat-resume.s3.ap-southeast-2.amazonaws.com/AmritSatpathyAppliedScientist.pdf"
   }
 };
 

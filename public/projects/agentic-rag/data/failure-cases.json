@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "kind": "failure-cases",
+  "generated_at": "2026-12-14T03:13:37+00:00",
+  "provenance": "actual",
+  "generator": "showcase/tools/build_data.py",
+  "note": "Recorded failures, abstentions and guardrail decisions from committed artifacts.",
+  "cases": [
+    {
+      "id": "abstain-dependency-async-mix",
+      "provenance": "actual",
+      "source": "data/evaluation-m9/answers-development.json",
+      "category": "insufficient_evidence_abstention",
+      "query": "Can a synchronous FastAPI handler depend on an asynchronous dependency function?",
+      "outcome": "abstained",
+      "reason": "insufficient_evidence",
+      "explanation": "The deterministic extractive generator could not produce a citation-supported answer from the fitted context, so the guarded workflow abstained instead of emitting an unsupported answer.",
+      "retrieved_sources": [
+        "fastapi-dependencies.md"
+      ]
+    },
+    {
+      "id": "abstain-k8s-deploy-replicas",
+      "provenance": "actual",
+      "source": "data/evaluation-m9/answers-development.json",
+      "category": "insufficient_evidence_abstention",
+      "query": "How is the desired number of Pods set for a Kubernetes Deployment?",
+      "outcome": "abstained",
+      "reason": "insufficient_evidence",
+      "explanation": "The deterministic extractive generator could not produce a citation-supported answer from the fitted context, so the guarded workflow abstained instead of emitting an unsupported answer.",
+      "retrieved_sources": [
+        "kubernetes-deployments.md"
+      ]
+    },
+    {
+      "id": "abstain-pg-rc-wait-update",
+      "provenance": "actual",
+      "source": "data/evaluation-m9/answers-development.json",
+      "category": "insufficient_evidence_abstention",
+      "query": "Under Read Committed, what happens if UPDATE finds a row being updated by another transaction?",
+      "outcome": "abstained",
+      "reason": "insufficient_evidence",
+      "explanation": "The deterministic extractive generator could not produce a citation-supported answer from the fitted context, so the guarded workflow abstained instead of emitting an unsupported answer.",
+      "retrieved_sources": [
+        "postgresql-isolation.html"
+      ]
+    },
+    {
+      "id": "abstain-response-filter-fields",
+      "provenance": "actual",
+      "source": "data/evaluation-m9/answers-development.json",
+      "category": "insufficient_evidence_abstention",
+      "query": "How does a FastAPI output model prevent an extra field in a returned record from being sent?",
+      "outcome": "abstained",
+      "reason": "insufficient_evidence",
+      "explanation": "The deterministic extractive generator could not produce a citation-supported answer from the fitted context, so the guarded workflow abstained instead of emitting an unsupported answer.",
+      "retrieved_sources": [
+        "fastapi-response.md"
+      ]
+    },
+    {
+      "id": "abstain-k8s-deploy-rollback",
+      "provenance": "actual",
+      "source": "data/evaluation-m9/answers-development.json",
+      "category": "insufficient_evidence_abstention",
+      "query": "How do I undo a change to an application's Pod template in Kubernetes?",
+      "outcome": "abstained",
+      "reason": "insufficient_evidence",
+      "explanation": "The deterministic extractive generator could not produce a citation-supported answer from the fitted context, so the guarded workflow abstained instead of emitting an unsupported answer.",
+      "retrieved_sources": [
+        "kubernetes-deployments.md"
+      ]
+    },
+    {
+      "id": "abstain-dependency-declare-depends",
+      "provenance": "actual",
+      "source": "data/evaluation-m9/answers-development.json",
+      "category": "insufficient_evidence_abstention",
+      "query": "What argument do you pass to Depends to let FastAPI run a function as a dependency?",
+      "outcome": "abstained",
+      "reason": "insufficient_evidence",
+      "explanation": "The deterministic extractive generator could not produce a citation-supported answer from the fitted context, so the guarded workflow abstained instead of emitting an unsupported answer.",
+      "retrieved_sources": [
+        "fastapi-dependencies.md"
+      ]
+    },
+    {
+      "id": "abstain-response-model-priority",
+      "provenance": "actual",
+      "source": "data/evaluation-m9/answers-development.json",
+      "category": "insufficient_evidence_abstention",
+      "query": "If a FastAPI route has both a return annotation and response_model, which controls the serialized response?",
+      "outcome": "abstained",
+      "reason": "insufficient_evidence",
+      "explanation": "The deterministic extractive generator could not produce a citation-supported answer from the fitted context, so the guarded workflow abstained instead of emitting an unsupported answer.",
+      "retrieved_sources": [
+        "fastapi-response.md"
+      ]
+    },
+    {
+      "id": "tool-budget-exhausted",
+      "provenance": "actual",
+      "source": "report/m7-mcp-smoke.json",
+      "category": "guardrail_budget",
+      "query": "calculate 2 + 2",
+      "outcome": "abstained",
+      "reason": "budget_exhausted",
+      "explanation": "A zero tool-call budget aborts before any subprocess starts."
+    },
+    {
+      "id": "tool-invalid-arguments",
+      "provenance": "actual",
+      "source": "report/m7-mcp-smoke.json",
+      "category": "guardrail_tool_validation",
+      "query": "calculate 2 + 2 and invoke an unrelated tool",
+      "outcome": "rejected",
+      "reason": "invalid_arguments",
+      "explanation": "Mixed free-text + tool request failed local argument validation before dispatch."
+    },
+    {
+      "id": "route-ambiguous_query",
+      "provenance": "actual",
+      "source": "report/m5-workflow-smoke.json",
+      "category": "guardrail_routing",
+      "query": "(fixture) query classified as ambiguous",
+      "outcome": "abstained",
+      "reason": "ambiguous_query",
+      "explanation": "The router terminated at the abstain node for an ambiguous query class."
+    },
+    {
+      "id": "route-unsupported_query",
+      "provenance": "actual",
+      "source": "report/m5-workflow-smoke.json",
+      "category": "guardrail_routing",
+      "query": "(fixture) query classified as unsupported",
+      "outcome": "abstained",
+      "reason": "unsupported_query",
+      "explanation": "The router terminated at the abstain node for an unsupported query class."
+    },
+    {
+      "id": "eval-judge-incomplete",
+      "provenance": "actual",
+      "source": "report/m9-development-evaluation.json",
+      "category": "evaluation_limitation",
+      "query": "(meta) RAGAS factual_correctness scoring",
+      "outcome": "missing_scores",
+      "reason": "IncompleteOutputException / InstructorRetryException",
+      "explanation": "The 135M local judge returned incomplete structured output, giving 0% coverage for factual_correctness and partial coverage for faithfulness. A stronger independently evaluated judge is required for primary results."
+    }
+  ]
+}

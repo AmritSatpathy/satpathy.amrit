@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <base href="/projects/transformer-engine/" data-portfolio-base />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Efficient Transformer Training Engine — Technical Showcase</title>
+  <meta name="description" content="Interactive showcase of a small decoder-only Transformer training engine: architecture explorer, attention playground, resource calculator, and measured experiment dashboards on TinyStories." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" href="data/fixtures.json" as="fetch" crossorigin="anonymous" />
+</head>
+<body>
+<!--portfolio-bar--><div id="portfolio-bar" role="navigation" aria-label="Portfolio" style="all:unset;display:flex;box-sizing:border-box;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px clamp(12px,4vw,28px);background:#0b0c0e;color:#f2f3f5;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.12);position:relative;z-index:2147483647;"><a href="/projects" style="all:unset;cursor:pointer;color:#6fe0a6;font-weight:600;display:inline-flex;align-items:center;gap:6px;">← Back to Projects</a><a href="https://github.com/AmritSatpathy/Efficient-Transformer-Training-Engine" target="_blank" rel="noopener noreferrer" style="all:unset;cursor:pointer;color:#a6a7ad;font-weight:600;">Source Code ↗</a></div><!--/portfolio-bar-->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-title">Efficient Transformer Training Engine</span>
+        <span class="brand-sub">Decoder-only LM · resource trade-offs on TinyStories</span>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#architecture">Architecture</a>
+      <a href="#attention">Attention</a>
+      <a href="#calculator">Resources</a>
+      <a href="#dashboard">Experiments</a>
+      <a href="#ablations">Ablations</a>
+      <a href="#report">Report</a>
+    </nav>
+    <div class="header-controls">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" title="Toggle light / dark theme">
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Research engineering portfolio · interactive</p>
+      <h1>How architecture and runtime choices trade off quality, speed, and GPU memory</h1>
+      <p class="hero-lede">
+        A controlled study of small decoder-only Transformers trained from scratch on a pinned
+        TinyStories subset. Explore the real architecture, replay the attention math in your
+        browser, estimate memory from first principles, and inspect measured results from four
+        paired-seed budget studies on CPU and an RTX 3050 Ti Laptop GPU.
+      </p>
+      <div class="hero-stats" id="hero-stats" role="list"></div>
+      <p class="hero-note">
+        All numbers labelled <span class="pill pill-measured">measured</span> come from exported
+        study logs. Numbers labelled <span class="pill pill-theory">estimate</span> are computed
+        from documented formulas in your browser. The two are never mixed.
+      </p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- 1. ARCHITECTURE EXPLORER -->
+    <section id="architecture" class="panel">
+      <div class="panel-head">
+        <h2>1 · Interactive architecture explorer</h2>
+        <p class="panel-sub">
+          The pre-norm decoder stack as implemented in
+          <code>model/decoder.py</code>. Pick a reference configuration, then select a stage to
+          see its tensor shapes, parameter count, operations, and computational complexity. Counts
+          are computed from the model's own parameter formula and match the repository tests.
+        </p>
+      </div>
+
+      <div class="arch-controls" id="arch-controls"></div>
+
+      <div class="arch-layout">
+        <div class="arch-diagram" id="arch-diagram" role="list" aria-label="Transformer stages"></div>
+        <aside class="arch-inspector" id="arch-inspector" aria-live="polite"></aside>
+      </div>
+
+      <div class="arch-totals" id="arch-totals"></div>
+    </section>
+
+    <!-- 2. ATTENTION PLAYGROUND -->
+    <section id="attention" class="panel">
+      <div class="panel-head">
+        <h2>2 · Attention mechanism playground</h2>
+        <p class="panel-sub">
+          A faithful browser reimplementation of the reference scaled dot-product attention in
+          <code>model/attention.py</code>: fused QKV, head reshape, grouped KV sharing (MHA / GQA /
+          MQA), optional interleaved RoPE, causal masking, and scale-after-matmul. Deterministic
+          small tensors are checked against fixtures exported from the PyTorch module in float64.
+        </p>
+      </div>
+
+      <div class="attn-controls" id="attn-controls"></div>
+
+      <div id="attn-validation" class="validation-banner" aria-live="polite"></div>
+
+      <div class="attn-grid">
+        <figure class="attn-card">
+          <figcaption>Query <span class="muted">Q · [heads, T, d]</span></figcaption>
+          <div class="matrix" id="attn-q"></div>
+        </figure>
+        <figure class="attn-card">
+          <figcaption>Key <span class="muted">K · [kv_heads, T, d]</span></figcaption>
+          <div class="matrix" id="attn-k"></div>
+        </figure>
+        <figure class="attn-card">
+          <figcaption>Value <span class="muted">V · [kv_heads, T, d]</span></figcaption>
+          <div class="matrix" id="attn-v"></div>
+        </figure>
+      </div>
+
+      <div class="attn-head-row" id="attn-head-row"></div>
+
+      <div class="attn-flow">
+        <figure class="attn-card wide">
+          <figcaption>Scores <span class="muted">QKᵀ / √d · [T, T]</span></figcaption>
+          <div class="matrix heat" id="attn-scores"></div>
+        </figure>
+        <figure class="attn-card wide">
+          <figcaption>Causal mask <span class="muted">j &gt; i ⇒ −∞</span></figcaption>
+          <div class="matrix heat" id="attn-mask"></div>
+        </figure>
+        <figure class="attn-card wide">
+          <figcaption>Softmax weights <span class="muted">rows sum to 1</span></figcaption>
+          <div class="matrix heat prob" id="attn-weights"></div>
+        </figure>
+        <figure class="attn-card wide">
+          <figcaption>Attention output <span class="muted">weights · V · [T, d]</span></figcaption>
+          <div class="matrix" id="attn-output"></div>
+        </figure>
+      </div>
+
+      <details class="variant-notes" id="attn-variant-notes">
+        <summary>How the variants differ</summary>
+        <div class="variant-body"></div>
+      </details>
+    </section>
+
+    <!-- 3. RESOURCE CALCULATOR -->
+    <section id="calculator" class="panel">
+      <div class="panel-head">
+        <h2>3 · Transformer resource calculator</h2>
+        <p class="panel-sub">
+          Theoretical estimates from the parameter and FLOP formulas in
+          <code>DESIGN.md</code> and <code>profiling/metrics.py</code>. Every figure is an
+          <span class="pill pill-theory">estimate</span> computed in your browser; measured GPU
+          peaks appear only in the experiment dashboard. Hover any result for its formula.
+        </p>
+      </div>
+
+      <div class="calc-layout">
+        <form class="calc-form" id="calc-form" aria-label="Model configuration"></form>
+        <div class="calc-results" id="calc-results"></div>
+      </div>
+
+      <details class="variant-notes" id="calc-assumptions">
+        <summary>Formulas and assumptions</summary>
+        <div class="variant-body"></div>
+      </details>
+    </section>
+
+    <!-- 4. PERFORMANCE DASHBOARD -->
+    <section id="dashboard" class="panel">
+      <div class="panel-head">
+        <h2>4 · Experimental performance dashboard</h2>
+        <p class="panel-sub">
+          Measured results from the four M10 budget studies. Loss and learning-rate curves are
+          per-update logs; summary metrics are the exported trial records. Use the selector to
+          switch studies and candidates. <span class="pill pill-measured">measured</span>
+        </p>
+      </div>
+
+      <div class="dash-controls" id="dash-controls"></div>
+      <div class="dash-meta" id="dash-meta"></div>
+
+      <div class="chart-grid">
+        <figure class="chart-card">
+          <figcaption>Training loss per update <span class="muted">nats / target</span></figcaption>
+          <div class="chart" id="chart-loss"></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption>Learning-rate schedule <span class="muted">warmup + cosine</span></figcaption>
+          <div class="chart" id="chart-lr"></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption>Pre-clip gradient norm <span class="muted">per update</span></figcaption>
+          <div class="chart" id="chart-gnorm"></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption>Validation cross-entropy <span class="muted">at eval steps</span></figcaption>
+          <div class="chart" id="chart-val"></div>
+        </figure>
+      </div>
+
+      <div class="chart-grid">
+        <figure class="chart-card">
+          <figcaption id="cmp-x-label">Candidate comparison</figcaption>
+          <div class="chart" id="chart-compare"></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption>Quality vs. resource frontier <span class="muted">Pareto</span></figcaption>
+          <div class="chart" id="chart-pareto"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. ABLATION EXPLORER -->
+    <section id="ablations" class="panel">
+      <div class="panel-head">
+        <h2>5 · Ablation study explorer</h2>
+        <p class="panel-sub">
+          Paired single-factor ablations, candidate minus reference development cross-entropy on
+          shared seeds. These are the exact deltas recorded by the study; nothing is interpolated.
+          Select a study to change the reference and budget. <span class="pill pill-measured">measured</span>
+        </p>
+      </div>
+
+      <div class="abl-controls" id="abl-controls"></div>
+      <div class="abl-provenance" id="abl-provenance"></div>
+      <div class="abl-chart" id="abl-chart"></div>
+      <div class="abl-table-wrap">
+        <table class="abl-table" id="abl-table"></table>
+      </div>
+    </section>
+
+    <!-- 6. RESEARCH REPORT -->
+    <section id="report" class="panel">
+      <div class="panel-head">
+        <h2>6 · Research engineering report</h2>
+        <p class="panel-sub">Design decisions, numerical stability, bottlenecks, methodology, limitations, and reproduction commands.</p>
+      </div>
+      <div class="report-grid" id="report-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      Self-contained showcase · no backend, no build step, no network calls. Data bundled from the
+      repository's exported M10 evidence and fixtures regenerated from the PyTorch model in float64.
+    </p>
+    <p class="footer-prov" id="footer-prov"></p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

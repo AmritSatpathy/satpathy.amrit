@@ -1,0 +1,112 @@
+{
+  "provenance": {
+    "note": "All values in this file are copied verbatim from the research repository's exported evidence (report/evidence/summary.json and ablation.csv) and EXPERIMENTS.md. They are genuine empirical results from the frozen M10 study. No value here is fabricated or recomputed by the browser.",
+    "sources": {
+      "primary_results": "report/evidence/summary.json -> primary",
+      "exploratory_results": "report/evidence/summary.json -> exploratory",
+      "ablation_table": "report/evidence/ablation.csv",
+      "public_results": "report/evidence/summary.json -> public"
+    },
+    "synthetic_sources_sha256": {
+      "primary/manifest.json": "d2e32b6dc4227270513d26d8edcf55bfa33c166a06eb5275e33fcd78a574bff9",
+      "primary/results.json": "fd5817cdbab78677ba98d8865325db34f44400884c578de5098f32fa8940b54e",
+      "exploratory/manifest.json": "e98ea722691b438cda26ca8de557178484fc62f703e3d86dd1a7e2ac41f2bba7",
+      "exploratory/results.json": "79ef3dea954b503478e5ecc0d1cbdc1c3f5ed7182a4f8a624a15c129f5a09be2"
+    }
+  },
+  "primary": {
+    "protocol": {
+      "assignment": "randomized",
+      "outcome": "binary",
+      "effect": "nonlinear",
+      "effect_scale": 0.12,
+      "outcome_intercept": -2.2,
+      "randomized_propensity": 0.5,
+      "train_rows": 500,
+      "validation_rows": 3000,
+      "test_rows": 10000,
+      "replicates": 100,
+      "refits_per_replicate": 100,
+      "model": "lightgbm",
+      "learner": "t",
+      "refit_method": "bootstrap",
+      "budget_per_row": 0.2,
+      "max_fraction": 0.2,
+      "penalty_grid": [0.0, 0.25, 0.5, 1.0, 2.0],
+      "confidence": 0.95,
+      "practical_benchmark_per_1000": 1.0,
+      "lightgbm_settings": { "n_estimators": 60, "num_leaves": 15, "min_child_samples": 15 }
+    },
+    "selected_penalties": { "0.0": 30, "0.25": 19, "0.5": 21, "1.0": 21, "2.0": 9 },
+    "practical_result": "unresolved",
+    "paired_tuned_minus_point": {
+      "unit": "true incremental outcomes per 1,000 eligible rows",
+      "replicates": 100,
+      "mean": -0.9564635242985037,
+      "lower": -1.2335233718017097,
+      "upper": -0.6794036767952976
+    },
+    "mean_equal_count_delta_per_1000": -0.3100334429008424,
+    "policies": [
+      { "key": "point", "label": "Point uplift", "mean_value_per_1000": 5.213076737345058, "p10_per_1000": 2.4997446082066005, "mean_regret_per_1000": 8.56753228097728, "mean_treated": 2000.0, "mean_harmful": 534.68 },
+      { "key": "penalized", "label": "Validation-tuned spread", "mean_value_per_1000": 4.2566132130465555, "p10_per_1000": 1.1733743529176253, "mean_regret_per_1000": 9.523995805275784, "mean_treated": 1674.52, "mean_harmful": 457.55 },
+      { "key": "lower_quantile", "label": "Empirical lower quantile", "mean_value_per_1000": 1.8189231137999984, "p10_per_1000": 0.1828632044912659, "mean_regret_per_1000": 11.96168590452234, "mean_treated": 518.5, "mean_harmful": 99.17 },
+      { "key": "oracle", "label": "Feasible synthetic oracle", "mean_value_per_1000": 13.780609018322338, "p10_per_1000": 13.659811320020587, "mean_regret_per_1000": 0.0, "mean_treated": 2000.0, "mean_harmful": 0.0 }
+    ],
+    "coverage": 0.800581,
+    "width": 0.5285297152930301
+  },
+  "ablation": {
+    "unit": "true incremental outcomes per 1,000 eligible rows",
+    "replicates_per_case": 8,
+    "note": "Exploratory intervals are unadjusted (8 replicates each). Paired value is tuned minus point.",
+    "cases": [
+      { "case": "reference", "factor": "reference", "paired_per_1000": -1.3453580843594284, "lower_per_1000": -3.1298755364129303, "upper_per_1000": 0.43915936769407393, "point_regret_per_1000": 8.44679431171632, "penalized_regret_per_1000": 9.79215239607575, "mean_point_treated": 100.0, "mean_penalized_treated": 81.875, "coverage": 0.7145, "width": 0.44708034726400087, "weak_overlap_fraction": 0.0 },
+      { "case": "observational", "factor": "assignment", "paired_per_1000": -1.2447766980708797, "lower_per_1000": -3.2014087488527894, "upper_per_1000": 0.7118553527110301, "point_regret_per_1000": 8.305933802193385, "penalized_regret_per_1000": 9.550710500264264, "mean_point_treated": 100.0, "mean_penalized_treated": 89.5, "coverage": 0.71875, "width": 0.4459335326447259, "weak_overlap_fraction": 0.0 },
+      { "case": "weak_overlap", "factor": "overlap", "paired_per_1000": -1.3781934643008453, "lower_per_1000": -3.2904891849093567, "upper_per_1000": 0.5341022563076657, "point_regret_per_1000": 7.854993056587137, "penalized_regret_per_1000": 9.233186520887983, "mean_point_treated": 100.0, "mean_penalized_treated": 80.625, "coverage": 0.69225, "width": 0.4366761779803757, "weak_overlap_fraction": 0.44425000000000003 },
+      { "case": "strong_observed_confounding", "factor": "observed_confounding", "paired_per_1000": -2.002419555305646, "lower_per_1000": -4.196292515999061, "upper_per_1000": 0.19145340538776878, "point_regret_per_1000": 7.718636742958423, "penalized_regret_per_1000": 9.721056298264068, "mean_point_treated": 100.0, "mean_penalized_treated": 69.875, "coverage": 0.70575, "width": 0.4356947878926873, "weak_overlap_fraction": 0.20275 },
+      { "case": "hidden_confounding", "factor": "hidden_confounding", "paired_per_1000": -0.0353207827034501, "lower_per_1000": -0.32126682303613024, "upper_per_1000": 0.25062525762923005, "point_regret_per_1000": 7.936605800153027, "penalized_regret_per_1000": 7.971926582856478, "mean_point_treated": 100.0, "mean_penalized_treated": 98.875, "coverage": 0.67425, "width": 0.5254904684784079, "weak_overlap_fraction": 0.0 },
+      { "case": "linear_effect", "factor": "effect_shape", "paired_per_1000": -0.8280835862692457, "lower_per_1000": -1.673445616852145, "upper_per_1000": 0.017278444313653704, "point_regret_per_1000": 10.863944994704395, "penalized_regret_per_1000": 11.692028580973641, "mean_point_treated": 100.0, "mean_penalized_treated": 72.0, "coverage": 0.69575, "width": 0.43481352440723875, "weak_overlap_fraction": 0.0 },
+      { "case": "train_200", "factor": "sample_size", "paired_per_1000": -1.8693440876612424, "lower_per_1000": -3.963073130058099, "upper_per_1000": 0.22438495473561434, "point_regret_per_1000": 7.941427070854518, "penalized_regret_per_1000": 9.810771158515761, "mean_point_treated": 100.0, "mean_penalized_treated": 71.375, "coverage": 0.763, "width": 0.5319490454028466, "weak_overlap_fraction": 0.0 },
+      { "case": "train_1000", "factor": "sample_size", "paired_per_1000": -2.5579029565569016, "lower_per_1000": -4.557666598402712, "upper_per_1000": -0.5581393147110919, "point_regret_per_1000": 8.2677449068597, "penalized_regret_per_1000": 10.825647863416602, "mean_point_treated": 100.0, "mean_penalized_treated": 71.25, "coverage": 0.72325, "width": 0.4139399016142459, "weak_overlap_fraction": 0.0 },
+      { "case": "rare_events", "factor": "rare_outcomes", "paired_per_1000": -0.18507454858066036, "lower_per_1000": -0.47928883092903724, "upper_per_1000": 0.10913973376771652, "point_regret_per_1000": 2.713076926641255, "penalized_regret_per_1000": 2.898151475221916, "mean_point_treated": 95.0, "mean_penalized_treated": 82.875, "coverage": 0.344, "width": 0.11285709303153971, "weak_overlap_fraction": 0.0 },
+      { "case": "low_treated_share", "factor": "imbalance", "paired_per_1000": -1.2978127206310823, "lower_per_1000": -2.9105364790189823, "upper_per_1000": 0.31491103775681806, "point_regret_per_1000": 9.347307201374083, "penalized_regret_per_1000": 10.645119922005165, "mean_point_treated": 100.0, "mean_penalized_treated": 81.875, "coverage": 0.7264999999999999, "width": 0.45697503229342085, "weak_overlap_fraction": 0.0 },
+      { "case": "linear_model", "factor": "base_model", "paired_per_1000": -2.0369758786929073, "lower_per_1000": -4.150395690344059, "upper_per_1000": 0.07644393295824434, "point_regret_per_1000": 6.9307461980424305, "penalized_regret_per_1000": 8.967722076735338, "mean_point_treated": 100.0, "mean_penalized_treated": 72.375, "coverage": 0.68275, "width": 0.1929324604683732, "weak_overlap_fraction": 0.0 },
+      { "case": "forest_model", "factor": "base_model", "paired_per_1000": -1.1778548811850234, "lower_per_1000": -2.8235043051934956, "upper_per_1000": 0.46779454282344884, "point_regret_per_1000": 7.66168372357508, "penalized_regret_per_1000": 8.839538604760103, "mean_point_treated": 100.0, "mean_penalized_treated": 73.5, "coverage": 0.75425, "width": 0.23750555105750148, "weak_overlap_fraction": 0.0 },
+      { "case": "x_learner", "factor": "learner", "paired_per_1000": -2.0758754837383107, "lower_per_1000": -3.828705677667097, "upper_per_1000": -0.32304528980952457, "point_regret_per_1000": 8.716510166038649, "penalized_regret_per_1000": 10.792385649776959, "mean_point_treated": 100.0, "mean_penalized_treated": 71.875, "coverage": 0.7929999999999999, "width": 0.3874711517318866, "weak_overlap_fraction": 0.0 },
+      { "case": "subsample", "factor": "uncertainty_method", "paired_per_1000": -1.1901219978373034, "lower_per_1000": -3.005730631279751, "upper_per_1000": 0.6254866356051442, "point_regret_per_1000": 8.44679431171632, "penalized_regret_per_1000": 9.636916309553625, "mean_point_treated": 100.0, "mean_penalized_treated": 86.25, "coverage": 0.5952500000000001, "width": 0.3297289363344125, "weak_overlap_fraction": 0.0 },
+      { "case": "budget_10", "factor": "budget", "paired_per_1000": -0.5599366547602385, "lower_per_1000": -1.1734061144530525, "upper_per_1000": 0.05353280493257569, "point_regret_per_1000": 5.0282314355741695, "penalized_regret_per_1000": 5.588168090334408, "mean_point_treated": 50.0, "mean_penalized_treated": 41.75, "coverage": 0.7145, "width": 0.44708034726400087, "weak_overlap_fraction": 0.0 },
+      { "case": "budget_35", "factor": "budget", "paired_per_1000": -2.976397867337997, "lower_per_1000": -5.333972077859647, "upper_per_1000": -0.6188236568163467, "point_regret_per_1000": 13.264410934597032, "penalized_regret_per_1000": 16.240808801935028, "mean_point_treated": 173.375, "mean_penalized_treated": 113.0, "coverage": 0.7145, "width": 0.44708034726400087, "weak_overlap_fraction": 0.0 },
+      { "case": "heterogeneous_costs", "factor": "cost_heterogeneity", "paired_per_1000": -1.3224913845643056, "lower_per_1000": -3.063600774661097, "upper_per_1000": 0.4186180055324856, "point_regret_per_1000": 8.170303253062508, "penalized_regret_per_1000": 9.492794637626815, "mean_point_treated": 97.375, "mean_penalized_treated": 75.875, "coverage": 0.7145, "width": 0.44708034726400087, "weak_overlap_fraction": 0.0 },
+      { "case": "rare_high_benefit", "factor": "underrepresented_segment", "paired_per_1000": -4.080163885537578, "lower_per_1000": -8.532153567675394, "upper_per_1000": 0.3718257966002364, "point_regret_per_1000": 15.925551716847618, "penalized_regret_per_1000": 20.005715602385198, "mean_point_treated": 100.0, "mean_penalized_treated": 73.0, "coverage": 0.69975, "width": 0.46094367919976975, "weak_overlap_fraction": 0.0 }
+    ]
+  },
+  "coverage_study": {
+    "note": "M7 synthetic CATE interval coverage and width. Nominal level 0.95. Four training replicates per cell. Width in outcome units. Copied from EXPERIMENTS.md M7 table.",
+    "rows": [
+      { "scenario": "Linear effect", "train_rows": 240, "bootstrap_cov": 0.913, "bootstrap_w": 0.642, "subsample_cov": 0.676, "subsample_w": 0.334, "forest_cov": 0.557, "forest_w": 0.402 },
+      { "scenario": "Linear effect", "train_rows": 720, "bootstrap_cov": 0.921, "bootstrap_w": 0.361, "subsample_cov": 0.636, "subsample_w": 0.181, "forest_cov": 0.816, "forest_w": 0.468 },
+      { "scenario": "Weak overlap", "train_rows": 240, "bootstrap_cov": 0.888, "bootstrap_w": 0.746, "subsample_cov": 0.618, "subsample_w": 0.418, "forest_cov": 0.741, "forest_w": 0.667 },
+      { "scenario": "Weak overlap", "train_rows": 720, "bootstrap_cov": 0.941, "bootstrap_w": 0.427, "subsample_cov": 0.622, "subsample_w": 0.211, "forest_cov": 0.907, "forest_w": 0.685 },
+      { "scenario": "Nonlinear effect", "train_rows": 240, "bootstrap_cov": 0.739, "bootstrap_w": 0.654, "subsample_cov": 0.457, "subsample_w": 0.348, "forest_cov": 0.545, "forest_w": 0.393 },
+      { "scenario": "Nonlinear effect", "train_rows": 720, "bootstrap_cov": 0.536, "bootstrap_w": 0.376, "subsample_cov": 0.273, "subsample_w": 0.191, "forest_cov": 0.738, "forest_w": 0.446 }
+    ]
+  },
+  "high_benefit_segment": {
+    "note": "Rare high-benefit segment: group c and x1>0.7, true risk difference 0.30. Counts summed across 8 exploratory replicates. From summary.json exploratory.high_benefit_segment.",
+    "train_rows": 203,
+    "train_treated": 101,
+    "test_rows": 229,
+    "selected": { "point": 93, "penalized": 60, "lower_quantile": 56, "oracle": 229 }
+  },
+  "public": {
+    "note": "Offline DR/IPW point estimates from bounded public samples. Hillstrom uses the checksum-verified full release (3,000-row sample); Criteo uses a revision-checked 1,000-row viewer preview. These are observational offline contrasts with no counterfactual ground truth. Criteo conversion had zero events in the 200-row test split. From summary.json public and report/README.md Table 3.",
+    "rows": [
+      { "dataset": "Hillstrom", "outcome": "visit", "scope": "verified_full_release", "test_rows": 600, "test_outcome_mean": 0.13833333333333334, "selected_penalty": 0.0, "point_vs_none_dr": 0.013083257693150174, "tuned_vs_none_dr": 0.013083257693150174, "tuned_minus_point_dr": 0.0 },
+      { "dataset": "Hillstrom", "outcome": "conversion", "scope": "verified_full_release", "test_rows": 600, "test_outcome_mean": 0.006666666666666667, "selected_penalty": 0.25, "point_vs_none_dr": 0.0035631307622727387, "tuned_vs_none_dr": 0.004167713231399531, "tuned_minus_point_dr": 0.0006045824691267918 },
+      { "dataset": "Hillstrom", "outcome": "spend", "scope": "verified_full_release", "test_rows": 600, "test_outcome_mean": 0.42536666666666667, "selected_penalty": 2.0, "point_vs_none_dr": 0.2402692562195994, "tuned_vs_none_dr": 0.0002967129427263915, "tuned_minus_point_dr": -0.239972543276873 },
+      { "dataset": "Criteo", "outcome": "visit", "scope": "release_preview", "test_rows": 200, "test_outcome_mean": 0.05, "selected_penalty": 1.0, "point_vs_none_dr": 0.020264543433211834, "tuned_vs_none_dr": 0.003241894222463576, "tuned_minus_point_dr": -0.017022649210748256 },
+      { "dataset": "Criteo", "outcome": "conversion", "scope": "release_preview", "test_rows": 200, "test_outcome_mean": 0.0, "selected_penalty": 2.0, "point_vs_none_dr": -5.9797169860289674e-7, "tuned_vs_none_dr": -2.6238464589997437e-7, "tuned_minus_point_dr": 3.3558705270292247e-7, "caveat": "Zero conversion events in the 200-row test split; estimates provide little evidence." }
+    ]
+  }
+}

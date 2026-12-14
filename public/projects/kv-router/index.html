@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <base href="/projects/kv-router/" data-portfolio-base />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KV Router — Interactive Showcase</title>
+    <meta
+      name="description"
+      content="Interactive showcase for KV Router: a CPU-only simulator studying when an LLM inference router should trade prefix reuse for lower worker congestion under latency budgets."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+<!--portfolio-bar--><div id="portfolio-bar" role="navigation" aria-label="Portfolio" style="all:unset;display:flex;box-sizing:border-box;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px clamp(12px,4vw,28px);background:#0b0c0e;color:#f2f3f5;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.12);position:relative;z-index:2147483647;"><a href="/projects" style="all:unset;cursor:pointer;color:#6fe0a6;font-weight:600;display:inline-flex;align-items:center;gap:6px;">← Back to Projects</a><a href="https://github.com/AmritSatpathy/KV-Cache-Aware-LLM-Load-Balancer" target="_blank" rel="noopener noreferrer" style="all:unset;cursor:pointer;color:#a6a7ad;font-weight:600;">Source Code ↗</a></div><!--/portfolio-bar-->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <span class="brand-title">KV Router</span>
+            <span class="brand-sub">Adaptive SLO-aware KV-cache routing</span>
+          </div>
+        </div>
+        <nav class="topnav" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#playground">Playground</a>
+          <a href="#comparison">Comparison</a>
+          <a href="#results">Results</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#depth">Depth</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle light/dark theme">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- 1. OVERVIEW -->
+      <section id="overview" class="section hero" aria-labelledby="overview-h">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">CPU-only inference routing research simulator</p>
+            <h1 id="overview-h">
+              When should a router trade <span class="hl">prefix reuse</span> for a
+              <span class="hl">less congested</span> worker?
+            </h1>
+            <p class="lede">
+              Distributed LLM serving splits traffic across many model replicas. Each
+              replica caches the attention <abbr title="key/value">KV</abbr> state of
+              prompt prefixes it has already computed, so sending a request to a replica
+              that already holds its prefix skips recomputing those tokens. But chasing
+              reuse can overload one replica while others sit idle. KV Router is a
+              trace-driven simulator built to measure that tension under request latency
+              budgets, delayed cache telemetry, and worker outages.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#playground">Open the playground</a>
+              <a class="btn" href="#results">See measured results</a>
+            </div>
+            <p class="provenance-note">
+              This page runs a faithful JavaScript port of the project's Python
+              simulator, routing policies, KV-cache allocator, and metrics. The port is
+              validated against deterministic fixtures from the Python implementation
+              (<span id="validation-badge">620 checks across 10 policies</span>).
+              Measured charts come from the project's own benchmark runs and are kept
+              visually separate from the live in-browser simulation.
+            </p>
+          </div>
+          <aside class="hero-stats" aria-label="Project at a glance">
+            <div class="stat-card">
+              <span class="stat-num">11</span>
+              <span class="stat-label">routing policies</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">138</span>
+              <span class="stat-label">Python tests passing</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">−40.9</span>
+              <span class="stat-label">adaptive − fixed goodput (rps)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">0</span>
+              <span class="stat-label">external dependencies</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="concept-row">
+          <article class="concept-card">
+            <h3>Prefix reuse</h3>
+            <p>
+              Prompts that share a system preamble, a popular template, or a conversation
+              history share full KV blocks. A hit on those blocks avoids their prefill
+              compute. Reuse is only possible on a replica that already holds the blocks.
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>Congestion</h3>
+            <p>
+              Each worker batches a bounded number of sequences per iteration. Routing by
+              cache affinity alone concentrates load, lengthening queues and time-to-first
+              token even when the prefill was cheap.
+            </p>
+          </article>
+          <article class="concept-card">
+            <h3>Stale telemetry</h3>
+            <p>
+              The router learns cache contents from delayed, versioned worker events.
+              Acting on aged metadata can create reinforcing hotspots. The adaptive policy
+              discounts matches by a freshness half-life.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. PLAYGROUND -->
+      <section id="playground" class="section" aria-labelledby="playground-h">
+        <div class="section-head">
+          <h2 id="playground-h">Interactive routing playground</h2>
+          <p class="section-sub">
+            A live virtual-time simulation. Configure the fleet and workload, pick a
+            routing strategy, then watch requests flow from the queue through the load
+            balancer to worker caches. Cache hits, misses, and evictions are animated as
+            they occur in the ported engine.
+          </p>
+        </div>
+
+        <div class="playground">
+          <form class="controls" id="pg-controls" aria-label="Simulation controls">
+            <div class="control-group">
+              <label for="pg-policy">Routing strategy</label>
+              <select id="pg-policy"></select>
+              <p class="control-hint" id="pg-policy-hint"></p>
+            </div>
+            <div class="control-grid">
+              <div class="control-group">
+                <label for="pg-workers">Workers <output id="pg-workers-val">3</output></label>
+                <input type="range" id="pg-workers" min="2" max="6" step="1" value="3" />
+              </div>
+              <div class="control-group">
+                <label for="pg-rate">Arrival rate (rps) <output id="pg-rate-val">600</output></label>
+                <input type="range" id="pg-rate" min="100" max="2000" step="50" value="600" />
+              </div>
+              <div class="control-group">
+                <label for="pg-reuse">Prefix-sharing prob. <output id="pg-reuse-val">0.70</output></label>
+                <input type="range" id="pg-reuse" min="0" max="1" step="0.05" value="0.7" />
+              </div>
+              <div class="control-group">
+                <label for="pg-cache">Cache blocks / worker <output id="pg-cache-val">48</output></label>
+                <input type="range" id="pg-cache" min="8" max="192" step="8" value="48" />
+              </div>
+              <div class="control-group">
+                <label for="pg-pattern">Workload distribution</label>
+                <select id="pg-pattern">
+                  <option value="uniform">Uniform arrivals</option>
+                  <option value="poisson" selected>Poisson arrivals</option>
+                  <option value="bursty">Bursty arrivals</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="pg-seed">Random seed</label>
+                <input type="number" id="pg-seed" min="0" max="999999" value="42" />
+              </div>
+              <div class="control-group">
+                <label for="pg-delay">Metadata delay (µs) <output id="pg-delay-val">0</output></label>
+                <input type="range" id="pg-delay" min="0" max="2000" step="50" value="0" />
+              </div>
+              <div class="control-group">
+                <label for="pg-speed">Simulation speed <output id="pg-speed-val">1.0×</output></label>
+                <input type="range" id="pg-speed" min="0.25" max="4" step="0.25" value="1" />
+              </div>
+            </div>
+            <div class="transport">
+              <button type="button" id="pg-start" class="btn btn-primary">Start</button>
+              <button type="button" id="pg-pause" class="btn" disabled>Pause</button>
+              <button type="button" id="pg-step" class="btn">Step</button>
+              <button type="button" id="pg-reset" class="btn">Reset</button>
+            </div>
+          </form>
+
+          <div class="stage" aria-label="Routing visualization">
+            <div class="stage-col queue-col">
+              <h3 class="stage-title">Request queue</h3>
+              <div id="pg-queue" class="queue" aria-live="off"></div>
+            </div>
+            <div class="stage-col balancer-col">
+              <h3 class="stage-title">Load balancer</h3>
+              <div class="balancer" id="pg-balancer">
+                <span class="balancer-policy" id="pg-balancer-policy">—</span>
+                <span class="balancer-clock" id="pg-clock">t = 0 µs</span>
+              </div>
+            </div>
+            <div class="stage-col workers-col">
+              <h3 class="stage-title">Inference workers</h3>
+              <div id="pg-workers-view" class="workers-view"></div>
+            </div>
+          </div>
+
+          <div class="live-metrics" id="pg-metrics" aria-label="Live metrics"></div>
+          <p class="playground-note">
+            Each prefix block is a colored segment; requests sharing a prefix share its
+            color. A worker tile shows cache occupancy, queue depth, and in-flight batch.
+            The simulation uses the real engine, so a given seed and configuration always
+            replays identically.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. COMPARISON -->
+      <section id="comparison" class="section" aria-labelledby="comparison-h">
+        <div class="section-head">
+          <h2 id="comparison-h">Routing strategy comparison</h2>
+          <p class="section-sub">
+            Run the same seeded workload through every implemented policy in the browser
+            and compare the metrics side by side. This uses the ported engine and the
+            full benchmark measurement contract (warm-up window, drained cohort, SLO
+            goodput). Results are live simulation, not the measured Python runs below.
+          </p>
+        </div>
+
+        <form class="controls compact" id="cmp-controls" aria-label="Comparison controls">
+          <div class="control-grid">
+            <div class="control-group">
+              <label for="cmp-workers">Workers <output id="cmp-workers-val">2</output></label>
+              <input type="range" id="cmp-workers" min="2" max="6" step="1" value="2" />
+            </div>
+            <div class="control-group">
+              <label for="cmp-rate">Arrival rate (rps) <output id="cmp-rate-val">750</output></label>
+              <input type="range" id="cmp-rate" min="100" max="2000" step="50" value="750" />
+            </div>
+            <div class="control-group">
+              <label for="cmp-cache">Cache blocks / worker <output id="cmp-cache-val">64</output></label>
+              <input type="range" id="cmp-cache" min="8" max="192" step="8" value="64" />
+            </div>
+            <div class="control-group">
+              <label for="cmp-reuse">Prefix-sharing prob. <output id="cmp-reuse-val">0.70</output></label>
+              <input type="range" id="cmp-reuse" min="0" max="1" step="0.05" value="0.7" />
+            </div>
+            <div class="control-group">
+              <label for="cmp-pattern">Workload distribution</label>
+              <select id="cmp-pattern">
+                <option value="uniform">Uniform</option>
+                <option value="poisson" selected>Poisson</option>
+                <option value="bursty">Bursty</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="cmp-seed">Random seed</label>
+              <input type="number" id="cmp-seed" min="0" max="999999" value="202" />
+            </div>
+            <div class="control-group">
+              <label for="cmp-metric">Sort / highlight metric</label>
+              <select id="cmp-metric">
+                <option value="slo_goodput">SLO goodput (rps)</option>
+                <option value="slo_attainment">SLO attainment</option>
+                <option value="ttft_p95">TTFT p95 (µs)</option>
+                <option value="ttft_p99">TTFT p99 (µs)</option>
+                <option value="throughput">Throughput (rps)</option>
+                <option value="hit_ratio">Cache hit ratio</option>
+                <option value="util_imbalance">Utilization imbalance</option>
+              </select>
+            </div>
+          </div>
+          <div class="transport">
+            <button type="button" id="cmp-run" class="btn btn-primary">Run comparison</button>
+            <span class="run-status" id="cmp-status"></span>
+          </div>
+        </form>
+
+        <div id="cmp-chart" class="chart-wrap"></div>
+        <div class="table-scroll">
+          <table id="cmp-table" class="metrics-table">
+            <caption class="sr-only">Per-policy metrics for the configured workload</caption>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. RESULTS -->
+      <section id="results" class="section" aria-labelledby="results-h">
+        <div class="section-head">
+          <h2 id="results-h">Experimental results</h2>
+          <p class="section-sub">
+            Genuine measured results exported from the Python project's benchmark, study,
+            and robustness runs. These are <strong>simulation</strong> measurements on one
+            synthetic laptop-scale fleet, distinct from the live browser simulation above.
+          </p>
+        </div>
+
+        <div class="measured-banner">
+          <span class="pill pill-measured">Measured</span>
+          Exported from <code>data/benchmark-results/</code> and
+          <code>data/reproduction/</code> · CPython <span id="results-pyver">3.12.3</span> ·
+          additive linear latency model · see methodology at the end of this section.
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Result sets">
+          <button role="tab" id="tab-m5" aria-controls="panel-m5" aria-selected="true" class="tab active">M5 paired benchmark</button>
+          <button role="tab" id="tab-m6" aria-controls="panel-m6" aria-selected="false" class="tab">M6 held-out study</button>
+          <button role="tab" id="tab-m9" aria-controls="panel-m9" aria-selected="false" class="tab">M9 worker outages</button>
+        </div>
+
+        <div id="panel-m5" role="tabpanel" aria-labelledby="tab-m5" class="tabpanel">
+          <div class="result-controls">
+            <label for="m5-scenario">Scenario</label>
+            <select id="m5-scenario"></select>
+            <label for="m5-metric">Metric</label>
+            <select id="m5-metric">
+              <option value="slo_goodput_rps">SLO goodput (rps)</option>
+              <option value="slo_attainment">SLO attainment</option>
+              <option value="ttft_p95_us">TTFT p95 (µs)</option>
+              <option value="ttft_p99_us">TTFT p99 (µs)</option>
+              <option value="throughput_rps">Throughput (rps)</option>
+              <option value="token_hit_ratio">Cache hit ratio</option>
+              <option value="utilization_stddev">Utilization imbalance (stddev)</option>
+              <option value="routing_overhead_ns">Routing overhead (ns/decision)</option>
+            </select>
+          </div>
+          <div id="m5-chart" class="chart-wrap"></div>
+          <p class="fig-caption" id="m5-caption"></p>
+        </div>
+
+        <div id="panel-m6" role="tabpanel" aria-labelledby="tab-m6" class="tabpanel" hidden>
+          <div class="m6-grid">
+            <div>
+              <h3 class="fig-title">Pooled SLO goodput by policy</h3>
+              <div id="m6-goodput" class="chart-wrap"></div>
+            </div>
+            <div>
+              <h3 class="fig-title">Adaptive minus comparator (95% paired interval)</h3>
+              <div id="m6-contrast" class="chart-wrap"></div>
+            </div>
+          </div>
+          <div class="m6-grid">
+            <div>
+              <h3 class="fig-title">Adaptive minus tuned fixed-weight, by scenario</h3>
+              <div id="m6-scenario" class="chart-wrap"></div>
+            </div>
+            <div>
+              <h3 class="fig-title">Per-class SLO attainment</h3>
+              <div id="m6-class" class="chart-wrap"></div>
+            </div>
+          </div>
+          <p class="fig-caption" id="m6-caption"></p>
+        </div>
+
+        <div id="panel-m9" role="tabpanel" aria-labelledby="tab-m9" class="tabpanel" hidden>
+          <div class="result-controls">
+            <label for="m9-delay">Metadata regime</label>
+            <select id="m9-delay">
+              <option value="immediate-metadata">Immediate metadata</option>
+              <option value="delayed-metadata">Delayed metadata (35 ms)</option>
+            </select>
+          </div>
+          <h3 class="fig-title">Goodput loss under a single worker crash (95% interval)</h3>
+          <div id="m9-loss" class="chart-wrap"></div>
+          <p class="fig-caption" id="m9-caption"></p>
+        </div>
+
+        <details class="methodology">
+          <summary>Measurement methodology, hardware, and configuration</summary>
+          <div id="methodology-body"></div>
+        </details>
+      </section>
+
+      <!-- 5. ARCHITECTURE -->
+      <section id="architecture" class="section" aria-labelledby="architecture-h">
+        <div class="section-head">
+          <h2 id="architecture-h">System architecture</h2>
+          <p class="section-sub">
+            How a request moves from arrival to completion. Select a component to read its
+            responsibilities and the trade-offs it embodies.
+          </p>
+        </div>
+        <div class="arch-layout">
+          <div class="arch-diagram" id="arch-diagram" aria-label="Architecture diagram"></div>
+          <aside class="arch-detail" id="arch-detail" aria-live="polite">
+            <h3 id="arch-detail-title">Select a component</h3>
+            <p id="arch-detail-body">
+              Click any block in the diagram to see what it does and the design trade-offs
+              behind it.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 6. TECHNICAL DEPTH -->
+      <section id="depth" class="section" aria-labelledby="depth-h">
+        <div class="section-head">
+          <h2 id="depth-h">Technical depth</h2>
+          <p class="section-sub">
+            Engineering decisions, algorithmic complexity, failure handling, limitations,
+            and the exact commands to reproduce every measured result.
+          </p>
+        </div>
+        <div class="depth-grid" id="depth-grid"></div>
+
+        <div class="repro">
+          <h3>Reproduce the measured results</h3>
+          <p>From the project root, with Python 3.12 and <code>uv</code>:</p>
+          <pre class="codeblock"><code id="repro-code"></code></pre>
+          <h3>Run this showcase locally</h3>
+          <p>No build step. Serve the folder with any static HTTP server:</p>
+          <pre class="codeblock"><code>cd showcase
+python -m http.server 8080
+# then open http://localhost:8080</code></pre>
+          <h3>Validate the browser port against Python</h3>
+          <pre class="codeblock"><code>uv run python showcase/tools/make_fixtures.py   # regenerate fixtures
+node showcase/tools/validate.mjs                # 620 checks, 0 failures</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        KV Router interactive showcase · self-contained, no backend, no external CDNs.
+        Simulation and measured results are scoped to a synthetic CPU simulator and do not
+        claim real-fleet performance.
+      </p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

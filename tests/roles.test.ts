@@ -14,9 +14,16 @@ describe("role logic", () => {
     expect(normalizeRole(42)).toBe(DEFAULT_ROLE);
   });
 
-  it("every role falls back to the general resume when no variant exists", () => {
+  it("resumeForRole returns each role's resume, or the general one as fallback", () => {
+    // general always resolves to the canonical resume
+    expect(resumeForRole("general")).toBe(RESUME_URL);
+
     for (const id of Object.keys(roles) as (keyof typeof roles)[]) {
-      expect(resumeForRole(id)).toBe(RESUME_URL);
+      const url = resumeForRole(id);
+      // every role resolves to a non-empty S3 resume URL
+      expect(url).toMatch(/^https:\/\/amritsat-resume\..*\.pdf$/);
+      // a role with its own variant uses it; otherwise it falls back to general
+      expect(url).toBe(roles[id].resumeUrl ?? RESUME_URL);
     }
   });
 

@@ -1,0 +1,1890 @@
+{
+  "schema_version": 1,
+  "kind": "retrieval-results",
+  "generated_at": "2026-12-14T03:13:37+00:00",
+  "provenance": "actual+reference",
+  "generator": "showcase/tools/build_data.py",
+  "note": "bm25_reference is computed by showcase/tools/build_data.py using the same k1=1.2, b=0.75 and an approximation of Qdrant's CODE tokenizer. The browser BM25 must reproduce these scores over the redistributed chunk corpus. This is a lexical reference over the showcase subset, not the full 206-chunk index. Document-level comparison latency/accuracy live in benchmark-results.json (copied from report/m3-retrieval-comparison.json).",
+  "bm25_params": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "tokenizer": "lowercase + split non-alphanumeric + camelCase split (CODE approximation)",
+  "corpus_scope": "redistributed showcase chunks only",
+  "cases": [
+    {
+      "id": "fastapi-filter",
+      "query": "How can a FastAPI response model suppress private fields from its output?",
+      "relevant_sources": [
+        "fastapi-response.md"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "d13a4b1d-c72d-5117-914e-7e83a67cb1de",
+          "score": 11.204257,
+          "matched_terms": {
+            "can": 0.460662,
+            "a": 0.371512,
+            "fast": 1.435672,
+            "api": 1.057555,
+            "response": 2.381913,
+            "model": 2.569491,
+            "its": 1.229391,
+            "output": 1.698061
+          },
+          "doc_len": 137
+        },
+        {
+          "chunk_id": "926db97c-a5cb-5e33-8de6-dc35b1fabf0b",
+          "score": 10.804548,
+          "matched_terms": {
+            "can": 0.468156,
+            "a": 0.37636,
+            "fast": 1.466669,
+            "api": 1.080388,
+            "response": 2.650164,
+            "model": 2.650164,
+            "fields": 2.112648
+          },
+          "doc_len": 126
+        },
+        {
+          "chunk_id": "2134ba56-88f5-504e-bf0e-88a6d12b655b",
+          "score": 10.568976,
+          "matched_terms": {
+            "can": 0.428541,
+            "fast": 1.700302,
+            "api": 1.252488,
+            "response": 2.561286,
+            "model": 2.561286,
+            "from": 2.065073
+          },
+          "doc_len": 109
+        },
+        {
+          "chunk_id": "798f89f2-da1c-500c-ad34-d7fd415589f3",
+          "score": 6.959068,
+          "matched_terms": {
+            "a": 0.37517,
+            "fast": 1.242294,
+            "api": 0.915107,
+            "response": 2.735709,
+            "model": 1.690788
+          },
+          "doc_len": 84
+        },
+        {
+          "chunk_id": "3ed66742-2260-586d-b2ff-2b8707d0d9a6",
+          "score": 6.37719,
+          "matched_terms": {
+            "how": 2.995441,
+            "fields": 1.8484,
+            "output": 1.533349
+          },
+          "doc_len": 175
+        },
+        {
+          "chunk_id": "ea6c24a3-ef73-52e8-93fd-43dd8af12545",
+          "score": 4.797606,
+          "matched_terms": {
+            "can": 0.38549,
+            "a": 0.360125,
+            "from": 1.857616,
+            "output": 2.194374
+          },
+          "doc_len": 164
+        },
+        {
+          "chunk_id": "39300f99-f33c-5b98-8eca-e354a7b6eee7",
+          "score": 4.204153,
+          "matched_terms": {
+            "can": 0.274982,
+            "a": 0.390893,
+            "fast": 0.973604,
+            "api": 0.717182,
+            "from": 1.847493
+          },
+          "doc_len": 167
+        },
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 3.690924,
+          "matched_terms": {
+            "how": 1.829717,
+            "can": 0.37521,
+            "a": 0.387077,
+            "its": 1.098919
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "982f9596-79bf-5b69-8b79-516f9e61affc",
+          "score": 3.06956,
+          "matched_terms": {
+            "can": 0.460833,
+            "a": 0.380881,
+            "fast": 1.282858,
+            "api": 0.944988
+          },
+          "doc_len": 199
+        },
+        {
+          "chunk_id": "e6b4795a-174f-5ec7-be24-3e9a0b4de356",
+          "score": 3.045475,
+          "matched_terms": {
+            "can": 0.406268,
+            "a": 0.34674,
+            "api": 1.05959,
+            "its": 1.232876
+          },
+          "doc_len": 136
+        }
+      ]
+    },
+    {
+      "id": "fastapi-parameter",
+      "query": "Where do you declare response_model if a path operation returns a plain dictionary?",
+      "relevant_sources": [
+        "fastapi-response.md"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "926db97c-a5cb-5e33-8de6-dc35b1fabf0b",
+          "score": 13.540595,
+          "matched_terms": {
+            "do": 1.466669,
+            "you": 0.870748,
+            "declare": 1.752558,
+            "response": 2.650164,
+            "model": 2.650164,
+            "if": 0.645124,
+            "a": 0.75272,
+            "path": 1.483603,
+            "operation": 1.268846
+          },
+          "doc_len": 126
+        },
+        {
+          "chunk_id": "d13a4b1d-c72d-5117-914e-7e83a67cb1de",
+          "score": 13.374784,
+          "matched_terms": {
+            "do": 1.435672,
+            "you": 0.805052,
+            "declare": 2.308207,
+            "response": 2.381913,
+            "model": 2.569491,
+            "if": 0.464564,
+            "a": 0.743024,
+            "path": 1.43747,
+            "operation": 1.229391
+          },
+          "doc_len": 137
+        },
+        {
+          "chunk_id": "39300f99-f33c-5b98-8eca-e354a7b6eee7",
+          "score": 8.097938,
+          "matched_terms": {
+            "do": 0.973604,
+            "you": 0.831114,
+            "declare": 1.565315,
+            "a": 0.781786,
+            "path": 2.127006,
+            "operation": 1.819115
+          },
+          "doc_len": 167
+        },
+        {
+          "chunk_id": "982f9596-79bf-5b69-8b79-516f9e61affc",
+          "score": 8.070488,
+          "matched_terms": {
+            "you": 0.758951,
+            "if": 0.395284,
+            "a": 0.761762,
+            "path": 2.220683,
+            "operation": 1.741418,
+            "returns": 2.19239
+          },
+          "doc_len": 199
+        },
+        {
+          "chunk_id": "2134ba56-88f5-504e-bf0e-88a6d12b655b",
+          "score": 5.950331,
+          "matched_terms": {
+            "you": 0.82776,
+            "response": 2.561286,
+            "model": 2.561286
+          },
+          "doc_len": 109
+        },
+        {
+          "chunk_id": "798f89f2-da1c-500c-ad34-d7fd415589f3",
+          "score": 5.176837,
+          "matched_terms": {
+            "response": 2.735709,
+            "model": 1.690788,
+            "a": 0.75034
+          },
+          "doc_len": 84
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 3.703211,
+          "matched_terms": {
+            "do": 1.340387,
+            "if": 0.680765,
+            "a": 0.569078,
+            "operation": 1.112981
+          },
+          "doc_len": 174
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 3.679079,
+          "matched_terms": {
+            "where": 2.063353,
+            "do": 0.845774,
+            "a": 0.769952
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "afe9d062-4ceb-5751-aa69-53bdac28bef1",
+          "score": 3.213351,
+          "matched_terms": {
+            "do": 0.932303,
+            "you": 0.838537,
+            "if": 0.671493,
+            "a": 0.771018
+          },
+          "doc_len": 184
+        },
+        {
+          "chunk_id": "538c91aa-d6fc-5e6c-be6f-c46dbc679706",
+          "score": 2.006264,
+          "matched_terms": {
+            "you": 0.743379,
+            "if": 0.498376,
+            "a": 0.76451
+          },
+          "doc_len": 113
+        }
+      ]
+    },
+    {
+      "id": "fastapi-injection",
+      "query": "How can multiple FastAPI endpoints reuse the logic that provides their input parameters?",
+      "relevant_sources": [
+        "fastapi-dependencies.md"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "39300f99-f33c-5b98-8eca-e354a7b6eee7",
+          "score": 5.299379,
+          "matched_terms": {
+            "can": 0.274982,
+            "fast": 0.973604,
+            "api": 0.717182,
+            "the": 0.055911,
+            "that": 0.559476,
+            "parameters": 2.718224
+          },
+          "doc_len": 167
+        },
+        {
+          "chunk_id": "d13a4b1d-c72d-5117-914e-7e83a67cb1de",
+          "score": 5.221022,
+          "matched_terms": {
+            "can": 0.460662,
+            "fast": 1.435672,
+            "api": 1.057555,
+            "the": 0.055108,
+            "that": 0.513964,
+            "parameters": 1.698061
+          },
+          "doc_len": 137
+        },
+        {
+          "chunk_id": "982f9596-79bf-5b69-8b79-516f9e61affc",
+          "score": 4.845741,
+          "matched_terms": {
+            "can": 0.460833,
+            "fast": 1.282858,
+            "api": 0.944988,
+            "the": 0.051078,
+            "that": 0.661151,
+            "parameters": 1.444834
+          },
+          "doc_len": 199
+        },
+        {
+          "chunk_id": "2134ba56-88f5-504e-bf0e-88a6d12b655b",
+          "score": 3.979061,
+          "matched_terms": {
+            "can": 0.428541,
+            "fast": 1.700302,
+            "api": 1.252488,
+            "the": 0.054544,
+            "that": 0.543185
+          },
+          "doc_len": 109
+        },
+        {
+          "chunk_id": "926db97c-a5cb-5e33-8de6-dc35b1fabf0b",
+          "score": 3.661313,
+          "matched_terms": {
+            "can": 0.468156,
+            "fast": 1.466669,
+            "api": 1.080388,
+            "the": 0.052703,
+            "that": 0.593398
+          },
+          "doc_len": 126
+        },
+        {
+          "chunk_id": "3ed66742-2260-586d-b2ff-2b8707d0d9a6",
+          "score": 3.532667,
+          "matched_terms": {
+            "how": 2.995441,
+            "the": 0.058233,
+            "that": 0.478993
+          },
+          "doc_len": 175
+        },
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 2.81125,
+          "matched_terms": {
+            "how": 1.829717,
+            "can": 0.37521,
+            "the": 0.056053,
+            "that": 0.550269
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "798f89f2-da1c-500c-ad34-d7fd415589f3",
+          "score": 2.210794,
+          "matched_terms": {
+            "fast": 1.242294,
+            "api": 0.915107,
+            "the": 0.053393
+          },
+          "doc_len": 84
+        },
+        {
+          "chunk_id": "538c91aa-d6fc-5e6c-be6f-c46dbc679706",
+          "score": 1.529073,
+          "matched_terms": {
+            "api": 0.834628,
+            "the": 0.049803,
+            "that": 0.644643
+          },
+          "doc_len": 113
+        },
+        {
+          "chunk_id": "e6b4795a-174f-5ec7-be24-3e9a0b4de356",
+          "score": 1.520249,
+          "matched_terms": {
+            "can": 0.406268,
+            "api": 1.05959,
+            "the": 0.054391
+          },
+          "doc_len": 136
+        }
+      ]
+    },
+    {
+      "id": "fastapi-depends",
+      "query": "What does Depends tell FastAPI to call before the path operation?",
+      "relevant_sources": [
+        "fastapi-dependencies.md"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "39300f99-f33c-5b98-8eca-e354a7b6eee7",
+          "score": 14.98013,
+          "matched_terms": {
+            "what": 2.375207,
+            "depends": 4.337619,
+            "fast": 0.973604,
+            "api": 0.717182,
+            "to": 0.199279,
+            "call": 2.375207,
+            "the": 0.055911,
+            "path": 2.127006,
+            "operation": 1.819115
+          },
+          "doc_len": 167
+        },
+        {
+          "chunk_id": "982f9596-79bf-5b69-8b79-516f9e61affc",
+          "score": 8.171052,
+          "matched_terms": {
+            "fast": 1.282858,
+            "api": 0.944988,
+            "to": 0.188331,
+            "before": 1.741697,
+            "the": 0.051078,
+            "path": 2.220683,
+            "operation": 1.741418
+          },
+          "doc_len": 199
+        },
+        {
+          "chunk_id": "d13a4b1d-c72d-5117-914e-7e83a67cb1de",
+          "score": 8.031277,
+          "matched_terms": {
+            "tell": 2.576638,
+            "fast": 1.435672,
+            "api": 1.057555,
+            "to": 0.239444,
+            "the": 0.055108,
+            "path": 1.43747,
+            "operation": 1.229391
+          },
+          "doc_len": 137
+        },
+        {
+          "chunk_id": "926db97c-a5cb-5e33-8de6-dc35b1fabf0b",
+          "score": 5.612485,
+          "matched_terms": {
+            "fast": 1.466669,
+            "api": 1.080388,
+            "to": 0.260276,
+            "the": 0.052703,
+            "path": 1.483603,
+            "operation": 1.268846
+          },
+          "doc_len": 126
+        },
+        {
+          "chunk_id": "bf863716-4522-5a00-a4b4-ed78f8634d4d",
+          "score": 5.074641,
+          "matched_terms": {
+            "does": 2.064462,
+            "to": 0.156378,
+            "before": 2.798595,
+            "the": 0.055206
+          },
+          "doc_len": 134
+        },
+        {
+          "chunk_id": "2134ba56-88f5-504e-bf0e-88a6d12b655b",
+          "score": 3.256949,
+          "matched_terms": {
+            "fast": 1.700302,
+            "api": 1.252488,
+            "to": 0.249614,
+            "the": 0.054544
+          },
+          "doc_len": 109
+        },
+        {
+          "chunk_id": "798f89f2-da1c-500c-ad34-d7fd415589f3",
+          "score": 2.210794,
+          "matched_terms": {
+            "fast": 1.242294,
+            "api": 0.915107,
+            "the": 0.053393
+          },
+          "doc_len": 84
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 1.961606,
+          "matched_terms": {
+            "does": 1.639187,
+            "to": 0.266235,
+            "the": 0.056184
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 1.438937,
+          "matched_terms": {
+            "to": 0.268781,
+            "the": 0.057175,
+            "operation": 1.112981
+          },
+          "doc_len": 174
+        },
+        {
+          "chunk_id": "e6b4795a-174f-5ec7-be24-3e9a0b4de356",
+          "score": 1.382937,
+          "matched_terms": {
+            "api": 1.05959,
+            "to": 0.268956,
+            "the": 0.054391
+          },
+          "doc_len": 136
+        }
+      ]
+    },
+    {
+      "id": "postgres-snapshots",
+      "query": "Why might two SELECT statements in one transaction see different committed data?",
+      "relevant_sources": [
+        "postgresql-isolation.html"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "bf863716-4522-5a00-a4b4-ed78f8634d4d",
+          "score": 16.98202,
+          "matched_terms": {
+            "two": 2.064462,
+            "select": 3.668219,
+            "in": 0.306533,
+            "transaction": 2.633784,
+            "see": 1.063686,
+            "different": 2.064462,
+            "committed": 2.951282,
+            "data": 2.229592
+          },
+          "doc_len": 134
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 11.358638,
+          "matched_terms": {
+            "two": 1.85313,
+            "select": 2.597793,
+            "in": 0.356083,
+            "one": 1.537273,
+            "transaction": 2.155012,
+            "see": 0.704335,
+            "committed": 2.155012
+          },
+          "doc_len": 174
+        },
+        {
+          "chunk_id": "926db97c-a5cb-5e33-8de6-dc35b1fabf0b",
+          "score": 8.495829,
+          "matched_terms": {
+            "might": 2.112648,
+            "in": 0.2314,
+            "one": 1.752558,
+            "see": 0.802972,
+            "different": 2.112648,
+            "data": 1.483603
+          },
+          "doc_len": 126
+        },
+        {
+          "chunk_id": "bd13417e-43d8-55a7-89d6-c82300e6f187",
+          "score": 5.381375,
+          "matched_terms": {
+            "in": 0.375469,
+            "transaction": 2.657084,
+            "committed": 2.348822
+          },
+          "doc_len": 128
+        },
+        {
+          "chunk_id": "2134ba56-88f5-504e-bf0e-88a6d12b655b",
+          "score": 4.823781,
+          "matched_terms": {
+            "might": 2.94066,
+            "in": 0.322094,
+            "data": 1.561028
+          },
+          "doc_len": 109
+        },
+        {
+          "chunk_id": "d13a4b1d-c72d-5117-914e-7e83a67cb1de",
+          "score": 2.444064,
+          "matched_terms": {
+            "in": 0.224205,
+            "data": 2.219859
+          },
+          "doc_len": 137
+        },
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 1.844145,
+          "matched_terms": {
+            "in": 0.326294,
+            "one": 1.517851
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "39300f99-f33c-5b98-8eca-e354a7b6eee7",
+          "score": 1.094619,
+          "matched_terms": {
+            "in": 0.377436,
+            "see": 0.717182
+          },
+          "doc_len": 167
+        },
+        {
+          "chunk_id": "238dcdb4-51b4-5fc7-8479-230e83b15b6b",
+          "score": 1.062265,
+          "matched_terms": {
+            "in": 0.23764,
+            "see": 0.824625
+          },
+          "doc_len": 117
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 0.88371,
+          "matched_terms": {
+            "in": 0.26069,
+            "see": 0.62302
+          },
+          "doc_len": 225
+        }
+      ]
+    },
+    {
+      "id": "postgres-retry",
+      "query": "When should PostgreSQL retry the whole transaction after a serialization failure?",
+      "relevant_sources": [
+        "postgresql-isolation.html"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "bd13417e-43d8-55a7-89d6-c82300e6f187",
+          "score": 11.162379,
+          "matched_terms": {
+            "postgre": 2.843689,
+            "sql": 2.968786,
+            "the": 0.048918,
+            "transaction": 2.657084,
+            "serialization": 2.643903
+          },
+          "doc_len": 128
+        },
+        {
+          "chunk_id": "bf863716-4522-5a00-a4b4-ed78f8634d4d",
+          "score": 10.179823,
+          "matched_terms": {
+            "when": 1.065204,
+            "postgre": 1.712585,
+            "sql": 1.712585,
+            "the": 0.055206,
+            "transaction": 2.633784,
+            "after": 2.598676,
+            "a": 0.401784
+          },
+          "doc_len": 134
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 4.388794,
+          "matched_terms": {
+            "when": 1.228043,
+            "postgre": 1.359796,
+            "sql": 1.359796,
+            "the": 0.056184,
+            "a": 0.384976
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "538c91aa-d6fc-5e6c-be6f-c46dbc679706",
+          "score": 3.196228,
+          "matched_terms": {
+            "should": 2.764171,
+            "the": 0.049803,
+            "a": 0.382255
+          },
+          "doc_len": 113
+        },
+        {
+          "chunk_id": "238dcdb4-51b4-5fc7-8479-230e83b15b6b",
+          "score": 3.023762,
+          "matched_terms": {
+            "the": 0.055079,
+            "a": 0.23764,
+            "failure": 2.731042
+          },
+          "doc_len": 117
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 2.496726,
+          "matched_terms": {
+            "the": 0.057175,
+            "transaction": 2.155012,
+            "a": 0.284539
+          },
+          "doc_len": 174
+        },
+        {
+          "chunk_id": "afe9d062-4ceb-5751-aa69-53bdac28bef1",
+          "score": 1.967089,
+          "matched_terms": {
+            "when": 1.526617,
+            "the": 0.054963,
+            "a": 0.385509
+          },
+          "doc_len": 184
+        },
+        {
+          "chunk_id": "926db97c-a5cb-5e33-8de6-dc35b1fabf0b",
+          "score": 1.519129,
+          "matched_terms": {
+            "when": 1.090066,
+            "the": 0.052703,
+            "a": 0.37636
+          },
+          "doc_len": 126
+        },
+        {
+          "chunk_id": "982f9596-79bf-5b69-8b79-516f9e61affc",
+          "score": 1.330625,
+          "matched_terms": {
+            "when": 0.898666,
+            "the": 0.051078,
+            "a": 0.380881
+          },
+          "doc_len": 199
+        },
+        {
+          "chunk_id": "3ed66742-2260-586d-b2ff-2b8707d0d9a6",
+          "score": 1.011955,
+          "matched_terms": {
+            "when": 0.953722,
+            "the": 0.058233
+          },
+          "doc_len": 175
+        }
+      ]
+    },
+    {
+      "id": "postgres-leading",
+      "query": "How do leading equality conditions affect a multicolumn B-tree index scan?",
+      "relevant_sources": [
+        "postgresql-indexes.html"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 18.694434,
+          "matched_terms": {
+            "do": 0.845774,
+            "leading": 2.995938,
+            "equality": 2.995938,
+            "conditions": 1.151116,
+            "a": 0.384976,
+            "multicolumn": 1.639187,
+            "b": 3.265657,
+            "tree": 1.639187,
+            "index": 3.776661
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 17.666272,
+          "matched_terms": {
+            "how": 1.829717,
+            "conditions": 2.270254,
+            "a": 0.387077,
+            "multicolumn": 2.574701,
+            "b": 2.574701,
+            "tree": 1.829717,
+            "index": 3.896918,
+            "scan": 2.303186
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 3.957584,
+          "matched_terms": {
+            "do": 1.340387,
+            "affect": 2.332658,
+            "a": 0.284539
+          },
+          "doc_len": 174
+        },
+        {
+          "chunk_id": "3ed66742-2260-586d-b2ff-2b8707d0d9a6",
+          "score": 2.995441,
+          "matched_terms": {
+            "how": 2.995441
+          },
+          "doc_len": 175
+        },
+        {
+          "chunk_id": "238dcdb4-51b4-5fc7-8479-230e83b15b6b",
+          "score": 2.52404,
+          "matched_terms": {
+            "conditions": 2.2864,
+            "a": 0.23764
+          },
+          "doc_len": 117
+        },
+        {
+          "chunk_id": "e6b4795a-174f-5ec7-be24-3e9a0b4de356",
+          "score": 2.304482,
+          "matched_terms": {
+            "conditions": 1.957741,
+            "a": 0.34674
+          },
+          "doc_len": 136
+        },
+        {
+          "chunk_id": "926db97c-a5cb-5e33-8de6-dc35b1fabf0b",
+          "score": 1.843029,
+          "matched_terms": {
+            "do": 1.466669,
+            "a": 0.37636
+          },
+          "doc_len": 126
+        },
+        {
+          "chunk_id": "d13a4b1d-c72d-5117-914e-7e83a67cb1de",
+          "score": 1.807184,
+          "matched_terms": {
+            "do": 1.435672,
+            "a": 0.371512
+          },
+          "doc_len": 137
+        },
+        {
+          "chunk_id": "39300f99-f33c-5b98-8eca-e354a7b6eee7",
+          "score": 1.364496,
+          "matched_terms": {
+            "do": 0.973604,
+            "a": 0.390893
+          },
+          "doc_len": 167
+        },
+        {
+          "chunk_id": "afe9d062-4ceb-5751-aa69-53bdac28bef1",
+          "score": 1.317812,
+          "matched_terms": {
+            "do": 0.932303,
+            "a": 0.385509
+          },
+          "doc_len": 184
+        }
+      ]
+    },
+    {
+      "id": "postgres-brin",
+      "query": "Does the usefulness of a multicolumn BRIN depend on which indexed column appears in the condition?",
+      "relevant_sources": [
+        "postgresql-indexes.html"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 11.220757,
+          "matched_terms": {
+            "the": 0.112106,
+            "of": 0.244879,
+            "a": 0.387077,
+            "multicolumn": 2.574701,
+            "on": 1.668053,
+            "which": 1.829717,
+            "column": 2.97901,
+            "in": 0.326294,
+            "condition": 1.098919
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 8.706522,
+          "matched_terms": {
+            "does": 1.639187,
+            "the": 0.112368,
+            "of": 0.232921,
+            "a": 0.384976,
+            "multicolumn": 1.639187,
+            "on": 1.813518,
+            "column": 1.639187,
+            "in": 0.26069,
+            "condition": 0.984488
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "e6b4795a-174f-5ec7-be24-3e9a0b4de356",
+          "score": 4.006422,
+          "matched_terms": {
+            "the": 0.108782,
+            "of": 0.21117,
+            "a": 0.34674,
+            "on": 1.438436,
+            "condition": 1.901294
+          },
+          "doc_len": 136
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 3.484335,
+          "matched_terms": {
+            "the": 0.11435,
+            "of": 0.275995,
+            "a": 0.284539,
+            "on": 1.340387,
+            "in": 0.356083,
+            "condition": 1.112981
+          },
+          "doc_len": 174
+        },
+        {
+          "chunk_id": "bf863716-4522-5a00-a4b4-ed78f8634d4d",
+          "score": 3.123684,
+          "matched_terms": {
+            "does": 2.064462,
+            "the": 0.110412,
+            "of": 0.240493,
+            "a": 0.401784,
+            "in": 0.306533
+          },
+          "doc_len": 134
+        },
+        {
+          "chunk_id": "238dcdb4-51b4-5fc7-8479-230e83b15b6b",
+          "score": 2.487698,
+          "matched_terms": {
+            "the": 0.110158,
+            "of": 0.164343,
+            "a": 0.23764,
+            "in": 0.23764,
+            "condition": 1.737916
+          },
+          "doc_len": 117
+        },
+        {
+          "chunk_id": "ea6c24a3-ef73-52e8-93fd-43dd8af12545",
+          "score": 2.372925,
+          "matched_terms": {
+            "the": 0.111,
+            "a": 0.360125,
+            "which": 1.9018
+          },
+          "doc_len": 164
+        },
+        {
+          "chunk_id": "982f9596-79bf-5b69-8b79-516f9e61affc",
+          "score": 1.785959,
+          "matched_terms": {
+            "the": 0.102156,
+            "of": 0.131929,
+            "a": 0.380881,
+            "on": 0.898666,
+            "in": 0.272327
+          },
+          "doc_len": 199
+        },
+        {
+          "chunk_id": "538c91aa-d6fc-5e6c-be6f-c46dbc679706",
+          "score": 1.781237,
+          "matched_terms": {
+            "the": 0.099606,
+            "of": 0.166337,
+            "a": 0.382255,
+            "on": 1.133041
+          },
+          "doc_len": 113
+        },
+        {
+          "chunk_id": "39300f99-f33c-5b98-8eca-e354a7b6eee7",
+          "score": 1.07943,
+          "matched_terms": {
+            "the": 0.111822,
+            "of": 0.199279,
+            "a": 0.390893,
+            "in": 0.377436
+          },
+          "doc_len": 167
+        }
+      ]
+    },
+    {
+      "id": "kube-rollback",
+      "query": "How do I undo a change to an application's pod template in Kubernetes?",
+      "relevant_sources": [
+        "kubernetes-deployments.md"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "afe9d062-4ceb-5751-aa69-53bdac28bef1",
+          "score": 12.557931,
+          "matched_terms": {
+            "do": 0.932303,
+            "a": 0.385509,
+            "change": 2.27445,
+            "to": 0.193309,
+            "an": 0.686759,
+            "s": 1.288869,
+            "pod": 2.552016,
+            "template": 4.046804,
+            "in": 0.19791
+          },
+          "doc_len": 184
+        },
+        {
+          "chunk_id": "538c91aa-d6fc-5e6c-be6f-c46dbc679706",
+          "score": 7.718546,
+          "matched_terms": {
+            "a": 0.382255,
+            "to": 0.220953,
+            "an": 0.834628,
+            "application": 1.82165,
+            "pod": 2.916968,
+            "kubernetes": 1.542092
+          },
+          "doc_len": 113
+        },
+        {
+          "chunk_id": "3ed66742-2260-586d-b2ff-2b8707d0d9a6",
+          "score": 7.34846,
+          "matched_terms": {
+            "how": 2.995441,
+            "to": 0.286072,
+            "application": 2.484883,
+            "in": 0.284029,
+            "kubernetes": 1.298035
+          },
+          "doc_len": 175
+        },
+        {
+          "chunk_id": "ea6c24a3-ef73-52e8-93fd-43dd8af12545",
+          "score": 4.485939,
+          "matched_terms": {
+            "undo": 3.828632,
+            "a": 0.360125,
+            "to": 0.297181
+          },
+          "doc_len": 164
+        },
+        {
+          "chunk_id": "bd13417e-43d8-55a7-89d6-c82300e6f187",
+          "score": 4.310008,
+          "matched_terms": {
+            "i": 2.643903,
+            "to": 0.214473,
+            "s": 1.076163,
+            "in": 0.375469
+          },
+          "doc_len": 128
+        },
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 3.900998,
+          "matched_terms": {
+            "how": 1.829717,
+            "a": 0.387077,
+            "to": 0.225653,
+            "s": 1.132257,
+            "in": 0.326294
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "238dcdb4-51b4-5fc7-8479-230e83b15b6b",
+          "score": 3.648141,
+          "matched_terms": {
+            "a": 0.23764,
+            "an": 0.824625,
+            "s": 0.824625,
+            "in": 0.23764,
+            "kubernetes": 1.52361
+          },
+          "doc_len": 117
+        },
+        {
+          "chunk_id": "e6b4795a-174f-5ec7-be24-3e9a0b4de356",
+          "score": 3.353646,
+          "matched_terms": {
+            "a": 0.34674,
+            "to": 0.268956,
+            "s": 0.780209,
+            "kubernetes": 1.957741
+          },
+          "doc_len": 136
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 3.285303,
+          "matched_terms": {
+            "do": 0.845774,
+            "a": 0.384976,
+            "to": 0.266235,
+            "an": 0.904609,
+            "s": 0.62302,
+            "in": 0.26069
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 3.237156,
+          "matched_terms": {
+            "do": 1.340387,
+            "a": 0.284539,
+            "to": 0.268781,
+            "an": 0.987365,
+            "in": 0.356083
+          },
+          "doc_len": 174
+        }
+      ]
+    },
+    {
+      "id": "kube-surge",
+      "query": "How does maxSurge affect the number of pods during a rolling update?",
+      "relevant_sources": [
+        "kubernetes-deployments.md"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "538c91aa-d6fc-5e6c-be6f-c46dbc679706",
+          "score": 6.87737,
+          "matched_terms": {
+            "the": 0.049803,
+            "number": 2.195936,
+            "of": 0.166337,
+            "pods": 2.764171,
+            "a": 0.382255,
+            "update": 1.318869
+          },
+          "doc_len": 113
+        },
+        {
+          "chunk_id": "bf863716-4522-5a00-a4b4-ed78f8634d4d",
+          "score": 6.600528,
+          "matched_terms": {
+            "does": 2.064462,
+            "the": 0.055206,
+            "of": 0.240493,
+            "during": 2.598676,
+            "a": 0.401784,
+            "update": 1.239906
+          },
+          "doc_len": 134
+        },
+        {
+          "chunk_id": "3ed66742-2260-586d-b2ff-2b8707d0d9a6",
+          "score": 5.915378,
+          "matched_terms": {
+            "how": 2.995441,
+            "the": 0.058233,
+            "number": 2.593141,
+            "of": 0.268562
+          },
+          "doc_len": 175
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 4.90289,
+          "matched_terms": {
+            "affect": 2.332658,
+            "the": 0.057175,
+            "of": 0.275995,
+            "a": 0.284539,
+            "update": 1.952524
+          },
+          "doc_len": 174
+        },
+        {
+          "chunk_id": "afe9d062-4ceb-5751-aa69-53bdac28bef1",
+          "score": 3.556685,
+          "matched_terms": {
+            "the": 0.054963,
+            "of": 0.224116,
+            "a": 0.385509,
+            "rolling": 1.806889,
+            "update": 1.085209
+          },
+          "doc_len": 184
+        },
+        {
+          "chunk_id": "ea6c24a3-ef73-52e8-93fd-43dd8af12545",
+          "score": 3.060868,
+          "matched_terms": {
+            "the": 0.0555,
+            "a": 0.360125,
+            "rolling": 2.645243
+          },
+          "doc_len": 164
+        },
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 2.517727,
+          "matched_terms": {
+            "how": 1.829717,
+            "the": 0.056053,
+            "of": 0.244879,
+            "a": 0.387077
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 2.313267,
+          "matched_terms": {
+            "does": 1.639187,
+            "the": 0.056184,
+            "of": 0.232921,
+            "a": 0.384976
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "238dcdb4-51b4-5fc7-8479-230e83b15b6b",
+          "score": 1.760125,
+          "matched_terms": {
+            "the": 0.055079,
+            "of": 0.164343,
+            "a": 0.23764,
+            "update": 1.303062
+          },
+          "doc_len": 117
+        },
+        {
+          "chunk_id": "d13a4b1d-c72d-5117-914e-7e83a67cb1de",
+          "score": 0.666063,
+          "matched_terms": {
+            "the": 0.055108,
+            "of": 0.239444,
+            "a": 0.371512
+          },
+          "doc_len": 137
+        }
+      ]
+    },
+    {
+      "id": "kube-backends",
+      "query": "How does a stable Kubernetes network endpoint keep track of changing backend Pods?",
+      "relevant_sources": [
+        "kubernetes-services.md"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "538c91aa-d6fc-5e6c-be6f-c46dbc679706",
+          "score": 4.854854,
+          "matched_terms": {
+            "a": 0.382255,
+            "kubernetes": 1.542092,
+            "of": 0.166337,
+            "pods": 2.764171
+          },
+          "doc_len": 113
+        },
+        {
+          "chunk_id": "3ed66742-2260-586d-b2ff-2b8707d0d9a6",
+          "score": 4.562038,
+          "matched_terms": {
+            "how": 2.995441,
+            "kubernetes": 1.298035,
+            "of": 0.268562
+          },
+          "doc_len": 175
+        },
+        {
+          "chunk_id": "2134ba56-88f5-504e-bf0e-88a6d12b655b",
+          "score": 2.798113,
+          "matched_terms": {
+            "keep": 2.798113
+          },
+          "doc_len": 109
+        },
+        {
+          "chunk_id": "bf863716-4522-5a00-a4b4-ed78f8634d4d",
+          "score": 2.70674,
+          "matched_terms": {
+            "does": 2.064462,
+            "a": 0.401784,
+            "of": 0.240493
+          },
+          "doc_len": 134
+        },
+        {
+          "chunk_id": "e6b4795a-174f-5ec7-be24-3e9a0b4de356",
+          "score": 2.515652,
+          "matched_terms": {
+            "a": 0.34674,
+            "kubernetes": 1.957741,
+            "of": 0.21117
+          },
+          "doc_len": 136
+        },
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 2.461674,
+          "matched_terms": {
+            "how": 1.829717,
+            "a": 0.387077,
+            "of": 0.244879
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "afe9d062-4ceb-5751-aa69-53bdac28bef1",
+          "score": 2.416514,
+          "matched_terms": {
+            "a": 0.385509,
+            "stable": 1.806889,
+            "of": 0.224116
+          },
+          "doc_len": 184
+        },
+        {
+          "chunk_id": "ea6c24a3-ef73-52e8-93fd-43dd8af12545",
+          "score": 2.261926,
+          "matched_terms": {
+            "a": 0.360125,
+            "stable": 1.9018
+          },
+          "doc_len": 164
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 2.257084,
+          "matched_terms": {
+            "does": 1.639187,
+            "a": 0.384976,
+            "of": 0.232921
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "238dcdb4-51b4-5fc7-8479-230e83b15b6b",
+          "score": 1.925593,
+          "matched_terms": {
+            "a": 0.23764,
+            "kubernetes": 1.52361,
+            "of": 0.164343
+          },
+          "doc_len": 117
+        }
+      ]
+    },
+    {
+      "id": "kube-nodeport",
+      "query": "When does a Kubernetes Service listen on each node's IP address rather than only a cluster IP?",
+      "relevant_sources": [
+        "kubernetes-services.md"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "e6b4795a-174f-5ec7-be24-3e9a0b4de356",
+          "score": 6.922624,
+          "matched_terms": {
+            "a": 0.69348,
+            "kubernetes": 1.957741,
+            "on": 1.438436,
+            "s": 0.780209,
+            "than": 2.052758
+          },
+          "doc_len": 136
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 6.073719,
+          "matched_terms": {
+            "when": 1.228043,
+            "does": 1.639187,
+            "a": 0.769952,
+            "on": 1.813518,
+            "s": 0.62302
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "bf863716-4522-5a00-a4b4-ed78f8634d4d",
+          "score": 5.783095,
+          "matched_terms": {
+            "when": 1.065204,
+            "does": 2.064462,
+            "a": 0.803568,
+            "s": 0.784658,
+            "only": 1.065204
+          },
+          "doc_len": 134
+        },
+        {
+          "chunk_id": "238dcdb4-51b4-5fc7-8479-230e83b15b6b",
+          "score": 5.554558,
+          "matched_terms": {
+            "a": 0.47528,
+            "kubernetes": 1.52361,
+            "s": 0.824625,
+            "address": 2.731042
+          },
+          "doc_len": 117
+        },
+        {
+          "chunk_id": "3ed66742-2260-586d-b2ff-2b8707d0d9a6",
+          "score": 5.515915,
+          "matched_terms": {
+            "when": 0.953722,
+            "kubernetes": 1.298035,
+            "cluster": 3.264159
+          },
+          "doc_len": 175
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 5.198285,
+          "matched_terms": {
+            "a": 0.569078,
+            "on": 1.340387,
+            "each": 2.332658,
+            "only": 0.956162
+          },
+          "doc_len": 174
+        },
+        {
+          "chunk_id": "afe9d062-4ceb-5751-aa69-53bdac28bef1",
+          "score": 4.903272,
+          "matched_terms": {
+            "when": 1.526617,
+            "a": 0.771018,
+            "s": 1.288869,
+            "only": 1.316767
+          },
+          "doc_len": 184
+        },
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 4.518546,
+          "matched_terms": {
+            "a": 0.774154,
+            "on": 1.668053,
+            "s": 1.132257,
+            "only": 0.944082
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "926db97c-a5cb-5e33-8de6-dc35b1fabf0b",
+          "score": 3.955434,
+          "matched_terms": {
+            "when": 1.090066,
+            "a": 0.75272,
+            "than": 2.112648
+          },
+          "doc_len": 126
+        },
+        {
+          "chunk_id": "982f9596-79bf-5b69-8b79-516f9e61affc",
+          "score": 3.504083,
+          "matched_terms": {
+            "when": 0.898666,
+            "a": 0.761762,
+            "on": 0.898666,
+            "s": 0.944988
+          },
+          "doc_len": 199
+        }
+      ]
+    },
+    {
+      "id": "fastapi-openapi",
+      "query": "How do FastAPI dependencies and response models each contribute to the generated OpenAPI schema?",
+      "relevant_sources": [
+        "fastapi-dependencies.md",
+        "fastapi-response.md"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "d13a4b1d-c72d-5117-914e-7e83a67cb1de",
+          "score": 10.284665,
+          "matched_terms": {
+            "do": 1.435672,
+            "fast": 1.435672,
+            "api": 2.11511,
+            "and": 0.04511,
+            "response": 2.381913,
+            "models": 2.576638,
+            "to": 0.239444,
+            "the": 0.055108
+          },
+          "doc_len": 137
+        },
+        {
+          "chunk_id": "926db97c-a5cb-5e33-8de6-dc35b1fabf0b",
+          "score": 8.106291,
+          "matched_terms": {
+            "do": 1.466669,
+            "fast": 1.466669,
+            "api": 2.160776,
+            "and": 0.049034,
+            "response": 2.650164,
+            "to": 0.260276,
+            "the": 0.052703
+          },
+          "doc_len": 126
+        },
+        {
+          "chunk_id": "2134ba56-88f5-504e-bf0e-88a6d12b655b",
+          "score": 7.112687,
+          "matched_terms": {
+            "fast": 1.700302,
+            "api": 2.504976,
+            "and": 0.041964,
+            "response": 2.561286,
+            "to": 0.249614,
+            "the": 0.054544
+          },
+          "doc_len": 109
+        },
+        {
+          "chunk_id": "39300f99-f33c-5b98-8eca-e354a7b6eee7",
+          "score": 6.294516,
+          "matched_terms": {
+            "do": 0.973604,
+            "fast": 0.973604,
+            "api": 1.434364,
+            "dependencies": 2.630827,
+            "and": 0.026927,
+            "to": 0.199279,
+            "the": 0.055911
+          },
+          "doc_len": 167
+        },
+        {
+          "chunk_id": "798f89f2-da1c-500c-ad34-d7fd415589f3",
+          "score": 5.905818,
+          "matched_terms": {
+            "fast": 1.242294,
+            "api": 1.830214,
+            "and": 0.044208,
+            "response": 2.735709,
+            "the": 0.053393
+          },
+          "doc_len": 84
+        },
+        {
+          "chunk_id": "982f9596-79bf-5b69-8b79-516f9e61affc",
+          "score": 5.205018,
+          "matched_terms": {
+            "fast": 1.282858,
+            "api": 1.889976,
+            "dependencies": 1.741697,
+            "and": 0.051078,
+            "to": 0.188331,
+            "the": 0.051078
+          },
+          "doc_len": 199
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 4.036072,
+          "matched_terms": {
+            "do": 1.340387,
+            "and": 0.037071,
+            "each": 2.332658,
+            "to": 0.268781,
+            "the": 0.057175
+          },
+          "doc_len": 174
+        },
+        {
+          "chunk_id": "ea6c24a3-ef73-52e8-93fd-43dd8af12545",
+          "score": 3.720171,
+          "matched_terms": {
+            "and": 0.037749,
+            "to": 0.297181,
+            "the": 0.0555,
+            "generated": 3.329742
+          },
+          "doc_len": 164
+        },
+        {
+          "chunk_id": "3ed66742-2260-586d-b2ff-2b8707d0d9a6",
+          "score": 3.366124,
+          "matched_terms": {
+            "how": 2.995441,
+            "and": 0.026377,
+            "to": 0.286072,
+            "the": 0.058233
+          },
+          "doc_len": 175
+        },
+        {
+          "chunk_id": "e6b4795a-174f-5ec7-be24-3e9a0b4de356",
+          "score": 2.482311,
+          "matched_terms": {
+            "api": 2.11918,
+            "and": 0.039783,
+            "to": 0.268956,
+            "the": 0.054391
+          },
+          "doc_len": 136
+        }
+      ]
+    },
+    {
+      "id": "postgres-concurrency-index",
+      "query": "In PostgreSQL, what determines which snapshot a SELECT sees and which part of a multicolumn B-tree it can scan?",
+      "relevant_sources": [
+        "postgresql-isolation.html",
+        "postgresql-indexes.html"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "bf863716-4522-5a00-a4b4-ed78f8634d4d",
+          "score": 15.216599,
+          "matched_terms": {
+            "in": 0.306533,
+            "postgre": 1.712585,
+            "sql": 1.712585,
+            "snapshot": 2.064462,
+            "a": 0.803568,
+            "select": 3.668219,
+            "sees": 3.996502,
+            "and": 0.029461,
+            "of": 0.240493,
+            "it": 0.381338,
+            "can": 0.300853
+          },
+          "doc_len": 134
+        },
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 14.688388,
+          "matched_terms": {
+            "in": 0.326294,
+            "which": 3.659434,
+            "a": 0.774154,
+            "and": 0.026111,
+            "of": 0.244879,
+            "multicolumn": 2.574701,
+            "b": 2.574701,
+            "tree": 1.829717,
+            "can": 0.37521,
+            "scan": 2.303186
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 10.982157,
+          "matched_terms": {
+            "in": 0.26069,
+            "postgre": 1.359796,
+            "sql": 1.359796,
+            "a": 0.769952,
+            "and": 0.046602,
+            "of": 0.232921,
+            "multicolumn": 1.639187,
+            "b": 3.265657,
+            "tree": 1.639187,
+            "can": 0.408369
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "bd13417e-43d8-55a7-89d6-c82300e6f187",
+          "score": 7.07108,
+          "matched_terms": {
+            "in": 0.375469,
+            "postgre": 2.843689,
+            "sql": 2.968786,
+            "and": 0.029973,
+            "of": 0.159099,
+            "it": 0.387975,
+            "can": 0.306089
+          },
+          "doc_len": 128
+        },
+        {
+          "chunk_id": "78aff493-ce70-50c7-8494-0ac70f665342",
+          "score": 6.031452,
+          "matched_terms": {
+            "in": 0.356083,
+            "snapshot": 1.85313,
+            "a": 0.569078,
+            "select": 2.597793,
+            "and": 0.037071,
+            "of": 0.275995,
+            "it": 0.342302
+          },
+          "doc_len": 174
+        },
+        {
+          "chunk_id": "ea6c24a3-ef73-52e8-93fd-43dd8af12545",
+          "score": 5.298382,
+          "matched_terms": {
+            "which": 3.8036,
+            "a": 0.72025,
+            "and": 0.037749,
+            "it": 0.351292,
+            "can": 0.38549
+          },
+          "doc_len": 164
+        },
+        {
+          "chunk_id": "39300f99-f33c-5b98-8eca-e354a7b6eee7",
+          "score": 4.521571,
+          "matched_terms": {
+            "in": 0.377436,
+            "what": 2.375207,
+            "a": 0.781786,
+            "and": 0.026927,
+            "of": 0.199279,
+            "it": 0.485954,
+            "can": 0.274982
+          },
+          "doc_len": 167
+        },
+        {
+          "chunk_id": "afe9d062-4ceb-5751-aa69-53bdac28bef1",
+          "score": 3.924454,
+          "matched_terms": {
+            "in": 0.19791,
+            "a": 0.771018,
+            "and": 0.025785,
+            "part": 2.27445,
+            "of": 0.224116,
+            "can": 0.431174
+          },
+          "doc_len": 184
+        },
+        {
+          "chunk_id": "982f9596-79bf-5b69-8b79-516f9e61affc",
+          "score": 2.33908,
+          "matched_terms": {
+            "in": 0.272327,
+            "a": 0.761762,
+            "and": 0.051078,
+            "of": 0.131929,
+            "it": 0.661151,
+            "can": 0.460833
+          },
+          "doc_len": 199
+        },
+        {
+          "chunk_id": "d13a4b1d-c72d-5117-914e-7e83a67cb1de",
+          "score": 2.226408,
+          "matched_terms": {
+            "in": 0.224205,
+            "a": 0.743024,
+            "and": 0.04511,
+            "of": 0.239444,
+            "it": 0.513964,
+            "can": 0.460662
+          },
+          "doc_len": 137
+        }
+      ]
+    },
+    {
+      "id": "kube-rollout-routing",
+      "query": "During a Kubernetes rollout, which object replaces Pods and which object exposes them through a stable endpoint?",
+      "relevant_sources": [
+        "kubernetes-deployments.md",
+        "kubernetes-services.md"
+      ],
+      "bm25_reference": [
+        {
+          "chunk_id": "ea6c24a3-ef73-52e8-93fd-43dd8af12545",
+          "score": 8.975763,
+          "matched_terms": {
+            "a": 0.72025,
+            "rollout": 2.512363,
+            "which": 3.8036,
+            "and": 0.037749,
+            "stable": 1.9018
+          },
+          "doc_len": 164
+        },
+        {
+          "chunk_id": "800da5fa-102c-58cb-8e66-a4e0fa98cf25",
+          "score": 6.289417,
+          "matched_terms": {
+            "a": 0.774154,
+            "which": 3.659434,
+            "and": 0.026111,
+            "through": 1.829717
+          },
+          "doc_len": 179
+        },
+        {
+          "chunk_id": "538c91aa-d6fc-5e6c-be6f-c46dbc679706",
+          "score": 5.102109,
+          "matched_terms": {
+            "a": 0.76451,
+            "kubernetes": 1.542092,
+            "pods": 2.764171,
+            "and": 0.031337
+          },
+          "doc_len": 113
+        },
+        {
+          "chunk_id": "afe9d062-4ceb-5751-aa69-53bdac28bef1",
+          "score": 4.39584,
+          "matched_terms": {
+            "a": 0.771018,
+            "rollout": 1.792148,
+            "and": 0.025785,
+            "stable": 1.806889
+          },
+          "doc_len": 184
+        },
+        {
+          "chunk_id": "e6b4795a-174f-5ec7-be24-3e9a0b4de356",
+          "score": 4.13255,
+          "matched_terms": {
+            "a": 0.69348,
+            "kubernetes": 1.957741,
+            "rollout": 1.441545,
+            "and": 0.039783
+          },
+          "doc_len": 136
+        },
+        {
+          "chunk_id": "238dcdb4-51b4-5fc7-8479-230e83b15b6b",
+          "score": 3.568963,
+          "matched_terms": {
+            "a": 0.47528,
+            "kubernetes": 1.52361,
+            "rollout": 1.52361,
+            "and": 0.046462
+          },
+          "doc_len": 117
+        },
+        {
+          "chunk_id": "bf863716-4522-5a00-a4b4-ed78f8634d4d",
+          "score": 3.431704,
+          "matched_terms": {
+            "during": 2.598676,
+            "a": 0.803568,
+            "and": 0.029461
+          },
+          "doc_len": 134
+        },
+        {
+          "chunk_id": "277bd8f2-1d58-5c60-9546-83a9dcdc9105",
+          "score": 3.196613,
+          "matched_terms": {
+            "a": 0.769952,
+            "and": 0.046602,
+            "through": 2.380059
+          },
+          "doc_len": 225
+        },
+        {
+          "chunk_id": "3ed66742-2260-586d-b2ff-2b8707d0d9a6",
+          "score": 1.324412,
+          "matched_terms": {
+            "kubernetes": 1.298035,
+            "and": 0.026377
+          },
+          "doc_len": 175
+        },
+        {
+          "chunk_id": "982f9596-79bf-5b69-8b79-516f9e61affc",
+          "score": 0.81284,
+          "matched_terms": {
+            "a": 0.761762,
+            "and": 0.051078
+          },
+          "doc_len": 199
+        }
+      ]
+    }
+  ]
+}

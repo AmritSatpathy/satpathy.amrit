@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <base href="/projects/agentic-rag/" data-portfolio-base />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive showcase for an Evaluation-Driven Agentic RAG System: recorded execution replay, browser-side BM25, retrieval comparison and an evaluation console." />
+  <title>Agentic RAG — Interactive Technical Showcase</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>" />
+</head>
+<body>
+<!--portfolio-bar--><div id="portfolio-bar" role="navigation" aria-label="Portfolio" style="all:unset;display:flex;box-sizing:border-box;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px clamp(12px,4vw,28px);background:#0b0c0e;color:#f2f3f5;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.12);position:relative;z-index:2147483647;"><a href="/projects" style="all:unset;cursor:pointer;color:#6fe0a6;font-weight:600;display:inline-flex;align-items:center;gap:6px;">← Back to Projects</a><a href="https://github.com/AmritSatpathy/Evaluation-Driven-Agentic-RAG-System" target="_blank" rel="noopener noreferrer" style="all:unset;cursor:pointer;color:#a6a7ad;font-weight:600;">Source Code ↗</a></div><!--/portfolio-bar-->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◧</span>
+      <div class="brand-text">
+        <strong>Evaluation-Driven Agentic RAG</strong>
+        <span class="brand-sub">Interactive technical showcase</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="replay-badge" title="This showcase replays recorded runs; it does not perform live LLM inference.">
+        ● Recorded execution replay
+      </span>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle colour theme" title="Toggle light/dark">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button class="tab" data-view="overview" aria-current="page">Overview</button>
+    <button class="tab" data-view="chat">RAG Interface</button>
+    <button class="tab" data-view="replay">Execution Replay</button>
+    <button class="tab" data-view="playground">BM25 Playground</button>
+    <button class="tab" data-view="chunking">Chunking</button>
+    <button class="tab" data-view="comparison">Retrieval Comparison</button>
+    <button class="tab" data-view="evaluation">Evaluation Console</button>
+    <button class="tab" data-view="failures">Failures &amp; Guardrails</button>
+    <button class="tab" data-view="architecture">Architecture</button>
+  </nav>
+
+  <main id="main" class="content" tabindex="-1">
+    <div id="view-root" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <span id="data-provenance">Loading data…</span>
+    <span class="footer-sep">·</span>
+    <span>No backend · no external APIs · all data bundled locally</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

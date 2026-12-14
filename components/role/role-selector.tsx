@@ -16,7 +16,7 @@ export function RoleSelector({ className }: { className?: string }) {
   return (
     <fieldset
       className={cn(
-        "flex w-full items-center gap-1 rounded-[var(--radius-md)] border border-border/70 bg-surface/50 p-1 backdrop-blur-sm",
+        "grid w-full grid-cols-2 gap-1.5 rounded-[var(--radius-md)] border border-border/70 bg-surface/50 p-1.5 backdrop-blur-sm",
         className
       )}
     >
@@ -27,7 +27,7 @@ export function RoleSelector({ className }: { className?: string }) {
           <label
             key={id}
             className={cn(
-              "flex-1 cursor-pointer whitespace-nowrap rounded-[var(--radius-sm)] px-2 py-1 text-center text-xs font-medium transition-colors",
+              "flex min-w-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-center text-[11px] font-medium leading-none transition-colors",
               active
                 ? "bg-accent/90 text-accent-ink"
                 : "text-muted hover:bg-surface/60 hover:text-ink"

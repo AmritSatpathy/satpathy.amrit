@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "kind": "queries",
+  "generated_at": "2026-12-14T03:13:37+00:00",
+  "provenance": "actual",
+  "generator": "showcase/tools/build_data.py",
+  "note": "Curated query library. Queries with has_recorded_trace=true replay a genuine recorded run. The interface is a recorded-execution replay; it does not perform live LLM inference.",
+  "scenarios": [
+    "Multi-document reasoning",
+    "Multi-hop / compound reasoning",
+    "Multi-hop reasoning",
+    "Semantic / paraphrased retrieval",
+    "Straightforward factual retrieval",
+    "Tool-assisted query",
+    "Troubleshooting"
+  ],
+  "queries": [
+    {
+      "id": "k8s-deploy-progress",
+      "query": "How does Kubernetes report that a Deployment has exceeded its progress deadline?",
+      "scenario": "Straightforward factual retrieval",
+      "category": "exact",
+      "has_recorded_trace": true,
+      "trace_id": "m9-k8s-deploy-progress",
+      "expected": "answer",
+      "recorded_status": "answered"
+    },
+    {
+      "id": "dependency-async-mix",
+      "query": "Can a synchronous FastAPI handler depend on an asynchronous dependency function?",
+      "scenario": "Semantic / paraphrased retrieval",
+      "category": "semantic",
+      "has_recorded_trace": true,
+      "trace_id": "m9-dependency-async-mix",
+      "expected": "answer",
+      "recorded_status": "abstained"
+    },
+    {
+      "id": "k8s-deploy-replicas",
+      "query": "How is the desired number of Pods set for a Kubernetes Deployment?",
+      "scenario": "Straightforward factual retrieval",
+      "category": "exact",
+      "has_recorded_trace": true,
+      "trace_id": "m9-k8s-deploy-replicas",
+      "expected": "answer",
+      "recorded_status": "abstained"
+    },
+    {
+      "id": "tool-pg-unique",
+      "query": "lookup sqlstate 23505",
+      "scenario": "Tool-assisted query",
+      "category": "tool",
+      "has_recorded_trace": true,
+      "trace_id": "m9-tool-pg-unique",
+      "expected": "tool",
+      "recorded_status": "answered"
+    },
+    {
+      "id": "pg-read-uncommitted-map",
+      "query": "How does PostgreSQL map the four standard isolation levels internally?",
+      "scenario": "Straightforward factual retrieval",
+      "category": "exact",
+      "has_recorded_trace": true,
+      "trace_id": "m9-pg-read-uncommitted-map",
+      "expected": "answer",
+      "recorded_status": "answered"
+    },
+    {
+      "id": "pg-rc-wait-update",
+      "query": "Under Read Committed, what happens if UPDATE finds a row being updated by another transaction?",
+      "scenario": "Troubleshooting",
+      "category": "troubleshooting",
+      "has_recorded_trace": true,
+      "trace_id": "m9-pg-rc-wait-update",
+      "expected": "answer",
+      "recorded_status": "abstained"
+    },
+    {
+      "id": "response-filter-fields",
+      "query": "How does a FastAPI output model prevent an extra field in a returned record from being sent?",
+      "scenario": "Semantic / paraphrased retrieval",
+      "category": "semantic",
+      "has_recorded_trace": true,
+      "trace_id": "m9-response-filter-fields",
+      "expected": "answer",
+      "recorded_status": "abstained"
+    },
+    {
+      "id": "k8s-deploy-rollback",
+      "query": "How do I undo a change to an application's Pod template in Kubernetes?",
+      "scenario": "Troubleshooting",
+      "category": "troubleshooting",
+      "has_recorded_trace": true,
+      "trace_id": "m9-k8s-deploy-rollback",
+      "expected": "answer",
+      "recorded_status": "abstained"
+    },
+    {
+      "id": "dependency-declare-depends",
+      "query": "What argument do you pass to Depends to let FastAPI run a function as a dependency?",
+      "scenario": "Straightforward factual retrieval",
+      "category": "exact",
+      "has_recorded_trace": true,
+      "trace_id": "m9-dependency-declare-depends",
+      "expected": "answer",
+      "recorded_status": "abstained"
+    },
+    {
+      "id": "response-model-priority",
+      "query": "If a FastAPI route has both a return annotation and response_model, which controls the serialized response?",
+      "scenario": "Straightforward factual retrieval",
+      "category": "exact",
+      "has_recorded_trace": true,
+      "trace_id": "m9-response-model-priority",
+      "expected": "answer",
+      "recorded_status": "abstained"
+    },
+    {
+      "id": "pg-index-prefix",
+      "query": "When is a multicolumn B-tree index most efficient for a query?",
+      "scenario": "Semantic / paraphrased retrieval",
+      "category": "semantic",
+      "has_recorded_trace": true,
+      "trace_id": "m9-pg-index-prefix",
+      "expected": "answer",
+      "recorded_status": "answered"
+    },
+    {
+      "id": "response-direct-object",
+      "query": "What does FastAPI do when a handler returns a Response object directly?",
+      "scenario": "Straightforward factual retrieval",
+      "category": "exact",
+      "has_recorded_trace": true,
+      "trace_id": "m9-response-direct-object",
+      "expected": "answer",
+      "recorded_status": "answered"
+    },
+    {
+      "id": "adaptive-deployment-to-service-selector",
+      "query": "Which Kubernetes Deployment field tells its ReplicaSet which Pods to manage? Then what happens when a Kubernetes Service has no such field?",
+      "scenario": "Multi-hop / compound reasoning",
+      "category": "multi_hop",
+      "has_recorded_trace": false,
+      "trace_id": null,
+      "note": "Compound query recorded in report/m6-adaptive-comparison.json (coverage, calls, latency)."
+    },
+    {
+      "id": "adaptive-fastapi-schema-and-filter",
+      "query": "How do FastAPI dependencies affect the generated OpenAPI schema, and what does response_model filter from the output?",
+      "scenario": "Multi-hop / compound reasoning",
+      "category": "multi_hop",
+      "has_recorded_trace": false,
+      "trace_id": null,
+      "note": "Compound query recorded in report/m6-adaptive-comparison.json (coverage, calls, latency)."
+    },
+    {
+      "id": "adaptive-postgres-snapshot-and-btree",
+      "query": "Why can successive SELECT statements see different data in Read Committed, and when is a multicolumn B-tree index most efficient?",
+      "scenario": "Multi-hop / compound reasoning",
+      "category": "multi_hop",
+      "has_recorded_trace": false,
+      "trace_id": null,
+      "note": "Compound query recorded in report/m6-adaptive-comparison.json (coverage, calls, latency)."
+    },
+    {
+      "id": "adaptive-kube-rollback-and-nodeport",
+      "query": "Which part of a Kubernetes Deployment rolls back to an earlier revision, and how does a Kubernetes Service expose a NodePort?",
+      "scenario": "Multi-hop / compound reasoning",
+      "category": "multi_hop",
+      "has_recorded_trace": false,
+      "trace_id": null,
+      "note": "Compound query recorded in report/m6-adaptive-comparison.json (coverage, calls, latency)."
+    },
+    {
+      "id": "adaptive-postgres-retry",
+      "query": "How should an application recover from a PostgreSQL serialization failure?",
+      "scenario": "Multi-hop / compound reasoning",
+      "category": "multi_hop",
+      "has_recorded_trace": false,
+      "trace_id": null,
+      "note": "Compound query recorded in report/m6-adaptive-comparison.json (coverage, calls, latency)."
+    },
+    {
+      "id": "adaptive-k8s-surge",
+      "query": "How many extra Pods can K8s create during a rolling update with maxSurge?",
+      "scenario": "Multi-hop / compound reasoning",
+      "category": "multi_hop",
+      "has_recorded_trace": false,
+      "trace_id": null,
+      "note": "Compound query recorded in report/m6-adaptive-comparison.json (coverage, calls, latency)."
+    }
+  ]
+}

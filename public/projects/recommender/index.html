@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <base href="/projects/recommender/" data-portfolio-base />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adaptive Multi-Stage Recommendation Engine — Interactive Showcase</title>
+    <meta
+      name="description"
+      content="Interactive, browser-only showcase of a CPU video recommendation cascade on KuaiRand-Pure: live two-tower retrieval, MMR re-ranking, a multi-stage funnel and a genuine evaluation dashboard."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+<!--portfolio-bar--><div id="portfolio-bar" role="navigation" aria-label="Portfolio" style="all:unset;display:flex;box-sizing:border-box;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px clamp(12px,4vw,28px);background:#0b0c0e;color:#f2f3f5;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.12);position:relative;z-index:2147483647;"><a href="/projects" style="all:unset;cursor:pointer;color:#6fe0a6;font-weight:600;display:inline-flex;align-items:center;gap:6px;">← Back to Projects</a><a href="https://github.com/AmritSatpathy/Adaptive-Multi-Stage-Recommendation-Engine" target="_blank" rel="noopener noreferrer" style="all:unset;cursor:pointer;color:#a6a7ad;font-weight:600;">Source Code ↗</a></div><!--/portfolio-bar-->
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <div class="brand-title">Adaptive Multi-Stage Recommendation Engine</div>
+          <div class="brand-sub">KuaiRand-Pure · two-tower retrieval → ranking → MMR re-ranking → adaptive budget cascade</div>
+        </div>
+      </div>
+      <nav id="nav" class="nav" aria-label="Sections"></nav>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle colour theme" title="Toggle theme">☀</button>
+    </header>
+
+    <main id="content" class="content" tabindex="-1"></main>
+
+    <footer class="footer">
+      <span>Browser-only showcase · no backend, no external services · all data local and redistributable.</span>
+      <span class="muted">Metrics are genuine Python outputs; retrieval and re-ranking run live in your browser. Dataset IDs are anonymized integers from the public KuaiRand-Pure release.</span>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -34,8 +34,8 @@ different relationships at once.
 The practical consequence I care about is serving cost. Self-attention builds a
 key/value cache per layer; at inference that cache is what prefix caching reuses.
 The architecture that made training parallel also created the exact structure
-(the KV cache) that inference systems optimize around today — see my note on
-[prefix caching](/writing/prefix-caching).
+(the KV cache) that inference systems optimize around today — explored in the
+[KV-Cache-Aware LLM Load Balancer showcase](/projects/kv-router).
 
 ## Strengths and limitations
 

@@ -32,14 +32,9 @@ export function Hero() {
             {summary}
           </p>
 
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-subtle">
-            {profile.intro}
-          </p>
-
           {/* Pushed to the bottom so it lines up with the role selector. */}
           <div className="mt-8 flex flex-wrap items-center gap-3 md:mt-auto md:pt-10">
-            <ButtonLink href="/projects">Explore my work</ButtonLink>
-            <ButtonLink href={resume} variant="secondary" external>
+            <ButtonLink href={resume} external>
               Download resume
             </ButtonLink>
           </div>
@@ -53,17 +48,14 @@ export function Hero() {
 
           {/* Bottom block aligns with the left column's buttons. */}
           <div className="w-full max-w-[420px] md:mt-auto md:pt-10">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wider text-subtle">
-              View as
-            </p>
             <RoleSelector />
 
-            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs">
+            <ul className="mt-6 flex flex-wrap gap-2">
               {social.map((s) => (
                 <li key={s.label}>
                   <a
                     href={s.href}
-                    className="text-subtle underline-offset-4 hover:text-accent hover:underline"
+                    className="inline-flex items-center rounded-[var(--radius-md)] border border-border bg-surface px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                     {...(s.href.startsWith("http")
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}

@@ -18,7 +18,3 @@ coverage/
 *.tmp
 *.swp
 *~
-
-# Scratch files used during development
-/_*.sh
-/_*.txt

@@ -32,11 +32,14 @@ export const metadata: Metadata = {
   description: profile.intro,
   keywords: [
     "Amrit Satpathy",
+    "AI engineer",
     "machine learning engineer",
+    "generative AI",
+    "RAG",
+    "agentic AI",
+    "LLM inference",
     "distributed systems",
-    "AI research",
-    "ML systems",
-    "software engineer"
+    "former Amazon SDE"
   ],
   authors: [{ name: profile.name }],
   creator: profile.name,

@@ -6,27 +6,130 @@ import type { Project } from "./types";
  * marked `status: "archived"` rather than deleted.
  *
  * `relevance` drives role-based ordering. `featured` surfaces a project on the
- * homepage. Only facts from the existing site/resume are used; results that
- * are not verified are left out rather than invented.
+ * homepage. `links.showcase` points to an internal interactive static showcase
+ * served from public/projects/<slug>/.
+ *
+ * Descriptions are drawn from each project's own documentation and preserve its
+ * honesty caveats (e.g. measured-vs-illustrative distinctions). Nothing is
+ * fabricated.
  */
+
+const GH = "https://github.com/AmritSatpathy";
+
+/**
+ * Slugs served by a static interactive showcase under public/projects/<slug>/
+ * (via next.config rewrites), NOT by the app/projects/[slug] detail route.
+ * The dynamic route excludes these so the two never collide.
+ */
+export const SHOWCASE_SLUGS = [
+  "kv-router",
+  "recommender",
+  "transformer-engine",
+  "causal-ml",
+  "agentic-rag"
+] as const;
+
+export function isShowcaseSlug(slug: string): boolean {
+  return (SHOWCASE_SLUGS as readonly string[]).includes(slug);
+}
 
 export const projects: Project[] = [
   {
-    title: "KV-aware LLM request routing (simulation)",
-    slug: "kv-aware-routing",
+    title: "KV-Cache-Aware LLM Load Balancer",
+    slug: "kv-router",
     summary:
-      "An interactive, browser-based simulation comparing request-routing strategies for LLM inference — round robin, least-loaded, and prefix-cache-aware.",
+      "A CPU-only simulator studying when an LLM inference router should trade KV-cache prefix reuse for lower worker congestion under latency budgets, delayed cache telemetry, and worker outages.",
     description:
-      "An educational simulation (not a production load balancer) that models how routing strategy affects prefix-cache hit rate, queue length, throughput, and tail latency across GPU workers.",
+      "A browser port of the project's Python engine, routing policies, KV allocator, and metric contract, validated against deterministic Python fixtures (620 checks across 10 policies, 0 failures). Includes a live simulation playground, an 11-policy comparison, and genuine measured benchmark results — which honestly show the adaptive heuristic losing to a tuned fixed-weight baseline in the held-out study.",
     category: "ml-systems",
     kind: "experiment",
-    technologies: ["TypeScript", "Simulation", "LLM inference", "Caching"],
+    technologies: ["LLM inference", "KV caching", "Load balancing", "Simulation", "JavaScript"],
+    start: "2026",
+    status: "completed",
+    featured: true,
+    relevance: { general: 92, mle: 98, research: 88, scientist: 78 },
+    links: {
+      showcase: "/projects/kv-router",
+      github: `${GH}/KV-Cache-Aware-LLM-Load-Balancer`
+    }
+  },
+  {
+    title: "Adaptive Multi-Stage Recommendation Engine",
+    slug: "recommender",
+    summary:
+      "A CPU video recommendation cascade (KuaiRand) running genuine two-tower retrieval and MMR re-ranking live in the browser against the real trained embeddings, with a multi-stage funnel and the project's offline evaluation results.",
+    description:
+      "Live, in-browser two-tower cosine retrieval and a faithful MMR re-ranking port run against the real float32 item embeddings (top-10 IDs match the Python FAISS search; cosine agrees to ~5e-7). Precomputed stages (user encoder, LightGBM ranking, evaluation metrics) are clearly labelled and pinned by SHA-256 to frozen Python runs.",
+    category: "ml-systems",
+    kind: "experiment",
+    technologies: ["Recommenders", "Two-tower retrieval", "MMR", "Embeddings", "JavaScript"],
+    start: "2026",
+    status: "completed",
+    featured: true,
+    relevance: { general: 85, mle: 90, research: 78, scientist: 88 },
+    links: {
+      showcase: "/projects/recommender",
+      github: `${GH}/Adaptive-Multi-Stage-Recommendation-Engine`
+    }
+  },
+  {
+    title: "Efficient Transformer Training Engine",
+    slug: "transformer-engine",
+    summary:
+      "A decoder-only Transformer training engine with an architecture explorer, a faithful attention playground (MHA/GQA/MQA, RoPE), a resource calculator, and measured results from budget studies.",
+    description:
+      "A browser port of the reference scaled dot-product attention validated against float64 PyTorch fixtures (max abs diff ≈ 1e-16). Parameter/FLOP/memory figures are labelled theoretical estimates with formula tooltips; the performance dashboard and ablation explorer present measured results and exact paired deltas from the M10 budget studies, with full provenance.",
+    category: "ml-systems",
+    kind: "research",
+    technologies: ["Transformers", "Attention", "GQA/MQA", "RoPE", "Training", "JavaScript"],
+    start: "2026",
+    status: "completed",
+    featured: true,
+    relevance: { general: 82, mle: 88, research: 95, scientist: 80 },
+    links: {
+      showcase: "/projects/transformer-engine",
+      github: `${GH}/Efficient-Transformer-Training-Engine`
+    }
+  },
+  {
+    title: "Causal ML Treatment Optimization",
+    slug: "causal-ml",
+    summary:
+      "Uncertainty-aware causal ML for budget-constrained treatment optimization, separating synthetic educational simulation, validated browser calculations, and genuine frozen experimental evidence.",
+    description:
+      "A browser port of the repository's structural data-generating process for live educational simulation, with the allocation solver and estimators validated against deterministic Python fixtures. Genuine aggregate evidence and row-aligned diagnostic predictions are exported from the repository's saved experiments and kept visually distinct from the illustrative material.",
+    category: "machine-learning",
+    kind: "research",
+    technologies: ["Causal inference", "Uplift modeling", "Optimization", "Uncertainty", "JavaScript"],
+    start: "2026",
+    status: "completed",
+    featured: true,
+    relevance: { general: 80, mle: 78, research: 92, scientist: 95 },
+    links: {
+      showcase: "/projects/causal-ml",
+      github: `${GH}/Causal-ML-Treatment-Optimization`
+    }
+  },
+  {
+    title: "Evaluation-Driven Agentic RAG System",
+    slug: "agentic-rag",
+    summary:
+      "A browser showcase of an evaluation-driven agentic RAG pipeline — LangGraph orchestration, hybrid retrieval, reranking, MCP tools, and offline evaluation — with live BM25/chunking and recorded execution replays.",
+    description:
+      "The BM25 playground and chunking tools perform real in-browser computation; the chat interface replays genuine recorded runs from the Python pipeline (not live LLM inference). Every data point is tagged with provenance (actual / synthetic / illustrative / unavailable), and the data-driven design lets genuine evaluation results and traces be added later without rebuilding the UI. Milestones M0–M9 complete (M9 a pilot); M10–M13 planned.",
+    category: "applied-ai",
+    kind: "research",
+    technologies: ["RAG", "BM25", "Reranking", "LangGraph", "Evaluation", "JavaScript"],
     start: "2026",
     status: "in-progress",
     featured: true,
-    relevance: { general: 85, mle: 95, research: 80, scientist: 70 },
-    links: { demo: "/lab/kv-aware-routing" }
+    relevance: { general: 83, mle: 85, research: 90, scientist: 88 },
+    links: {
+      showcase: "/projects/agentic-rag",
+      github: `${GH}/Evaluation-Driven-Agentic-RAG-System`
+    }
   },
+
   {
     title: "Toxic Comment Classifier",
     slug: "toxic-comment-classifier",

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="High-level data flow of the agentic RAG pipeline" font-family="sans-serif">
+  <style>
+    .box { fill: #141a26; stroke: #5b9bff; stroke-width: 1.5; rx: 8; }
+    .lbl { fill: #e6ecf5; font-size: 12px; }
+    .sub { fill: #9fb0c6; font-size: 9px; }
+    .edge { stroke: #46d6b4; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  </style>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#46d6b4"/>
+    </marker>
+  </defs>
+  <g>
+    <rect class="box" x="10"  y="80" width="110" height="46" rx="8"/>
+    <text class="lbl" x="24" y="100">Ingestion</text>
+    <text class="sub" x="24" y="114">SQLite · chunks</text>
+
+    <rect class="box" x="160" y="80" width="110" height="46" rx="8"/>
+    <text class="lbl" x="174" y="100">Qdrant</text>
+    <text class="sub" x="174" y="114">BM25 · dense · RRF</text>
+
+    <rect class="box" x="310" y="20" width="110" height="46" rx="8"/>
+    <text class="lbl" x="324" y="40">LangGraph</text>
+    <text class="sub" x="324" y="54">bounded routing</text>
+
+    <rect class="box" x="310" y="140" width="110" height="46" rx="8"/>
+    <text class="lbl" x="324" y="160">MCP tools</text>
+    <text class="sub" x="324" y="174">calc · SQLSTATE</text>
+
+    <rect class="box" x="460" y="80" width="110" height="46" rx="8"/>
+    <text class="lbl" x="474" y="100">Generate</text>
+    <text class="sub" x="474" y="114">cite · verify</text>
+
+    <path class="edge" d="M120,103 L158,103"/>
+    <path class="edge" d="M270,95 L308,55"/>
+    <path class="edge" d="M270,111 L308,160"/>
+    <path class="edge" d="M420,48 L458,90"/>
+    <path class="edge" d="M420,160 L458,116"/>
+  </g>
+</svg>

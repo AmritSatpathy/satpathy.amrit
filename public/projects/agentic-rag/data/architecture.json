@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "kind": "architecture",
+  "generated_at": "2026-12-14T03:13:37+00:00",
+  "provenance": "actual",
+  "generator": "showcase/tools/build_data.py",
+  "note": "Component graph with per-node implementation status mapped to milestones M1–M11.",
+  "groups": [
+    {
+      "id": "data",
+      "label": "Data"
+    },
+    {
+      "id": "retrieval",
+      "label": "Retrieval"
+    },
+    {
+      "id": "orchestration",
+      "label": "Orchestration"
+    },
+    {
+      "id": "tools",
+      "label": "Tools"
+    },
+    {
+      "id": "generation",
+      "label": "Generation"
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation"
+    },
+    {
+      "id": "serving",
+      "label": "Serving"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ingestion",
+      "label": "Ingestion & Chunking",
+      "group": "data",
+      "status": "implemented",
+      "detail": "UTF-8 Markdown/HTML/text/PDF parsers, 4 chunking strategies, SQLite catalog with provenance, stable IDs, idempotent re-ingest. 206 chunks from 6 docs.",
+      "milestone": "M1"
+    },
+    {
+      "id": "sqlite",
+      "label": "SQLite Catalog",
+      "group": "data",
+      "status": "implemented",
+      "detail": "Persistent corpus catalog; normalized offsets, raw + normalized digests, revision tracking.",
+      "milestone": "M1"
+    },
+    {
+      "id": "qdrant",
+      "label": "Qdrant Index",
+      "group": "retrieval",
+      "status": "implemented",
+      "detail": "Versioned dense (BGE-small, 384-d cosine) + native BM25 over text payload (CODE tokenizer). HNSW + exact.",
+      "milestone": "M2/M3"
+    },
+    {
+      "id": "bm25",
+      "label": "BM25 (lexical)",
+      "group": "retrieval",
+      "status": "implemented",
+      "detail": "Qdrant native BM25, k1=1.2 b=0.75. Validated against hand calculation.",
+      "milestone": "M3"
+    },
+    {
+      "id": "dense",
+      "label": "Dense retrieval",
+      "group": "retrieval",
+      "status": "implemented",
+      "detail": "BGE-small ONNX via FastEmbed/CPU. Exact + HNSW, 1.00 recall-vs-exact on smoke corpus.",
+      "milestone": "M2"
+    },
+    {
+      "id": "hybrid",
+      "label": "Hybrid (RRF)",
+      "group": "retrieval",
+      "status": "implemented",
+      "detail": "Reciprocal rank fusion of BM25 + dense, configurable k and weights.",
+      "milestone": "M3"
+    },
+    {
+      "id": "rerank",
+      "label": "Cross-encoder rerank",
+      "group": "retrieval",
+      "status": "implemented",
+      "detail": "Opt-in CPU MiniLM (ms-marco-MiniLM-L-6-v2). ~1s added latency. Fallback to first-stage order on failure.",
+      "milestone": "M4"
+    },
+    {
+      "id": "langgraph",
+      "label": "LangGraph workflow",
+      "group": "orchestration",
+      "status": "implemented",
+      "detail": "Typed bounded graph: validate, classify, route, retrieve, rerank, assess, build, generate, verify, abstain. Fixed/deterministic/model routes. Step/call/time/token budgets.",
+      "milestone": "M5"
+    },
+    {
+      "id": "adaptive",
+      "label": "Adaptive retrieval",
+      "group": "orchestration",
+      "status": "implemented",
+      "detail": "Opt-in acronym expansion, 2-clause decomposition, evidence-derived bridge hop.",
+      "milestone": "M6"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP tools",
+      "group": "tools",
+      "status": "implemented",
+      "detail": "Official MCP SDK over stdio; 2 allowlisted read-only tools (bounded calculator, PostgreSQL SQLSTATE lookup). Local schema/size/time validation.",
+      "milestone": "M7"
+    },
+    {
+      "id": "generation",
+      "label": "Generation & citations",
+      "group": "generation",
+      "status": "implemented",
+      "detail": "Single-pass RAG; deterministic mock, Ollama and OpenAI-compatible adapters. Resolves citation IDs to excerpts.",
+      "milestone": "M4"
+    },
+    {
+      "id": "guardrails",
+      "label": "Guardrails & verification",
+      "group": "generation",
+      "status": "implemented",
+      "detail": "Opt-in claim-evidence verification; input screening, per-clause coverage, literal/conflict checks, abstention. Calibrated thresholds (0.50 relevance, 0.67 claim support).",
+      "milestone": "M8"
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation (RAGAS)",
+      "group": "evaluation",
+      "status": "implemented",
+      "detail": "Frozen splits (40/20/20), paired retrieval metrics, RAGAS 0.4.4, blind human review import. Held-out splits unscored.",
+      "milestone": "M9"
+    },
+    {
+      "id": "observability",
+      "label": "Observability & cost",
+      "group": "evaluation",
+      "status": "planned",
+      "detail": "Request-scoped traces, Langfuse score read-back, redaction, token cost accounting.",
+      "milestone": "M10"
+    },
+    {
+      "id": "fastapi",
+      "label": "FastAPI serving",
+      "group": "serving",
+      "status": "planned",
+      "detail": "HTTP boundary: admission, timeouts, streaming, authenticated doc admin. Not yet implemented.",
+      "milestone": "M11"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ingestion",
+      "to": "sqlite"
+    },
+    {
+      "from": "sqlite",
+      "to": "qdrant"
+    },
+    {
+      "from": "qdrant",
+      "to": "bm25"
+    },
+    {
+      "from": "qdrant",
+      "to": "dense"
+    },
+    {
+      "from": "bm25",
+      "to": "hybrid"
+    },
+    {
+      "from": "dense",
+      "to": "hybrid"
+    },
+    {
+      "from": "hybrid",
+      "to": "rerank"
+    },
+    {
+      "from": "langgraph",
+      "to": "qdrant"
+    },
+    {
+      "from": "langgraph",
+      "to": "adaptive"
+    },
+    {
+      "from": "langgraph",
+      "to": "mcp"
+    },
+    {
+      "from": "rerank",
+      "to": "generation"
+    },
+    {
+      "from": "generation",
+      "to": "guardrails"
+    },
+    {
+      "from": "langgraph",
+      "to": "generation"
+    },
+    {
+      "from": "guardrails",
+      "to": "evaluation"
+    },
+    {
+      "from": "langgraph",
+      "to": "observability"
+    },
+    {
+      "from": "fastapi",
+      "to": "langgraph"
+    },
+    {
+      "from": "evaluation",
+      "to": "observability"
+    }
+  ]
+}

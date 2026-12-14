@@ -11,27 +11,30 @@ const kindLabel: Record<Project["kind"], string> = {
 };
 
 /**
- * A clickable project card.
+ * A project card with real, independently-clickable actions.
  *
- * To avoid nesting <a> inside <a> (invalid HTML), the card is a plain
- * container with a full-bleed overlay link for the primary "view details"
- * navigation. Secondary links (Demo, GitHub) sit above that overlay with a
- * higher z-index, so they are siblings of the card link, not descendants.
+ * A full-card overlay link navigates to the card's primary target (the
+ * showcase if present, else the detail page). The "Interactive Showcase" and
+ * "Source Code" buttons sit above that overlay (higher z-index with pointer
+ * events) so they are genuine links in their own right — avoiding nested <a>
+ * by being siblings of the overlay, not descendants.
  */
 export function ProjectCard({ project }: { project: Project }) {
-  const demo = project.links?.demo;
+  const showcase = project.links?.showcase;
   const github = project.links?.github;
+  const primaryHref = showcase ?? `/projects/${project.slug}`;
+  const primaryLabel = showcase ? "Interactive Showcase" : "View details";
 
   return (
     <Card
       as="article"
       className="group relative flex h-full flex-col p-5 transition-colors hover:border-border-strong"
     >
-      {/* Primary navigation: a full-card overlay link. */}
+      {/* Full-card overlay link (same tab). Sits behind the action buttons. */}
       <Link
-        href={`/projects/${project.slug}`}
+        href={primaryHref}
         className="absolute inset-0 z-0 rounded-[var(--radius-lg)]"
-        aria-label={`View project: ${project.title}`}
+        aria-label={`${primaryLabel}: ${project.title}`}
       />
 
       <div className="pointer-events-none relative z-[1] flex items-center justify-between gap-3">
@@ -54,26 +57,30 @@ export function ProjectCard({ project }: { project: Project }) {
         ))}
       </div>
 
-      <div className="relative z-[1] mt-4 flex flex-wrap items-center gap-4 text-sm">
-        <span className="pointer-events-none font-medium text-accent group-hover:underline">
-          View details →
-        </span>
-        {demo && (
-          <a
-            href={demo}
-            className="relative z-[2] text-muted hover:text-ink"
+      <div className="relative z-[2] mt-5 flex flex-wrap items-center gap-3 text-sm">
+        {showcase ? (
+          <Link
+            href={showcase}
+            className="inline-flex items-center gap-1 rounded-[var(--radius-md)] bg-accent px-3 py-1.5 font-medium text-accent-ink transition-opacity hover:opacity-90"
           >
-            Demo
-          </a>
+            Interactive Showcase →
+          </Link>
+        ) : (
+          <Link
+            href={`/projects/${project.slug}`}
+            className="font-medium text-accent hover:underline"
+          >
+            View details →
+          </Link>
         )}
         {github && (
           <a
             href={github}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative z-[2] text-muted hover:text-ink"
+            className="font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
           >
-            GitHub
+            Source Code
           </a>
         )}
       </div>

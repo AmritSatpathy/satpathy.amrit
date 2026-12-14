@@ -1,0 +1,582 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark-results",
+  "generated_at": "2026-12-14T03:13:37+00:00",
+  "provenance": "actual",
+  "generator": "showcase/tools/build_data.py",
+  "note": "All numbers copied verbatim from committed report artifacts. The M3 document-level comparison reached a 1.00 ceiling on a small 15-question document-level fixture; the M9 passage-level evaluation over 31 evidence-labelled development questions is the more informative retrieval signal. Reranking is opt-in and adds ~1s CPU latency.",
+  "environment": {
+    "hardware": "AMD Ryzen 7 6800HS, 16 logical CPUs, CPU only",
+    "python": "3.11.18",
+    "qdrant": "1.20.3",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "cross_encoder": "Xenova/ms-marco-MiniLM-L-6-v2@a09144355adeed5f58c8ed011d209bf8ee5a1fec"
+  },
+  "document_level_comparison": {
+    "source": "report/m3-retrieval-comparison.json",
+    "query_count": 15,
+    "cutoff_k": 3,
+    "ceiling_reached": true,
+    "strategies": [
+      {
+        "strategy": "bm25",
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0,
+        "warm_latency_ms": {
+          "mean_ms": 5.63803011140812,
+          "p50_ms": 5.528230998606887,
+          "p95_ms": 7.024097001703922,
+          "p99_ms": 7.434085004206281
+        },
+        "measured_requests": 45
+      },
+      {
+        "strategy": "dense",
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0,
+        "warm_latency_ms": {
+          "mean_ms": 23.717320155669263,
+          "p50_ms": 23.261779999302235,
+          "p95_ms": 31.106438997085206,
+          "p99_ms": 33.43903700442752
+        },
+        "measured_requests": 45
+      },
+      {
+        "strategy": "hybrid",
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0,
+        "warm_latency_ms": {
+          "mean_ms": 29.790275177058195,
+          "p50_ms": 29.61195199895883,
+          "p95_ms": 37.261361998389475,
+          "p99_ms": 40.71564699552255
+        },
+        "measured_requests": 45
+      }
+    ],
+    "ranked_documents_by_case": {
+      "fastapi-filter": {
+        "hybrid": [
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ],
+        "dense": [
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396"
+        ],
+        "bm25": [
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ]
+      },
+      "fastapi-parameter": {
+        "bm25": [
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396"
+        ],
+        "hybrid": [
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ],
+        "dense": [
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ]
+      },
+      "fastapi-injection": {
+        "dense": [
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b"
+        ],
+        "bm25": [
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ],
+        "hybrid": [
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b"
+        ]
+      },
+      "fastapi-depends": {
+        "dense": [
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ],
+        "bm25": [
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ],
+        "hybrid": [
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ]
+      },
+      "postgres-snapshots": {
+        "bm25": [
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159"
+        ],
+        "dense": [
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c"
+        ],
+        "hybrid": [
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159"
+        ]
+      },
+      "postgres-retry": {
+        "dense": [
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f"
+        ],
+        "hybrid": [
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f"
+        ],
+        "bm25": [
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159",
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c"
+        ]
+      },
+      "postgres-leading": {
+        "hybrid": [
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b"
+        ],
+        "dense": [
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f"
+        ],
+        "bm25": [
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b"
+        ]
+      },
+      "postgres-brin": {
+        "hybrid": [
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b"
+        ],
+        "bm25": [
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b"
+        ],
+        "dense": [
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f"
+        ]
+      },
+      "kube-rollback": {
+        "bm25": [
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396"
+        ],
+        "hybrid": [
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396"
+        ],
+        "dense": [
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ]
+      },
+      "kube-surge": {
+        "dense": [
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ],
+        "bm25": [
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ],
+        "hybrid": [
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396"
+        ]
+      },
+      "kube-backends": {
+        "bm25": [
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f"
+        ],
+        "hybrid": [
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f"
+        ],
+        "dense": [
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b"
+        ]
+      },
+      "kube-nodeport": {
+        "dense": [
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ],
+        "hybrid": [
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396"
+        ],
+        "bm25": [
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396"
+        ]
+      },
+      "fastapi-openapi": {
+        "hybrid": [
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ],
+        "dense": [
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2"
+        ],
+        "bm25": [
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396"
+        ]
+      },
+      "postgres-concurrency-index": {
+        "hybrid": [
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f"
+        ],
+        "bm25": [
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159",
+          "2a82b752-1590-5c3e-8eec-fae9ff8e859c"
+        ],
+        "dense": [
+          "faf5782b-d3d0-5ac2-8f4e-0dfad4deb159",
+          "0f9e6f55-4c3e-5548-b841-0320aee25396",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f"
+        ]
+      },
+      "kube-rollout-routing": {
+        "dense": [
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b"
+        ],
+        "bm25": [
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f"
+        ],
+        "hybrid": [
+          "49aea139-b900-5bc9-bcfe-d2f9803810e2",
+          "362fccd8-30ac-57a5-9ad8-d50c81f55c0b",
+          "0c9b8b20-b9b1-5c78-b058-7409fb7edb9f"
+        ]
+      }
+    }
+  },
+  "passage_level_comparison": {
+    "source": "report/m9-development-evaluation.json",
+    "cutoff_k": 5,
+    "cases": 31,
+    "strategies": {
+      "bm25": {
+        "cases": 31,
+        "passage_recall_at_5": 0.8064516129032258,
+        "passage_ndcg_at_5": 0.6348896869771323,
+        "passage_hit_at_5": 0.8709677419354839,
+        "document_recall_at_5": 1.0,
+        "retrieval_ms": {
+          "mean_ms": 11.185900032262818,
+          "p50_ms": 10.123095000381,
+          "p95_ms": 17.85885299977963,
+          "p99_ms": 20.33848700011731
+        },
+        "by_category": {
+          "exact": {
+            "cases": 13,
+            "passage_recall_at_5": 1.0,
+            "passage_ndcg_at_5": 0.7806701780290352
+          },
+          "multi_document": {
+            "cases": 2,
+            "passage_recall_at_5": 0.5,
+            "passage_ndcg_at_5": 0.5
+          },
+          "multi_hop": {
+            "cases": 1,
+            "passage_recall_at_5": 0.5,
+            "passage_ndcg_at_5": 0.6131471927654584
+          },
+          "semantic": {
+            "cases": 10,
+            "passage_recall_at_5": 0.65,
+            "passage_ndcg_at_5": 0.44197207891481877
+          },
+          "troubleshooting": {
+            "cases": 5,
+            "passage_recall_at_5": 0.8,
+            "passage_ndcg_at_5": 0.7
+          }
+        }
+      },
+      "dense": {
+        "cases": 31,
+        "passage_recall_at_5": 0.8709677419354839,
+        "passage_ndcg_at_5": 0.7313651064946947,
+        "passage_hit_at_5": 0.9354838709677419,
+        "document_recall_at_5": 1.0,
+        "retrieval_ms": {
+          "mean_ms": 32.98604393550645,
+          "p50_ms": 30.804330999671947,
+          "p95_ms": 40.94069499979014,
+          "p99_ms": 49.83933000039542
+        },
+        "by_category": {
+          "exact": {
+            "cases": 13,
+            "passage_recall_at_5": 1.0,
+            "passage_ndcg_at_5": 0.832574293752905
+          },
+          "multi_document": {
+            "cases": 2,
+            "passage_recall_at_5": 0.5,
+            "passage_ndcg_at_5": 0.25063291767094353
+          },
+          "multi_hop": {
+            "cases": 1,
+            "passage_recall_at_5": 0.5,
+            "passage_ndcg_at_5": 0.3065735963827292
+          },
+          "semantic": {
+            "cases": 10,
+            "passage_recall_at_5": 0.75,
+            "passage_ndcg_at_5": 0.6839441578296375
+          },
+          "troubleshooting": {
+            "cases": 5,
+            "passage_recall_at_5": 1.0,
+            "passage_ndcg_at_5": 0.8403142945053557
+          }
+        }
+      },
+      "hybrid": {
+        "cases": 31,
+        "passage_recall_at_5": 0.8225806451612904,
+        "passage_ndcg_at_5": 0.7208186461863293,
+        "passage_hit_at_5": 0.9032258064516129,
+        "document_recall_at_5": 1.0,
+        "retrieval_ms": {
+          "mean_ms": 60.338823193565226,
+          "p50_ms": 37.333364999994956,
+          "p95_ms": 57.206159999623196,
+          "p99_ms": 702.894274999835
+        },
+        "by_category": {
+          "exact": {
+            "cases": 13,
+            "passage_recall_at_5": 1.0,
+            "passage_ndcg_at_5": 0.8662968851648396
+          },
+          "multi_document": {
+            "cases": 2,
+            "passage_recall_at_5": 0.5,
+            "passage_ndcg_at_5": 0.4598603945740938
+          },
+          "multi_hop": {
+            "cases": 1,
+            "passage_recall_at_5": 0.5,
+            "passage_ndcg_at_5": 0.6131471927654584
+          },
+          "semantic": {
+            "cases": 10,
+            "passage_recall_at_5": 0.65,
+            "passage_ndcg_at_5": 0.5244076946336916
+          },
+          "troubleshooting": {
+            "cases": 5,
+            "passage_recall_at_5": 0.9,
+            "passage_ndcg_at_5": 0.8613147192765458
+          }
+        }
+      }
+    }
+  },
+  "dense_exact_vs_hnsw": {
+    "source": "report/m2-dense-benchmark.json",
+    "mean_recall_vs_exact": 1.0,
+    "top_one_agreement": 1.0,
+    "exact_ms": {
+      "mean_ms": 3.83920929167895,
+      "p50_ms": 3.830521000054432,
+      "p95_ms": 4.425339000590611,
+      "p99_ms": 5.632808999507688
+    },
+    "hnsw_ms": {
+      "mean_ms": 3.8527047070905005,
+      "p50_ms": 3.701610996358795,
+      "p95_ms": 5.346896999981254,
+      "p99_ms": 5.651144994772039
+    }
+  },
+  "reranking_comparison": {
+    "source": "report/m4-reranking-comparison.json",
+    "queries": 10,
+    "cutoff_k": 5,
+    "arms": {
+      "dense": {
+        "before_hit_at_k": 0.9,
+        "after_hit_at_k": 0.8,
+        "before_mrr_at_k": 0.5233333333333333,
+        "after_mrr_at_k": 0.7,
+        "retrieval_ms": {
+          "mean_ms": 24.4211207665406,
+          "p50_ms": 23.98786650155671,
+          "p95_ms": 28.313576003711205,
+          "p99_ms": 30.86030000122264
+        },
+        "added_reranking_ms": {
+          "mean_ms": 993.3452739998756,
+          "p50_ms": 976.9342670006154,
+          "p95_ms": 1254.939350001223,
+          "p99_ms": 1282.5834289978957
+        },
+        "reciprocal_ranks_by_case": {
+          "declare-response": [
+            1.0,
+            1.0
+          ],
+          "filter-response": [
+            0.0,
+            0.5
+          ],
+          "transaction-retry": [
+            0.2,
+            0.0
+          ],
+          "service-nodeport": [
+            1.0,
+            1.0
+          ],
+          "brin-subset": [
+            1.0,
+            1.0
+          ],
+          "btree-leading": [
+            0.5,
+            1.0
+          ],
+          "rollout-extra-pods": [
+            0.2,
+            0.0
+          ],
+          "dependencies-schema": [
+            0.5,
+            0.5
+          ],
+          "transaction-snapshot": [
+            0.3333333333333333,
+            1.0
+          ],
+          "rollout-revision": [
+            0.5,
+            1.0
+          ]
+        }
+      },
+      "hybrid": {
+        "before_hit_at_k": 0.9,
+        "after_hit_at_k": 0.8,
+        "before_mrr_at_k": 0.595,
+        "after_mrr_at_k": 0.7,
+        "retrieval_ms": {
+          "mean_ms": 29.931382333597867,
+          "p50_ms": 29.704987500736024,
+          "p95_ms": 32.915818999754265,
+          "p99_ms": 33.1934360001469
+        },
+        "added_reranking_ms": {
+          "mean_ms": 1003.3473061324912,
+          "p50_ms": 953.2161364986678,
+          "p95_ms": 1262.6714869984426,
+          "p99_ms": 1276.897010000539
+        },
+        "reciprocal_ranks_by_case": {
+          "declare-response": [
+            1.0,
+            1.0
+          ],
+          "filter-response": [
+            0.0,
+            0.5
+          ],
+          "transaction-retry": [
+            0.2,
+            0.0
+          ],
+          "service-nodeport": [
+            1.0,
+            1.0
+          ],
+          "brin-subset": [
+            1.0,
+            1.0
+          ],
+          "btree-leading": [
+            0.5,
+            1.0
+          ],
+          "rollout-extra-pods": [
+            0.25,
+            0.0
+          ],
+          "dependencies-schema": [
+            0.5,
+            0.5
+          ],
+          "transaction-snapshot": [
+            0.5,
+            1.0
+          ],
+          "rollout-revision": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}
